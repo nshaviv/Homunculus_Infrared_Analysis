@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{EtaRed}{RGB}{166,35,38}
+\definecolor{EtaBlue}{RGB}{28,80,125}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=EtaRed,
+  citecolor=EtaRed,
+  urlcolor=EtaBlue,
+  pdftitle={Aperture-specific LOS-model mass corrections for the Homunculus},
+  pdfauthor={Reproducible calculation note}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Homunculus LOS-model correction}
+\fancyhead[R]{\small Figure 2, including all crossings}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\Krad}{K_{\mathrm{rad}}}
+\newcommand{\Klos}{K_{\mathrm{LOS}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{EtaRed} Aperture-specific line-of-sight mass corrections\\[0.2em]
+  for the Homunculus Nebula}\par
+  \vspace{0.65em}
+  {\large Comparison of a normalized Doppler mass distribution with the\\
+  finite-duration, all-crossing Figure 2 column-density model}\par
+  \vspace{0.8em}
+  {\small Reproducible calculation note \quad $\vert$ \quad \today}
+\end{center}
+
+\vspace{0.4em}
+\begin{abstract}
+This note derives per-aperture corrections that map the original
+$C_{\mathrm{LOS}}=1$ mass estimator onto the projected Figure 2 model.  The
+calculation does not obtain an unprojected column by dividing an observed
+column by a previously inferred mass.  Instead, the supplied Doppler-derived
+mass-per-solid-angle distribution is independently normalized to a total mass
+of $1\,\Msun$ and converted to a radial column at each representative
+latitude.  That single-anchor radial coefficient is compared with the
+area-averaged Figure 2 LOS coefficient, which includes every front and rear
+shell crossing.  The resulting conversion factors are
+$C_{\mathrm{LOS},1}=0.274505$ and $C_{\mathrm{LOS},2}=0.373794$.  Applied to
+the existing $C_{\mathrm{LOS}}=1$ mass estimates, they give
+$1.543129\,\Msun$ from Area 1 and $1.188404\,\Msun$ from Area 2.
+\end{abstract}
+
+\section{Quantities being compared}
+
+The optical depth constrains a column along the observer's line of sight,
+whereas the Doppler reconstruction supplies mass per solid angle about the
+star.  Their units differ:
+\begin{equation}
+  \left[\frac{dM}{d\Omega}\right]=\mathrm{g\,sr^{-1}},
+  \qquad
+  [\Sigma]=\mathrm{g\,cm^{-2}}.
+\end{equation}
+The mass distribution must first be converted into a column by division by
+the physical radius squared.  We define two linear response coefficients for
+a nebula of total mass $1\,\Msun$:
+\begin{align}
+  \Krad(\lambda_a)
+  &\equiv \text{radial column at the original anchor latitude }\lambda_a,
+  \\
+  \Klos(\mathcal A_a)
+  &\equiv \text{mean projected column in aperture }\mathcal A_a.
+\end{align}
+Both have units of \(\mathrm{g\,cm^{-2}}\) per solar mass of total nebular
+mass.  The desired factor is
+\begin{equation}
+  \boxed{
+  C_{\mathrm{LOS},a}
+  =\frac{\Krad(\lambda_a)}{\Klos(\mathcal A_a)}.}
+  \label{eq:cdef}
+\end{equation}
+The numerator represents the original single-anchor, no-projection
+assumption.  The denominator represents what the observer receives from the
+complete projected shell at that aperture.
+
+\section{Independent calculation of the radial coefficient}
+
+Let $q(\lambda)$ be the relative angular mass distribution tabulated in
+\texttt{Mass-per-Solid-Angle.csv}, with latitude $\lambda$ measured from the
+equatorial plane.  For two axisymmetric, reflection-symmetric lobes,
+\begin{equation}
+  I_q
+  =\int_{4\pi}q(\lambda)\,d\Omega
+  =4\pi\int_0^{\pi/2}q(\lambda)\cos\lambda\,d\lambda.
+  \label{eq:norm}
+\end{equation}
+In the implementation, Equation~\eqref{eq:norm} is evaluated on the supplied
+CSV samples using the same trapezoidal integration in
+$\mu=\sin\lambda$ as the original mass program:
+\begin{equation}
+  I_q=4\pi\int_0^1 q(\mu)\,d\mu=11.165530428.
+\end{equation}
+The normalized distribution is
+\begin{equation}
+  p(\lambda)=\frac{q(\lambda)}{I_q},
+  \qquad
+  \int_{4\pi}p(\lambda)\,d\Omega=1.
+\end{equation}
+Consequently, for a total mass of one solar mass,
+\begin{equation}
+  \left(\frac{dM}{d\Omega}\right)_{1\Msun}
+  =\Msun p(\lambda).
+  \label{eq:dmdomega}
+\end{equation}
+Using the ballistic radius $R(\lambda)=v(\lambda)t$, the corresponding radial
+column coefficient is
+\begin{equation}
+  \boxed{
+  \Krad(\lambda)
+  =\frac{\Msun p(\lambda)}{R(\lambda)^2}.}
+  \label{eq:krad}
+\end{equation}
+This is the normalized form of the relation used in the original program,
+\begin{equation}
+  \frac{dM}{d\Omega}=\Sigma_{\mathrm{rad}}R^2.
+\end{equation}
+The steradian labels angular measure, while $R^2$ supplies the physical area
+in square centimetres.  Thus Equation~\eqref{eq:krad} converts
+\(\mathrm{g\,sr^{-1}}\) into \(\mathrm{g\,cm^{-2}}\).
+
+To reproduce the baseline estimator exactly, this step retains its numerical
+conventions: linear interpolation of the CSV curves, a 160 yr expansion age,
+and $\Msun=1.989\times10^{33}$ g.  Table~\ref{tab:radial} gives every
+intermediate quantity.  Neither the observed optical depth nor the previously
+inferred mass is used in this calculation.
+
+\begin{table}[ht]
+\centering
+\caption{Independent radial-column normalization at each representative
+latitude.}
+\label{tab:radial}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Area & $\lambda_a$ & $p(\lambda_a)$ & $R(\lambda_a)$ & $\Krad(\lambda_a)$ \\
+ & (deg) & (sr$^{-1}$) & (cm) & (g cm$^{-2}$ per $\Msun$) \\
+\midrule
+1 & 60 & 0.227592697 & $2.912472701\times10^{17}$ & 0.005336658 \\
+2 & 80 & 0.171368940 & $3.291918431\times10^{17}$ & 0.003145348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, Area 2 uses
+\begin{align}
+ \left(\frac{dM}{d\Omega}\right)_{2,1\Msun}
+ &= (1.989\times10^{33})(0.171368940)
+    =3.408528221\times10^{32}\ \mathrm{g\,sr^{-1}},\\
+ \Krad(80^\circ)
+ &=\frac{3.408528221\times10^{32}}
+         {(3.291918431\times10^{17})^2}
+   =0.003145348\ \mathrm{g\,cm^{-2}}.
+\end{align}
+
+\section{All-crossing Figure 2 LOS coefficient}
+
+The Figure 2 calculation normalizes the same angular mass distribution to
+$1\,\Msun$, inclines the polar axis by $41^\circ$ from the line of sight
+\cite{smith2006}, and represents a 20 yr ejection using 101 equal-mass
+launch-time layers.  Its central ballistic age is 152.9 yr.  The supplied
+mass and velocity curves are evaluated with a shape-preserving cubic
+interpolant.
+
+For one shell intersection $k$, let $\hat{\bm r}_k$ be the radial direction,
+$\hat{\bm n}_k$ the surface normal, and $\hat{\bm\ell}$ the observer direction.
+The projected contribution is
+\begin{equation}
+  \Sigma_{\mathrm{LOS},k}
+  =\Sigma_{\mathrm{rad},k}
+   \frac{|\hat{\bm r}_k\cdot\hat{\bm n}_k|}
+        {|\hat{\bm n}_k\cdot\hat{\bm\ell}|}.
+  \label{eq:projection}
+\end{equation}
+Every intersected surface and launch-time layer is added in its image pixel:
+\begin{equation}
+  \Sigma_{\mathrm{LOS}}(x,y)
+  =\sum_{k\in\mathrm{LOS}(x,y)}\Sigma_{\mathrm{LOS},k}.
+  \label{eq:sum}
+\end{equation}
+No near-side filter or depth clipping is applied.  In particular, Area 2
+contains the received column from both the front and rear sides of the shell.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[inner sep=0,anchor=south west] (map) at (0,0)
+    {\includegraphics[width=0.64\linewidth]{../../homunculus-los-gui/assets/finite-duration-column-density.png}};
+  \begin{scope}[x={(map.south east)},y={(map.north west)}]
+    \draw[EtaRed,line width=1.2pt,fill=EtaRed,fill opacity=0.08]
+      (0.333258,0.310563)--(0.363431,0.352864)--
+      (0.314080,0.388066)--(0.283906,0.345765)--cycle;
+    \node[fill=white,draw=EtaRed,text=EtaRed,font=\bfseries\small,
+          inner sep=1.5pt] at (0.3237,0.3493) {1};
+    \draw[EtaRed,line width=1.2pt,fill=EtaRed,fill opacity=0.08]
+      (0.514543,0.191891)--(0.564832,0.262393)--
+      (0.487279,0.317711)--(0.436990,0.247208)--cycle;
+    \node[fill=white,draw=EtaRed,text=EtaRed,font=\bfseries\small,
+          inner sep=1.5pt] at (0.5009,0.2558) {2};
+  \end{scope}
+\end{tikzpicture}
+\caption{Finite-duration, all-crossing Figure 2 LOS column-density model,
+normalized to $1\,\Msun$.  The red quadrilaterals are the default
+morphology-registered apertures.}
+\label{fig:apertures}
+\end{figure}
+
+For an aperture containing $N_a$ equal-area pixels,
+\begin{equation}
+  \Klos(\mathcal A_a)
+  =\frac{\sum_{i\in\mathcal A_a}\Sigma_{\mathrm{LOS},i}A_{\mathrm{pix}}}
+         {N_aA_{\mathrm{pix}}}
+  =\frac{1}{N_a}\sum_{i\in\mathcal A_a}\Sigma_{\mathrm{LOS},i}.
+  \label{eq:mean}
+\end{equation}
+Thus the physical aperture area cancels from the mean.  The model grid spacing
+is $1.182022318\times10^{15}$ cm, so
+$A_{\mathrm{pix}}=1.397176761\times10^{30}$ cm$^2$.  Area 1 contains 1133
+pixels and Area 2 contains 2973 pixels.  Their projected areas are
+$1.583001270\times10^{33}$ and $4.153806510\times10^{33}$ cm$^2$,
+respectively, but those areas do not enter Equation~\eqref{eq:cdef}.
+
+The resulting all-crossing coefficients are
+\begin{align}
+  \Klos(\mathcal A_1)&=0.019441018683\
+  \ \mathrm{g\,cm^{-2}\ per}\ \Msun,\\
+  \Klos(\mathcal A_2)&=0.008414650086\
+  \ \mathrm{g\,cm^{-2}\ per}\ \Msun.
+  \label{eq:klosvalues}
+\end{align}
+Area 1 has 87.73\% non-zero model coverage; Area 2 has 100\% coverage.  Zeros
+outside the modeled shell but inside Area 1 are retained in the area mean.
+
+\section{Correction calculation}
+
+The response of either model is linear in total mass.  Under the original
+single-anchor assumption,
+\begin{equation}
+  M_{C=1,a}
+  =\frac{\Sigma_{\mathrm{obs},a}}{\Krad(\lambda_a)}.
+  \label{eq:mold}
+\end{equation}
+Under the projected Figure 2 model,
+\begin{equation}
+  M_{\mathrm{LOS},a}
+  =\frac{\Sigma_{\mathrm{obs},a}}{\Klos(\mathcal A_a)}.
+  \label{eq:mnew}
+\end{equation}
+Dividing Equation~\eqref{eq:mnew} by Equation~\eqref{eq:mold} eliminates the
+observed column:
+\begin{equation}
+  \frac{M_{\mathrm{LOS},a}}{M_{C=1,a}}
+  =\frac{\Krad(\lambda_a)}{\Klos(\mathcal A_a)}
+  =C_{\mathrm{LOS},a}.
+  \label{eq:massratio}
+\end{equation}
+The correction therefore does not depend on the observed optical depth or on
+a mass previously inferred from that optical depth.
+
+\subsection{Area 1}
+
+\begin{align}
+ A_{\mathrm{LOS},1}
+ &=\frac{\Klos(\mathcal A_1)}{\Krad(60^\circ)}
+   =\frac{0.019441018683}{0.005336658082}
+   =3.642920042,\\
+ C_{\mathrm{LOS},1}
+ &=\frac{1}{A_{\mathrm{LOS},1}}
+   =\frac{0.005336658082}{0.019441018683}
+   =\boxed{0.274505064}.
+\end{align}
+
+\subsection{Area 2, including front and rear shell crossings}
+
+\begin{align}
+ A_{\mathrm{LOS},2}
+ &=\frac{\Klos(\mathcal A_2)}{\Krad(80^\circ)}
+   =\frac{0.008414650086}{0.003145348439}
+   =2.675268019,\\
+ C_{\mathrm{LOS},2}
+ &=\frac{1}{A_{\mathrm{LOS},2}}
+   =\frac{0.003145348439}{0.008414650086}
+   =\boxed{0.373794324}.
+\end{align}
+Area 2 therefore produces 2.675 times more received LOS column per unit total
+mass than assumed by the original single-anchor calculation.  Its inferred
+mass must decrease, not increase.  Summing a separate ``radial column'' for
+every front and rear intersection in the numerator would not represent the
+original estimator and would double-count the reference being corrected.
+
+\section{Application to the reported masses}
+
+For the adopted opacity and gas-to-dust convention,
+\begin{equation}
+  \Sigma_{\mathrm{obs},a}
+  =\frac{\tau_{18,a}}{\kappa_{18}}G,
+  \qquad
+  \kappa_{18}=1000\ \mathrm{cm^2\,g^{-1}},
+  \quad G=100.
+\end{equation}
+The adopted optical depths give
+$\Sigma_{\mathrm{obs},1}=0.030\ \mathrm{g\,cm^{-2}}$ and
+$\Sigma_{\mathrm{obs},2}=0.010\ \mathrm{g\,cm^{-2}}$.  These measurements
+are not themselves corrected.
+
+The corrected masses follow either from multiplying the existing estimates by
+Equation~\eqref{eq:cdef} or directly from Equation~\eqref{eq:mnew}:
+\begin{align}
+ M_{\mathrm{LOS},1}
+ &=(5.621495614\,\Msun)(0.274505064)
+   =\frac{0.030}{0.019441018683}\,\Msun
+   =\boxed{1.543129\,\Msun},\\
+ M_{\mathrm{LOS},2}
+ &=(3.179297999\,\Msun)(0.373794324)
+   =\frac{0.010}{0.008414650086}\,\Msun
+   =\boxed{1.188404\,\Msun}.
+\end{align}
+
+\begin{table}[ht]
+\centering
+\caption{Final per-area conversion and mass results.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Area & Original $C_{\mathrm{LOS}}=1$ mass & Correction & Figure 2 LOS mass \\
+ & ($\Msun$) & $C_{\mathrm{LOS}}$ & ($\Msun$) \\
+\midrule
+1 & 5.621496 & 0.274505 & 1.543129 \\
+2 & 3.179298 & 0.373794 & 1.188404 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Interpretation and scope}
+
+The factors in this note are the effective conversions from the original
+160 yr, linear-interpolation, single-latitude estimator to the Figure 2
+152.9 yr, PCHIP, finite-aperture, all-crossing model.  They are the appropriate
+factors for converting the two reported baseline masses into the masses that
+fit the Figure 2 LOS columns.  Because the baseline and Figure 2 use slightly
+different ages and numerical interpolation conventions, the factors should
+not be described as angle-only projection coefficients.
+
+A strictly geometry-only factor would require radial and projected columns
+generated with identical ages, interpolation, and aperture weighting.  That
+alternative factor should not then be multiplied directly into the existing
+baseline masses unless those masses are first recomputed under the same
+conventions.  The direct forward-model expression
+$M=\Sigma_{\mathrm{obs}}/\Klos$ avoids that ambiguity and independently
+reproduces both final masses above.
+
+The two areas provide separate estimates of the same total-nebula mass.  Their
+difference can reflect optical-depth digitization, aperture registration,
+opacity variations, clumping, deviations from axisymmetry, and the use of a
+representative latitude for an extended aperture.  The current factors also
+assume that every front and rear shell contribution enters the measured
+column; a velocity-selected observation isolating a single component would
+require a component-selected LOS calculation.
+
+\section{Reproducibility}
+
+The companion Python implementation calculates the radial coefficients
+directly from the supplied mass-per-solid-angle CSV; they are not hard-coded
+or recovered from the output masses.  The companion Julia rasterizer generates
+the LOS coefficients from all 101 layers and all shell crossings.  Its
+regenerated LOS grid agrees with the supplied Figure 2 numerical grid to a
+maximum relative error of $7.72\times10^{-14}$.
+
+\section{Conclusion}
+
+The single-anchor radial coefficient obtained from the normalized Doppler
+distribution must be compared with the all-crossing LOS coefficient in the
+corresponding aperture.  This gives
+\begin{equation}
+  \boxed{
+  C_{\mathrm{LOS},1}=0.274505,
+  \qquad
+  C_{\mathrm{LOS},2}=0.373794.}
+\end{equation}
+Area 2 includes the back side of the shell; that extra received column is one
+reason its mass decreases from $3.179298\,\Msun$ to $1.188404\,\Msun$.
+
+\begin{thebibliography}{9}
+\bibitem{smith2003}
+Smith, N., Gehrz, R. D., Hinz, P. M., et al. 2003,
+``Mass and Kinetic Energy of the Homunculus Nebula around $\eta$ Carinae,''
+\emph{AJ}, 125, 1458--1466.
+
+\bibitem{smith2006}
+Smith, N. 2006, \emph{ApJ}, 644, 1151.
+\href{https://doi.org/10.1086/503766}{doi:10.1086/503766}.
+
+\bibitem{smith2017}
+Smith, N. 2017, \emph{MNRAS}, 471, 4465.
+\href{https://doi.org/10.1093/mnras/stx1868}{doi:10.1093/mnras/stx1868}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homunculus Figure 2 LOS Aperture Registration</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #1f211f;
+      --muted: #666960;
+      --paper: #fffefa;
+      --ground: #e9e7df;
+      --line: #b9b7ae;
+      --accent: #b12320;
+      --accent-dark: #761613;
+      --soft: #f4f1e9;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--ink); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(480px, 1fr) 390px;
+      gap: 22px;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px;
+    }
+    header, .canvas-shell, aside, .panel { min-width: 0; }
+    header { grid-column: 1 / -1; }
+    h1 { margin: 0 0 5px; font-size: clamp(23px, 3vw, 31px); letter-spacing: -0.025em; }
+    header p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .canvas-shell {
+      align-self: start;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 3px 15px #0002;
+      padding: 12px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 1;
+      cursor: grab;
+      touch-action: none;
+      background: white;
+    }
+    canvas.dragging { cursor: grabbing; }
+    aside {
+      align-self: start;
+      display: grid;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 17px;
+    }
+    .panel h2 { margin: 0 0 13px; font-size: 17px; }
+    .control { margin: 0 0 15px; }
+    .control:last-child { margin-bottom: 0; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    output { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="number"] {
+      width: 94px;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      background: white;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    .buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+    button {
+      border: 0;
+      background: var(--accent);
+      color: white;
+      padding: 9px 11px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    button.secondary { background: #555850; }
+    button.active { outline: 3px solid var(--ink); outline-offset: 2px; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #2667b5; outline-offset: 2px; }
+    .note {
+      margin: 12px 0 0;
+      border-left: 4px solid var(--accent);
+      padding-left: 11px;
+      color: #4f514b;
+      font-size: 12.5px;
+      line-height: 1.48;
+    }
+    .scale-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 54px;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .scale-row span:last-child { text-align: right; }
+    .colourbar {
+      height: 10px;
+      border: 1px solid #777;
+      background: linear-gradient(90deg, #0a31ef 0%, #62d7ef 35%, #ecf99a 67%, #ffae4a 82%, #ed1515 100%);
+    }
+    .stats-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 5px; border-bottom: 1px solid #d8d5cc; text-align: right; vertical-align: top; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #555850; font-size: 11px; line-height: 1.2; }
+    td { font-variant-numeric: tabular-nums; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .region-key {
+      display: inline-grid;
+      width: 21px;
+      height: 21px;
+      place-items: center;
+      border: 2px solid var(--accent);
+      background: white;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .formula {
+      margin: 11px 0 0;
+      padding: 10px 11px;
+      background: var(--soft);
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+      font-size: 15px;
+    }
+    .status { min-height: 18px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .error { color: var(--accent-dark); font-weight: 700; }
+
+    @media (max-width: 930px) {
+      main { grid-template-columns: 1fr; padding: 14px; }
+      aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      aside { grid-template-columns: 1fr; }
+      main { gap: 14px; }
+      .panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Homunculus Figure 2 LOS Aperture Registration</h1>
+      <p>All-crossing, finite-duration (20 yr) shell from Figure 2; Smith et al. aperture regions 1 and 2.</p>
+    </header>
+
+    <section class="canvas-shell">
+      <canvas id="registrationCanvas" width="900" height="900" aria-label="Interactive registration of spectral apertures over the Homunculus line-of-sight column-density model"></canvas>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h2>Registration</h2>
+        <div class="control">
+          <label>View</label>
+          <div class="buttons">
+            <button class="view active" data-view="blend">Blend</button>
+            <button class="view secondary" data-view="model">Model only</button>
+            <button class="view secondary" data-view="contours">Contours only</button>
+          </div>
+        </div>
+        <div class="control">
+          <label for="opacity">Observed contours <output id="opacityValue"></output></label>
+          <input id="opacity" type="range" min="0" max="100" value="34">
+        </div>
+        <div class="control">
+          <label for="scale">Overlay scale <output id="scaleValue"></output></label>
+          <input id="scale" type="range" min="55" max="125" step="0.1" value="86.6">
+        </div>
+        <div class="control">
+          <label for="rotation">Overlay rotation <output id="rotationValue"></output></label>
+          <input id="rotation" type="range" min="-90" max="0" step="0.1" value="-54.5">
+        </div>
+        <div class="control">
+          <label for="shiftX">Horizontal shift <output id="shiftXValue"></output></label>
+          <input id="shiftX" type="range" min="-300" max="300" value="41">
+        </div>
+        <div class="control">
+          <label for="shiftY">Vertical shift <output id="shiftYValue"></output></label>
+          <input id="shiftY" type="range" min="-300" max="300" value="10">
+        </div>
+        <div class="buttons">
+          <button id="reset">Reset</button>
+          <button id="saveImage" class="secondary">Save PNG</button>
+        </div>
+        <p class="note">Drag the figure to shift the observed contours and both apertures together. Fine-tune the outer shell match before using the numerical values.</p>
+      </section>
+
+      <section class="panel">
+        <h2>LOS column by aperture</h2>
+        <div class="control">
+          <label for="massScale">Shell mass (M<sub>⊙</sub>)</label>
+          <input id="massScale" type="number" min="0.01" max="100" step="0.1" value="1.0">
+        </div>
+        <div class="scale-row">
+          <span id="scaleLow">−2.708</span>
+          <div class="colourbar" aria-label="Logarithmic LOS column-density colour scale"></div>
+          <span id="scaleHigh">−1.592</span>
+        </div>
+        <div class="stats-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Model<br>coverage</th>
+                <th>Mean Σ<sub>LOS</sub><br>(g cm<sup>−2</sup>)</th>
+                <th>Shell median<br>(g cm<sup>−2</sup>)</th>
+                <th>Shell 16–84%<br>(g cm<sup>−2</sup>)</th>
+              </tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+        <div class="buttons" style="margin-top: 12px">
+          <button id="saveStats" class="secondary">Save statistics CSV</button>
+        </div>
+        <div class="formula">Σ<sub>LOS</sub> = Σ<sub>k</sub> Σ<sub>surface,k</sub> / |n̂<sub>k</sub> · ℓ̂|</div>
+        <p class="note">The Figure 2 grid already sums all shell crossings and applies the LOS projection factor to each one. “Mean” includes zero-model pixels inside the aperture; “shell median” uses only covered pixels. All values scale linearly with the assumed shell mass.</p>
+        <div id="status" class="status">Loading model data…</div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="assets/column-density-data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('registrationCanvas');
+      const context = canvas.getContext('2d');
+      const modelImage = new Image();
+      const contourImage = new Image();
+      modelImage.src = 'assets/finite-duration-column-density.png';
+      contourImage.src = 'assets/smith-2003-fig2d-contours.png';
+
+      const controls = ['opacity', 'scale', 'rotation', 'shiftX', 'shiftY'];
+      const defaults = { opacity: 34, scale: 86.6, rotation: -54.5, shiftX: 41, shiftY: 10, massScale: 1.0 };
+      const apertures = [
+        { name: '1', points: [[133, 294], [175, 294], [175, 245], [133, 245]] },
+        { name: '2', points: [[140, 469], [210, 469], [210, 392], [140, 392]] }
+      ];
+      const solarMassG = 1.98847e33;
+      let view = 'blend';
+      let dragStart = null;
+      let densityCodes = null;
+      let currentRows = [];
+
+      function value(id) {
+        return Number(document.getElementById(id).value);
+      }
+
+      function fit(image) {
+        const drawScale = Math.min(canvas.width / image.width, canvas.height / image.height);
+        const width = image.width * drawScale;
+        const height = image.height * drawScale;
+        return { width, height, scale: drawScale, x: (canvas.width - width) / 2, y: (canvas.height - height) / 2 };
+      }
+
+      function overlayTransform() {
+        const scale = Math.min(canvas.width / contourImage.width, canvas.height / contourImage.height) * value('scale') / 100;
+        const angle = value('rotation') * Math.PI / 180;
+        return {
+          scale,
+          cos: Math.cos(angle),
+          sin: Math.sin(angle),
+          centerX: canvas.width / 2 + value('shiftX'),
+          centerY: canvas.height / 2 + value('shiftY')
+        };
+      }
+
+      function transformSourcePoint(point, transform) {
+        const dx = point[0] - contourImage.width / 2;
+        const dy = point[1] - contourImage.height / 2;
+        return [
+          transform.centerX + transform.scale * (transform.cos * dx - transform.sin * dy),
+          transform.centerY + transform.scale * (transform.sin * dx + transform.cos * dy)
+        ];
+      }
+
+      function canvasPolygonToGrid(polygon, background) {
+        return polygon.map(([x, y]) => [
+          (x - background.x) / background.scale,
+          (y - background.y) / background.scale
+        ]);
+      }
+
+      function drawObservedContours(transform) {
+        context.save();
+        context.translate(transform.centerX, transform.centerY);
+        context.rotate(value('rotation') * Math.PI / 180);
+        context.scale(transform.scale, transform.scale);
+        context.globalAlpha = view === 'contours' ? 1 : value('opacity') / 100;
+        context.drawImage(contourImage, -contourImage.width / 2, -contourImage.height / 2);
+        context.restore();
+      }
+
+      function drawAperture(aperture, polygon) {
+        context.save();
+        context.lineJoin = 'round';
+        context.beginPath();
+        polygon.forEach(([x, y], index) => index ? context.lineTo(x, y) : context.moveTo(x, y));
+        context.closePath();
+        context.strokeStyle = 'rgba(255,255,255,0.96)';
+        context.lineWidth = 9;
+        context.stroke();
+        context.strokeStyle = '#b12320';
+        context.lineWidth = 4;
+        context.stroke();
+
+        const center = polygon.reduce((sum, point) => [sum[0] + point[0], sum[1] + point[1]], [0, 0]).map(v => v / polygon.length);
+        context.font = '800 25px Inter, Arial, sans-serif';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.lineWidth = 6;
+        context.strokeStyle = 'white';
+        context.strokeText(aperture.name, center[0], center[1]);
+        context.fillStyle = '#1f211f';
+        context.fillText(aperture.name, center[0], center[1]);
+        context.restore();
+      }
+
+      function updateLabels() {
+        document.getElementById('opacityValue').textContent = `${value('opacity').toFixed(0)}%`;
+        document.getElementById('scaleValue').textContent = `${value('scale').toFixed(1)}%`;
+        document.getElementById('rotationValue').textContent = `${value('rotation').toFixed(1)}°`;
+        document.getElementById('shiftXValue').textContent = `${value('shiftX').toFixed(0)} px`;
+        document.getElementById('shiftYValue').textContent = `${value('shiftY').toFixed(0)} px`;
+        const mass = Math.max(value('massScale'), 0.000001);
+        const offset = Math.log10(mass);
+        document.getElementById('scaleLow').textContent = (window.HOMUNCULUS_DATA.displayLogLow + offset).toFixed(3).replace('-', '−');
+        document.getElementById('scaleHigh').textContent = (window.HOMUNCULUS_DATA.displayLogHigh + offset).toFixed(3).replace('-', '−');
+      }
+
+      function decodeDensityGrid() {
+        const data = window.HOMUNCULUS_DATA;
+        if (!data || !data.base64) throw new Error('The column-density data file did not load.');
+        const bytes = atob(data.base64);
+        densityCodes = new Uint16Array(data.width * data.height);
+        for (let index = 0; index < densityCodes.length; index += 1) {
+          densityCodes[index] = bytes.charCodeAt(index * 2) | (bytes.charCodeAt(index * 2 + 1) << 8);
+        }
+      }
+
+      function densityFromCode(code) {
+        if (code === 0) return 0;
+        const data = window.HOMUNCULUS_DATA;
+        return 10 ** (data.logMin + (code - 1) / 65534 * (data.logMax - data.logMin));
+      }
+
+      function pointInPolygon(x, y, polygon) {
+        let inside = false;
+        for (let current = 0, previous = polygon.length - 1; current < polygon.length; previous = current++) {
+          const [xi, yi] = polygon[current];
+          const [xj, yj] = polygon[previous];
+          if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+      }
+
+      function quantile(sortedValues, fraction) {
+        if (!sortedValues.length) return NaN;
+        const position = (sortedValues.length - 1) * fraction;
+        const low = Math.floor(position);
+        const high = Math.ceil(position);
+        const mix = position - low;
+        return sortedValues[low] * (1 - mix) + sortedValues[high] * mix;
+      }
+
+      function formatDensity(number) {
+        if (!Number.isFinite(number)) return '—';
+        return number.toExponential(3).replace('e-', 'e−').replace('e+', 'e+');
+      }
+
+      function regionStatistics(aperture, gridPolygon) {
+        const data = window.HOMUNCULUS_DATA;
+        const mass = Math.max(value('massScale'), 0);
+        const minX = Math.max(0, Math.floor(Math.min(...gridPolygon.map(point => point[0]))));
+        const maxX = Math.min(data.width - 1, Math.ceil(Math.max(...gridPolygon.map(point => point[0]))));
+        const minY = Math.max(0, Math.floor(Math.min(...gridPolygon.map(point => point[1]))));
+        const maxY = Math.min(data.height - 1, Math.ceil(Math.max(...gridPolygon.map(point => point[1]))));
+        const positive = [];
+        let pixels = 0;
+        let sum = 0;
+
+        for (let y = minY; y <= maxY; y += 1) {
+          for (let x = minX; x <= maxX; x += 1) {
+            if (!pointInPolygon(x + 0.5, y + 0.5, gridPolygon)) continue;
+            pixels += 1;
+            const density = densityFromCode(densityCodes[y * data.width + x]) * mass;
+            sum += density;
+            if (density > 0) positive.push(density);
+          }
+        }
+
+        positive.sort((a, b) => a - b);
+        const pixelWidth = 2 * data.mapHalfWidthCm / (data.width - 1);
+        return {
+          region: aperture.name,
+          pixels,
+          covered: positive.length,
+          coverage: pixels ? 100 * positive.length / pixels : 0,
+          mean: pixels ? sum / pixels : NaN,
+          shellMean: positive.length ? positive.reduce((total, item) => total + item, 0) / positive.length : NaN,
+          median: quantile(positive, 0.5),
+          p16: quantile(positive, 0.16),
+          p84: quantile(positive, 0.84),
+          projectedMass: sum * pixelWidth * pixelWidth / solarMassG
+        };
+      }
+
+      function updateStats(polygons, background) {
+        if (!densityCodes) return;
+        currentRows = polygons.map(({ aperture, canvasPolygon }) => regionStatistics(aperture, canvasPolygonToGrid(canvasPolygon, background)));
+        const body = document.getElementById('statsBody');
+        body.replaceChildren(...currentRows.map(row => {
+          const tr = document.createElement('tr');
+          const cells = [
+            `<span class="region-key">${row.region}</span>`,
+            `${row.coverage.toFixed(1)}%`,
+            formatDensity(row.mean),
+            formatDensity(row.median),
+            `${formatDensity(row.p16)}–${formatDensity(row.p84)}`
+          ];
+          cells.forEach((content, index) => {
+            const td = document.createElement('td');
+            if (index === 0) td.innerHTML = content; else td.textContent = content;
+            tr.appendChild(td);
+          });
+          tr.title = `Aperture ${row.region}: projected column integral ${row.projectedMass.toExponential(3)} M_sun`;
+          return tr;
+        }));
+      }
+
+      function draw() {
+        if (!modelImage.complete || !contourImage.complete || !modelImage.naturalWidth || !contourImage.naturalWidth) return;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = 'white';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        const background = fit(modelImage);
+        if (view !== 'contours') context.drawImage(modelImage, background.x, background.y, background.width, background.height);
+
+        const transform = overlayTransform();
+        if (view !== 'model') drawObservedContours(transform);
+        const polygons = apertures.map(aperture => ({
+          aperture,
+          canvasPolygon: aperture.points.map(point => transformSourcePoint(point, transform))
+        }));
+        polygons.forEach(({ aperture, canvasPolygon }) => drawAperture(aperture, canvasPolygon));
+        updateLabels();
+        updateStats(polygons, background);
+      }
+
+      controls.forEach(id => document.getElementById(id).addEventListener('input', draw));
+      document.getElementById('massScale').addEventListener('input', draw);
+
+      document.querySelectorAll('.view').forEach(button => button.addEventListener('click', () => {
+        view = button.dataset.view;
+        document.querySelectorAll('.view').forEach(item => {
+          item.classList.toggle('active', item === button);
+          item.classList.toggle('secondary', item !== button);
+        });
+        draw();
+      }));
+
+      canvas.addEventListener('pointerdown', event => {
+        dragStart = { x: event.clientX, y: event.clientY, shiftX: value('shiftX'), shiftY: value('shiftY') };
+        canvas.classList.add('dragging');
+        canvas.setPointerCapture(event.pointerId);
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (!dragStart) return;
+        const rect = canvas.getBoundingClientRect();
+        document.getElementById('shiftX').value = Math.round(dragStart.shiftX + (event.clientX - dragStart.x) * canvas.width / rect.width);
+        document.getElementById('shiftY').value = Math.round(dragStart.shiftY + (event.clientY - dragStart.y) * canvas.height / rect.height);
+        draw();
+      });
+      const finishDrag = () => { dragStart = null; canvas.classList.remove('dragging'); };
+      canvas.addEventListener('pointerup', finishDrag);
+      canvas.addEventListener('pointercancel', finishDrag);
+
+      document.getElementById('reset').addEventListener('click', () => {
+        Object.entries(defaults).forEach(([id, current]) => { document.getElementById(id).value = current; });
+        draw();
+      });
+
+      document.getElementById('saveImage').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'homunculus-los-aperture-registration.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      document.getElementById('saveStats').addEventListener('click', () => {
+        const header = ['region', 'pixels', 'covered_pixels', 'coverage_percent', 'mean_sigma_los_g_cm2', 'shell_mean_sigma_los_g_cm2', 'shell_median_sigma_los_g_cm2', 'shell_p16_sigma_los_g_cm2', 'shell_p84_sigma_los_g_cm2', 'projected_column_integral_msun'];
+        const lines = [header.join(',')].concat(currentRows.map(row => [row.region, row.pixels, row.covered, row.coverage, row.mean, row.shellMean, row.median, row.p16, row.p84, row.projectedMass].join(',')));
+        const link = document.createElement('a');
+        link.download = 'homunculus-los-aperture-statistics.csv';
+        link.href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }));
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 0);
+      });
+
+      try {
+        decodeDensityGrid();
+        document.getElementById('status').textContent = 'Figure 2 numerical grid loaded: 600 × 600 pixels, normalized to 1 M⊙.';
+      } catch (error) {
+        document.getElementById('status').textContent = error.message;
+        document.getElementById('status').classList.add('error');
+      }
+
+      Promise.all([
+        new Promise((resolve, reject) => { modelImage.onload = resolve; modelImage.onerror = reject; }),
+        new Promise((resolve, reject) => { contourImage.onload = resolve; contourImage.onerror = reject; })
+      ]).then(draw).catch(() => {
+        document.getElementById('status').textContent = 'One or more image assets could not be loaded.';
+        document.getElementById('status').classList.add('error');
+      });
+    })();
+  </script>
+</body>
+</html>

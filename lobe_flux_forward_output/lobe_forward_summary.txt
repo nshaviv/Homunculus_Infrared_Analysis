@@ -1,0 +1,27 @@
+Fixed latitude-integrated lobe forward model; no Figure 8 fitting
+latitude_cutoff_deg = 10.0
+temperature_radius_exponent = 0.4
+native_velocity_shell_projected_area_arcsec2 = 110.640446
+adopted_projected_area_arcsec2 = 110.640446
+input_mass_curve_integral_0_to_90 = 11.1744164
+input_mass_curve_integral_10_to_90 = 10.8899099
+lobe_mass_fraction_above_10deg = 0.974539473
+mass_integral_note = input dMdOmega units are not stated in the CSV; only ratios are used
+fixed_dust_mass_fractions = silicate:0.990,corundum:0.005,iron:0.005
+T_dense_range_K = 118.456,243.959
+T_rare_range_K = 289.018,882.079
+f_dense_range = 0.444,0.5
+predicted_lobe_Fnu_peak_wavelength_micron = 27.2626
+predicted_lobe_Fnu_peak_cgs = 2.98948854e-19
+overlap_observed_band_flux_erg_s-1_cm-2 = 1.68285525e-05
+overlap_lobe_band_flux_erg_s-1_cm-2 = 5.75459113e-06
+net_observed_minus_lobes_fraction = 0.658045982
+positive_only_excess_fraction = 0.658045982
+minimum_observed_to_lobes_ratio = 1.98504151
+median_observed_to_lobes_ratio = 3.39106655
+maximum_observed_to_lobes_ratio = 7.7166404
+fraction_of_overlap_points_observed_above_lobes = 1
+
+Interpretation caveat:
+Figure 3 does not measure f(latitude). The 60-to-80-degree transition is a stated heuristic.
+The Figure 8 residual is descriptive; ISO aperture variation and model uncertainty are omitted.

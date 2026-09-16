@@ -1,0 +1,35 @@
+Whole-Homunculus two-component MCMC
+source = cgs conversion of Smith et al. 2003 Figure 8 digitization
+input_flux_unit = erg s^-1 cm^-2 Hz^-1
+likelihood_flux_unit = erg s^-1 cm^-2 Hz^-1
+reported_and_plotted_flux_unit = erg s^-1 cm^-2 Hz^-1
+fixed_dust_mass_fractions = silicate:0.990,corundum:0.005,iron:0.005
+f_dense is fitted; f_rare = 1 - f_dense
+projected_area_arcsec2 = 76.092209932
+fitted_points_2_to_100_micron = 145
+all_observed_points = 166
+descriptive_chi_square = 482.71626
+degrees_of_freedom = 137
+descriptive_reduced_chi_square = 3.5234763
+rms_observed_over_model_minus_one = 0.090385389
+diagnostic_caveat = digitized trace points are correlated and aperture systematics are omitted
+random_seed = 20260909
+walkers = 50
+chain_steps = 12000
+discarded_steps = 2000
+thinning = 15
+mean_acceptance_fraction = 0.370897
+formal_50tau_convergence = YES
+post_burn_steps = 10000
+approximately_needed_steps = 7800
+
+parameter,median,p16,p84
+T_dense_K,222.8455539,220.3175929,225.2654484
+T_rare_K,565.5672506,553.2357115,579.3811112
+log10_Sigma_dense,-1.795366246,-1.816713949,-1.771930356
+log10_Sigma_rare,-5.422437548,-5.47483116,-5.373026833
+small_grain_weight,0.2024552732,0.2006232863,0.2063692354
+a_small_micron,0.3651045999,0.3079200008,0.3914276654
+a_large_micron,5.705013908,5.359196132,5.885386259
+f_dense_area,0.1496365706,0.1459867602,0.1535942887
+f_rare_area,0.8503634294,0.8464057113,0.8540132398
