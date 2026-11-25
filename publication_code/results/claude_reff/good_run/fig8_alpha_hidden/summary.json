@@ -1,0 +1,130 @@
+{
+  "posterior_source": "/Users/maggi/Documents/ChatGPT/eta carinae and the homunculus nebula/publication_code/results/claude_reff/smith_rear/mcmc_smith_rear_front80",
+  "posterior_draws_attempted": 2000,
+  "posterior_draws_additive_feasible": 1995,
+  "posterior_draws_rejected": 5,
+  "additive_feasible_fraction": 0.9975,
+  "representative_posterior_index": 12403,
+  "representative_selection": "actual posterior draw nearest the joint local posterior-predictive median in mean squared log flux",
+  "global_calibration_amplitude": {
+    "q16": 0.9090932803314,
+    "median": 1.0522656254199643,
+    "q84": 1.1897966819378154
+  },
+  "alpha_additive_feasible": {
+    "q16": 0.487342194662292,
+    "median": 0.527542470186205,
+    "q84": 0.5670032433220834
+  },
+  "tau_foreground_100": {
+    "q16": 0.4507795920465112,
+    "median": 0.4975648843090251,
+    "q84": 0.5415606175686978
+  },
+  "projected_area_arcsec2": {
+    "q16": 2.773319853302927,
+    "median": 2.9921794582912957,
+    "q84": 3.1797493261041
+  },
+  "added_hidden_plus_screen_total_mass_Msun": {
+    "q16": 5.842810277752345,
+    "median": 6.382693934168169,
+    "q84": 6.812980231942037
+  },
+  "conditional_alpha_weighted_lobe_mass_Msun": {
+    "q16": 2.4059649437751287,
+    "median": 3.3079165624772164,
+    "q84": 4.732084147314278
+  },
+  "foreground_fit_rms_log_residual": {
+    "q16": 0.0459364790602837,
+    "median": 0.05880209824165212,
+    "q84": 0.08226302016784101
+  },
+  "foreground_fit_maximum_absolute_fractional_residual": {
+    "q16": 0.11098168774403286,
+    "median": 0.15796560838162432,
+    "q84": 0.2143987942026001
+  },
+  "hidden_temperature_K_fixed": 800.0,
+  "tau_hot_100_fixed": 1.0,
+  "temperature_beta": 0.0,
+  "post_fit_column_scale_s": 1.0,
+  "one_shared_calibration_amplitude_applied_to_both_areas": true,
+  "spatial_uncertainty_treatment": "local posterior propagated draw by draw through one fixed, posterior-representative Smith-geometry plus nominal-ISO operator",
+  "spatial_geometry_or_ISO_response_resampled": false,
+  "spatial_diagnostics": {
+    "area1": {
+      "column_normalization_mode": "aperture_mean_total_los",
+      "post_fit_flux_rescaling_applied": false,
+      "universal_dense_covering_fraction": 0.5,
+      "anchor_latitude_deg": 60.0,
+      "anchor_T_dense_K": 123.20987633844045,
+      "anchor_T_rare_K": 260.328789318143,
+      "target_sigma_dense_total_LOS_g_cm2": 0.0010907050501324537,
+      "recovered_sigma_dense_total_LOS_g_cm2": 0.0010907050501324535,
+      "target_sigma_rare_total_LOS_g_cm2": 1.5634880495348527e-05,
+      "recovered_sigma_rare_total_LOS_g_cm2": 1.563488049534852e-05,
+      "predicted_anchor_aperture_flux_Jy_for_1arcsec2": 230.31366312359913,
+      "mapped_aperture_front_latitude_min_deg": 52.5,
+      "mapped_aperture_front_latitude_mean_deg": 60.149892163910856,
+      "mapped_aperture_front_latitude_max_deg": 63.5,
+      "mapped_aperture_back_latitude_min_deg": 42.5,
+      "mapped_aperture_back_latitude_mean_deg": 48.008267433501075,
+      "mapped_aperture_back_latitude_max_deg": 54.5,
+      "dense_fraction_clipped_to_grain_bounds": 0.0,
+      "rare_fraction_clipped_to_grain_bounds": 0.0,
+      "dense_a_min_micron": 4.146309240825026,
+      "dense_a_max_micron": 8.57122928450726,
+      "rare_a_min_micron": 1.068637650917115,
+      "rare_a_max_micron": 2.2090822936895247,
+      "response_labels": [
+        "LWS_full_model_field",
+        "SWS_14x20_top_hat",
+        "SWS_14x27_top_hat",
+        "SWS_20x27_top_hat",
+        "SWS_20x33_top_hat"
+      ]
+    },
+    "area2": {
+      "column_normalization_mode": "front_radial_anchor",
+      "post_fit_flux_rescaling_applied": false,
+      "universal_dense_covering_fraction": 0.444,
+      "anchor_latitude_deg": 80.0,
+      "anchor_T_dense_K": 116.1642957696266,
+      "anchor_T_rare_K": 245.44225981230582,
+      "target_sigma_dense_total_LOS_g_cm2": 0.0010328942716122014,
+      "recovered_sigma_dense_total_LOS_g_cm2": 0.0009357150553685788,
+      "target_sigma_rare_total_LOS_g_cm2": 2.8752300387490796e-05,
+      "recovered_sigma_rare_total_LOS_g_cm2": 2.6047158057195627e-05,
+      "predicted_anchor_aperture_flux_Jy_for_1arcsec2": 325.46579483499636,
+      "mapped_aperture_front_latitude_min_deg": 73.5,
+      "mapped_aperture_front_latitude_mean_deg": 81.69938414164741,
+      "mapped_aperture_front_latitude_max_deg": 89.5,
+      "mapped_aperture_back_latitude_min_deg": 38.5,
+      "mapped_aperture_back_latitude_mean_deg": 46.470169361046956,
+      "mapped_aperture_back_latitude_max_deg": 52.5,
+      "dense_fraction_clipped_to_grain_bounds": 0.011111111111111112,
+      "rare_fraction_clipped_to_grain_bounds": 0.0,
+      "dense_a_min_micron": 4.978470905388763,
+      "dense_a_max_micron": 10.0,
+      "rare_a_min_micron": 1.7042139154856586,
+      "rare_a_max_micron": 3.522942301469279,
+      "target_sigma_dense_front_radial_g_cm2": 0.0003903498918700829,
+      "recovered_sigma_dense_front_radial_g_cm2": 0.0003903498918700829,
+      "target_sigma_rare_front_radial_g_cm2": 1.0866027294114963e-05,
+      "recovered_sigma_rare_front_radial_g_cm2": 1.0866027294114963e-05,
+      "target_sigma_dense_back_radial_g_cm2": 0.0010017901004856916,
+      "smith_curve_sigma_dense_back_radial_g_cm2": 0.0010017901004244294,
+      "target_sigma_rare_back_radial_g_cm2": 2.7886464942264224e-05,
+      "smith_curve_sigma_rare_back_radial_g_cm2": 2.788646494055889e-05,
+      "response_labels": [
+        "LWS_full_model_field",
+        "SWS_14x20_top_hat",
+        "SWS_14x27_top_hat",
+        "SWS_20x27_top_hat",
+        "SWS_20x33_top_hat"
+      ]
+    }
+  }
+}

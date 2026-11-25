@@ -1,0 +1,20 @@
+{
+  "amplitude_mass_pearson_correlations": {
+    "area1_LOS_corrected_mass": -0.35328901332449064,
+    "area2_front_LOS_corrected_mass": -0.3643394433545358
+  },
+  "amplitude_pearson_correlations_with_log_columns": {
+    "area1_log10_sigma_total_LOS_g_cm2": -0.3837801006374389,
+    "area2_log10_sigma_dense_total_LOS_g_cm2": -0.4340812263110162,
+    "area2_log10_sigma_rare_total_LOS_g_cm2": -0.5341667160322753
+  },
+  "amplitude_spearman_correlations_with_log_columns": {
+    "area1_log10_sigma_total_LOS_g_cm2": -0.37582989325788724,
+    "area2_log10_sigma_dense_total_LOS_g_cm2": -0.4330410167807032,
+    "area2_log10_sigma_rare_total_LOS_g_cm2": -0.5162583658390518
+  },
+  "important_caveat": "Correlation diagnoses posterior trade-off, not an exact null direction; Jacobian rank and singular values test local exactness.",
+  "interpretation": "moderate posterior degeneracy",
+  "linear_R_squared_predicting_amplitude_from_three_log_columns": 0.4034636143358541,
+  "maximum_absolute_amplitude_column_pearson_correlation": 0.5341667160322753
+}

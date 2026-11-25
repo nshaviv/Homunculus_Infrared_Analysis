@@ -1,0 +1,1880 @@
+\documentclass[linenumbers]{aastex701}
+\usepackage{amsmath}
+\usepackage{flafter}
+\usepackage{float}
+\usepackage{placeins}
+ 
+\newcommand{\vdag}{(v)^\dagger}
+\newcommand\aastex{AAS\TeX}
+\newcommand\latex{La\TeX}
+ 
+% Force graphics to render even if a package or compiler flag enabled draft mode
+\setkeys{Gin}{draft=false}
+ 
+\ifdefined\pdfdraftmode
+    \pdfdraftmode=0
+\fi
+ 
+\begin{document}
+ 
+\title{Spatially Resolved Modeling of the Homunculus Nebula Dust Emission, and its Mass}
+ 
+ 
+ 
+\newcommand{\etacar}{\ensuremath{\eta\ \mathrm{Car}}}
+ 
+%\author%[orcid=0000-0000-00000001,sname='North America']
+\author[orcid=0009-0001-9402-6011]{Alona Cohen}
+%\altaffiliation{Hebrew University of Jerusalem}
+\affiliation{Racah Institute of Physics, The Hebrew University of Jerusalem, Jerusalem 9190401, Israel}
+\email[show]{alona.cohen1@mail.huji.ac.il}  
+ 
+\author[orcid=0000-0003-3894-8422]{Nir J.\ Shaviv} 
+%\altaffiliation{Las Campanas Observatory}
+\affiliation{Racah Institute of Physics, The Hebrew University of Jerusalem, Jerusalem 9190401, Israel}
+\email[show]{nir.shaviv@mail.huji.ac.il}
+ 
+ 
+\begin{abstract}
+We revisit historical infrared observations of the Homunculus nebula and use
+spatially resolved measurements to examine its dust structure and mass
+distribution. We model the emitted infrared spectra in two representative
+regions of the polar lobes, first with a homogeneous single-component dust
+model and then with an inhomogeneous two-component model containing dense and
+rarefied material. The two-component treatment provides a substantially better physical description of the data than the single-phase model. 
+After converting the inferred line-of-sight
+column densities into radial column densities and adopting
+$M_{\rm tot}/M_{\rm dust}=100$, the two independent regional normalizations
+bracket the combined mass of the polar lobes at approximately
+$2.7$--$4.7\,M_\odot$. This is substantially lower than mass estimates based
+on the spatially integrated infrared emission, which therefore cannot be
+assigned to the lobes alone.  The observations instead favor low-mass polar
+lobes together with an additional, obscured central component that
+contributes significantly to the integrated infrared spectrum. In particular, 
+it explains the short and long wavelength wings in the integrated spectrum. 
+It requires approximately $6.3$--$8.5\,M_\odot$ under the
+adopted total-to-dust conversion.  The lower value counts only the hidden
+component, assuming the foreground is already included in the lobes, whereas
+the upper value assumes the screen is additional material.  Thus, the total
+Homunculus mass is estimated to be 9 to 13 $M_\odot$,
+while the total kinetic energy to be about $(0.6 - 1.1) \times10^{49}\ \mathrm{erg}$.
+\end{abstract}
+ 
+\keywords{\uat{Luminous blue variable stars}{944} --- \uat{Circumstellar dust}{236} --- \uat{Circumstellar shells}{242} --- \uat{Stellar mass loss}{1613} --- \uat{Massive stars}{732} --- \uat{Infrared astronomy}{786}}
+ 
+ 
+ 
+\section{Introduction}
+\label{sec:introduction}
+ 
+The nineteenth-century Great Eruption of \etacar\ produced the bipolar
+Homunculus nebula and removed an unusually large amount of material from the
+central system. Early estimates placed its mass near $2$--$3\,M_\odot$
+\citep{Cox:1995,Davidson:1997,Smith:1998}. Infrared dust modeling later raised
+this scale because cooler dust requires more mass to reproduce a given
+luminosity. Published estimates include $\gtrsim15\,M_\odot$
+\citep{Morris:1999}, $\gtrsim12\,M_\odot$ \citep{Smith:2003}, and
+$\gtrsim45\,M_\odot$ from infrared-to-submillimeter modeling
+\citep{Morris2017}. Double-shell models of the H$_2$ and
+$\mathrm{[Fe\,II]}$-emitting layers have similarly implied
+$15$--$35\,M_\odot$ \citep{Smith:2007}. These mass estimates remain sensitive
+to the adopted dust temperatures, opacities, and dust-to-gas conversion.
+ 
+Most infrared mass determinations are based on the spatially integrated
+spectrum and describe large portions of the nebula using a small number of
+dust components. The resolved Homunculus, however, is strongly
+inhomogeneous: bright regions separated by dark lanes reveal a two-phase
+structure.  The integrated emission therefore combines regions with
+different temperatures, optical depths, and grain properties, and assigning
+all of it to the polar lobes can bias their inferred mass.
+ 
+Velocity-resolved H$_2$ and $\mathrm{[Fe\,II]}$ spectroscopy provides a way
+to use local measurements instead. \citet{Smith:2006_Structure}
+reconstructed the three-dimensional geometry of the Homunculus and derived
+the latitude dependence of its expansion velocity and mass distribution.
+This structure allows a column density measured in one resolved region to
+normalize a model of the polar lobes, provided that the observed
+line-of-sight column density is distinguished from the radial column density required for
+the physical mass calculation.
+ 
+Independent recent analyses also favor a lower mass scale.
+\citet{YuvalPreprint} inferred a mass of a few solar masses from attenuation
+through the Homunculus. Similarly, \citet{Pistinner2026} obtained a low H~I
+mass by interpreting the broad H$\beta$ wings as Raman-scattered radiation.
+Because neither method relies on decomposing the integrated infrared
+spectrum into dust temperatures, these results motivate a spatially resolved
+reassessment of the infrared mass.
+ 
+Here we model infrared spectra from two apertures located away from the
+central core, taken by \cite{Smith:2003}. We first apply a homogeneous single-phase dust model and then
+an inhomogeneous two-phase model containing dense and rarefied material. The
+inferred local column densities are combined with the geometrical and kinematic
+structure of the Homunculus to obtain independent estimates of the polar-lobe
+mass. We then compare the predicted lobe emission with the observed
+$18\,\mu\mathrm{m}$ morphology and integrated spectrum. The locally
+normalized models reproduce parts of the faint outer emission but leave a
+large central residual.  The integrated infrared emission therefore cannot
+be assigned entirely to the polar lobes, and the lobe mass can be separated
+from additional material in the central and equatorial Homunculus.
+ 
+Section~\ref{sec:data} describes the observational data and physical inputs.
+Sections~\ref{sec:modeling_local_spectra} and
+\ref{sec:modeling_lobe_mass} present the spectral and mass models.
+Section~\ref{sec:residual_flux} examines the spatial and spectral residuals,
+and Section~\ref{sec:discussion_conclusions} summarizes the conclusions.
+ 
+\section{The Data}
+\label{sec:data}
+ 
+\subsection{Spatially resolved infrared observations}
+ 
+We used the spatially resolved mid-infrared observations of the Homunculus
+presented by \citet{Smith:2003}. Our analysis concentrates on two apertures
+located away from the central source, as shown in
+Figure~\ref{fig:aperture_locations}. Restricting the local spectral modeling
+to these positions reduces contamination from the central source, the
+equatorial skirt, and other structures projected near the center of the
+nebula.
+ 
+Area~1 samples the wall of the southeastern lobe at a representative absolute
+latitude of approximately \(60^\circ\). Area~2 samples a more polar region,
+represented by an absolute latitude of approximately \(80^\circ\). These
+latitudes connect the local column densities to the latitude-dependent
+structure of the Homunculus.
+ 
+The measured infrared surface-brightness spectra in these apertures constrain
+both dust models.  The single-phase calculation adopts the
+\(18\,\mu\mathrm{m}\) optical depths from the color-temperature optical-depth
+map of \citet{Smith:2003}.  The two-phase calculation infers the
+line-of-sight column densities by fitting the local spectra.  Archival
+HST/ACS HRC F220W and F550M images were also used to
+estimate the projected dense-component covering fraction in each aperture;
+the measurement procedure is described in
+Section~\ref{sec:two_phase_model}.
+ 
+\subsection{Flux uncertainties}
+\label{sec:flux_uncertainties}
+ 
+Each flux density is assigned the uncertainty
+\begin{equation}
+    \sigma_{F_\nu}=\left[(0.05\,F_\nu)^2+(3~\mathrm{Jy})^2\right]^{1/2}.
+    \label{eq:flux_uncertainty}
+\end{equation}
+The additive term corresponds to the background noise level of the
+18~$\mu$m map \citep[][Figure~5]{Smith:2003}.  The multiplicative term is
+more subtle.  \citet{Smith:2003} quote a 10--20\% uncertainty in the
+absolute flux calibration.  Such an error, however, shifts all the points of
+a given spectrum coherently, whereas the spectral shape, and with it the
+inferred temperatures and grain sizes, is limited only by the
+point-to-point scatter, which is considerably smaller.  We therefore adopt a
+5\% uncertainty per point and treat the coherent part separately.
+ 
+Since we lack the information required to calibrate each point
+independently, we describe the coherent part by a single amplitude $A$,
+which multiplies the model spectra of both apertures and is sampled in the
+MCMC together with the physical parameters.  We impose on $A$ a Gaussian
+prior centered at unity with a width of 15\%, namely, the middle of the
+quoted range.  Note that $A$ enters only through the likelihood; it is
+applied neither to the column densities nor to the masses derived from them.
+Its posterior is nonetheless a useful consistency check, since a model which
+correctly describes the data should not require $A$ to depart from unity by
+much more than the calibration uncertainty.  The values obtained for the two models are
+given in Sections~\ref{sec:single_phase_fixed_tau}
+and~\ref{sec:two_phase_model}.
+ 
+ 
+ 
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=\textwidth]
+        {../figures/fig01_apertures.png}
+    \caption{
+    Locations of the two apertures used for the spatially resolved spectral
+    modeling. Panel (a) shows the \(18\,\mu\mathrm{m}\) reference map reproduced
+    from \citet{Smith:2003}, on which Areas~1 and~2 are marked. Panel (b) shows
+    the corresponding regions transferred to an HST/ACS F550M image. Area~1 samples the lobe near a representative
+    absolute latitude of \(60^\circ\), while Area~2 samples the more polar
+    region near \(80^\circ\).}
+    \label{fig:aperture_locations}
+\end{figure*}
+ 
+\subsection{Latitude-dependent structure}
+ 
+To extrapolate the locally inferred dust column densities over the bipolar lobes, we
+adopted the mass-per-solid-angle and expansion-velocity distributions derived
+by \citet{Smith:2006_Structure}. These distributions were constructed from
+the observed Doppler structure of the molecular hydrogen and
+\(\mathrm{[Fe\,II]}\) emission and are specified as functions of Homunculus
+latitude.
+ 
+Together, the adopted mass-per-solid-angle distribution, velocity law, and projected
+geometry determine the relation between the column density observed along the line
+of sight and the radial column density extending outward from the central source.
+ 
+\subsubsection{Projected-column density conversion implied by the
+mass-per-solid-angle distribution}
+\label{sec:los_to_radial_column}
+ 
+The LOS-to-radial conversion is conditional on the adopted
+latitude-dependent mass-per-solid-angle profile.  For a given total lobe
+mass, that profile fixes the radial surface column density assigned to each shell
+latitude; projecting the weighted shell at the observed inclination then
+determines the column density accumulated along a given sight line.  Hence
+the coefficients derived below depend on the adopted $dM/d\Omega$
+distribution, as well as on the velocity law, ejection duration, orientation,
+and aperture location.  They are not distribution-independent inclination
+factors.
+ 
+We distinguish opacity per unit dust mass, $\kappa_{\lambda}^{\mathrm d}$,  from opacity per unit total
+(gas-plus-dust) mass, of dust, $\kappa_{\lambda}^{\mathrm{tot}}$.  With the adopted total-to-dust mass ratio
+$\mathcal{R}_{\mathrm{td}}=100$, the two conventions satisfy
+\begin{equation}
+    \kappa_{\lambda}^{\mathrm{tot}}
+    =\frac{\kappa_{\lambda}^{\mathrm d}}{\mathcal{R}_{\mathrm{td}}},
+    \qquad
+    \tau_\lambda
+    =\kappa_{\lambda}^{\mathrm d}\Sigma^{\mathrm{LOS}}
+    =\kappa_{\lambda}^{\mathrm{tot}}
+     \Sigma_{\mathrm{tot}}^{\mathrm{LOS}},
+    \label{eq:tau_los_column}
+\end{equation}
+where $\Sigma_{\mathrm{tot}}^{\mathrm{LOS}}=
+\mathcal{R}_{\mathrm{td}}\Sigma^{\mathrm{LOS}}$.  Here
+$\Sigma^{\mathrm{LOS}}$ denotes the dust column density.  Both forms give
+the same optical depth.  This convention applies to both spectral models
+developed below.
+ 
+The mass normalization instead requires a different column density.  Material
+ejected from the central star is distributed radially, so the mass per solid angle at
+latitude $\theta$ is
+\begin{equation}
+    \left.\frac{dM}{d\Omega}\right|_\theta
+    =\Sigma_{\mathrm{tot}}^{\mathrm{rad}}(\theta)R(\theta)^2,
+    \label{eq:radial_column_mass_per_solid_angle}
+\end{equation}
+where $\Sigma_{\mathrm{tot}}^{\mathrm{rad}}$ is the radial ejecta column density and
+$R(\theta)$ is the shell radius. An observed ray generally crosses the shell
+obliquely and may intercept more than one shell surface.  The relation between
+LOS and radial column density is therefore geometry dependent and must be calculated
+for each aperture.  Directly substituting the total observed LOS column density into
+Equation~\ref{eq:radial_column_mass_per_solid_angle} could double-count
+multiple crossings and mis-normalize the physical mass.
+ 
+We calculated the conversion using the finite-duration projected-column density
+model illustrated in Figure~\ref{fig:general}.  The model adopts
+shape-preserving piecewise-cubic interpolants to the latitude-dependent
+velocity and mass distributions of \citet{Smith:2006_Structure}, a central
+expansion age of 160~yr, and a polar-axis inclination of $41^\circ$ to the
+line of sight.  A 20~yr ejection is represented by 101 uniformly spaced
+launch-time layers, and all front and rear shell crossings along each sight
+line are included.
+ 
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+        {../figures/fig02_los_column.png}
+    \caption{Projected total line-of-sight gas column density implied by the
+    adopted mass-per-solid-angle distribution for the finite-duration
+    Homunculus model, normalized to a combined lobe mass of
+    $1\,M_\odot$. The calculation uses the latitude-dependent mass and
+    velocity distributions of \citet{Smith:2006_Structure}, a polar-axis
+    inclination of $41^\circ$, and a 20~yr ejection represented by 101
+    launch-time layers. Contributions from all shell crossings are added.
+    Relative to an infinitesimally thin shell, the limb-enhanced column density is
+    distributed across the finite radial width of the ejecta. This geometric
+    model is used to determine the aperture-specific conversion between
+    observed LOS and physical radial column densities; it is not a fit to the infrared
+    image.}
+    \label{fig:general}
+\end{figure}
+ 
+For a shell element with
+surface column density $\Sigma_{\mathrm{surf},k}$ and outward normal
+$\hat{\boldsymbol n}_k$, its contribution is
+\begin{equation}
+    \Sigma^{\mathrm{LOS}}
+    =\sum_k
+    \frac{\Sigma_{\mathrm{surf},k}}
+         {|\hat{\boldsymbol n}_k\!\cdot\!\hat{\boldsymbol \ell}|},
+    \label{eq:projected_shell_column}
+\end{equation}
+where $\hat{\boldsymbol \ell}$ points toward the observer. The numerical
+model was normalized to $1\,M_\odot$, allowing the radial and projected
+column densities at each aperture to be expressed as coefficients per unit mass.
+Here $K_{\mathrm{radial},i}$ denotes the radial column density at aperture $i$ per
+unit combined lobe mass, whereas $K_{\mathrm{LOS},i}$ denotes the projected
+column density accumulated along the corresponding sight line per unit combined
+lobe mass, including every shell crossing represented by the model.  Both
+coefficients have units of
+$\mathrm{g\,cm^{-2}}\,M_\odot^{-1}$.  Their dimensionless ratio defines the
+aperture-specific conversion factor,
+\begin{equation}
+    C_i
+    \equiv
+    \frac{K_{\mathrm{radial},i}}{K_{\mathrm{LOS},i}},
+    \qquad
+    \Sigma_{i}^{\mathrm{rad}}
+    =C_i\Sigma_i^{\mathrm{LOS}}.
+    \label{eq:los_to_radial_conversion}
+\end{equation}
+At the Area~1 latitude, $\theta_1=60^\circ$, the model gives
+\begin{equation}
+    K_{\mathrm{radial},1}=0.0053,
+    \qquad
+    K_{\mathrm{LOS},1}=0.017,
+    \qquad
+    C_1=0.30,
+    \label{eq:area1_los_correction_values}
+\end{equation}
+At the Area~2 latitude, $\theta_2=80^\circ$, the single-crossing normalization
+used in the
+single-phase calculation gives
+\begin{equation}
+    K_{\mathrm{radial},2}=0.0032,
+    \qquad
+    K_{\mathrm{LOS},2}=0.0077,
+    \qquad
+    C_2=0.41.
+    \label{eq:area2_los_correction_values}
+\end{equation}
+These factors are geometric conversions, not fit parameters.  The LOS
+column densities enter the spectral likelihood, and only the derived radial
+column densities enter the mass calculation.
+ 
+\paragraph{Latitude-distribution normalization.}
+Let $S(\theta)$ denote the shape of the mass-per-solid-angle distribution of
+\citet{Smith:2006_Structure}, with $\theta$ measured from the equator. For an
+aperture centered at $\theta_i$, we normalize the supplied shape to its local
+radial column density by defining
+\begin{equation}
+    f_i(\theta)=\frac{S(\theta)}{S(\theta_i)}.
+    \label{eq:latitude_shape_normalization}
+\end{equation}
+We adopt a total-to-dust mass conversion factor of 100 throughout.  The mass
+in both lobes is then
+\begin{equation}
+    M_{\mathrm{lobes},i}
+    =4\pi
+    \Sigma_{\mathrm{tot},i}^{\mathrm{rad}}R(\theta_i)^2
+    \int f_i(\theta)\,d(\sin\theta).
+    \label{eq:global_lobe_mass_normalization}
+\end{equation}
+The radius $R(\theta)$ in
+Equation~\ref{eq:global_lobe_mass_normalization} is a physical radius,
+calculated from $R(\theta)=v(\theta)t_{\mathrm{kin}}$.  Adopting
+$t_{\mathrm{kin}}=160$~yr and the velocity law of
+\citet{Smith:2006_Structure} gives
+$R(60^\circ)=2.91\times10^{17}$~cm and
+$R(80^\circ)=3.29\times10^{17}$~cm.  At a distance of 2.3~kpc, these radii
+subtend $8.46\arcsec$ and $9.57\arcsec$, respectively.  The finite-duration
+projection used an age of 160~yr to calculate the conversion coefficients in
+Equation~\ref{eq:los_to_radial_conversion}.
+Each aperture thus provides an independent normalization of the same
+latitude profile, and the agreement between the two is a test of the model.
+ 
+\subsection{Dust optical data}
+ 
+Previous observations and fits indicate silicate dust, corundum and iron
+in \etacar\ \citep{Chesneau2005,Morris2017}, and we use the
+wavelength-dependent absorption opacities of these species.  Silicates
+produce most of the emission; the two secondary species are added with a
+total mass fraction of 1\%.  Other species gave very poor fits. For the silicate component, we adopted the Astronomical Silicate optical data constructed by
+\citet{DraineLee1984} and subsequently extended by
+\citet{LaorDraine1993}. The optical data of metallic iron were taken
+from the infrared and far-infrared measurements of
+\citet{Ordal1985}. For corundum
+(\(\alpha\)-\(\mathrm{Al_2O_3}\)), we used optical data drawn from the
+temperature-dependent laboratory measurements of \citet{Zeidler2013}.
+ 
+For each trial grain-size distribution, the tabulated complex refractive
+indices were interpolated onto the model wavelength grid. Mie theory for
+spherical grains was then used to calculate the absorption efficiency
+\(Q_{\mathrm{abs}}(a,\lambda)\). The corresponding mass absorption
+coefficient was obtained by integrating over the adopted grain-size
+distribution. The compositional fractions and grain-size parameterizations differ
+between the single-phase and two-phase models and are given in the
+respective sections.
+ 
+\section{Modeling the Local Spectra}
+\label{sec:modeling_local_spectra}
+ 
+We begin with the two off-center apertures, where contamination by the
+equatorial skirt and unresolved central source is reduced.  All quoted
+surface densities in this section are dust column densities along the observer's line
+of sight unless explicitly labeled as radial column densities.
+ 
+\subsection{Single-phase model with prescribed 18~$\mu$m optical depths}
+\label{sec:single_phase_fixed_tau}
+ 
+We first tested whether the spectra of the two apertures can be reproduced by
+a homogeneous, single-phase dust model.  Here ``homogeneous'' means that both
+apertures share the same dust composition and grain-size distribution.  The
+dust temperatures and column densities are allowed to differ between the two
+lines of sight.  The shared distribution is then interpreted as a
+nebula-wide dust model when the local column densities are used to normalize
+the latitude-dependent mass distribution.
+ 
+In the single-phase model, the adopted 18~$\mu$m optical depths were read
+from the optical-depth map of \citet{Smith:2003}.  The dust column densities obtained
+from $\tau_{18}/\kappa_{18}^{\mathrm d}$ are therefore LOS column densities.
+ 
+\subsubsection{Dust opacity and radiative transfer}
+ 
+We adopted a continuous power-law grain-size distribution,
+\begin{equation}
+    \frac{dN}{da}=C a^{-q},
+    \qquad a_{\min}\leq a\leq a_{\max},
+    \label{eq:single_phase_size_distribution}
+\end{equation}
+where $a_{\min}$, $a_{\max}$, and $q$ are common to both apertures.  The dust
+mixture contains silicate, corundum, and metallic iron with fixed mass
+fractions of 0.99, 0.005, and 0.005, respectively.  For each composition and
+grain radius, we calculated the absorption efficiency $Q_{\rm abs}$ using Mie
+theory and obtained the mass absorption coefficient from
+\begin{equation}
+    \kappa_\lambda^{\mathrm d}(a)
+    =\frac{3Q_{\rm abs}(\lambda,a)}{4a\rho_{\rm gr}},
+    \label{eq:single_phase_mie_kappa}
+\end{equation}
+where $\rho_{\rm gr}$ is the material density.  The opacity of the size
+distribution was evaluated as the dust-mass-weighted mean,
+\begin{equation}
+    \kappa_{\lambda,\mathrm{eff}}^{\mathrm d}
+    =
+    \frac{
+        \displaystyle\int_{a_{\min}}^{a_{\max}}
+        \kappa_\lambda^{\mathrm d}(a)a^{3-q}\,da
+    }{
+        \displaystyle\int_{a_{\min}}^{a_{\max}}
+        a^{3-q}\,da
+    }.
+    \label{eq:single_phase_effective_kappa}
+\end{equation}
+ 
+The emergent flux density from aperture $i$ was modeled as an isothermal
+slab,
+\begin{equation}
+    F_{\nu,i}(\lambda)
+    =\Omega_{\rm ap} B_\nu(\lambda,T_i)
+    \left[1-\exp\left(-\tau_{\lambda,i}\right)\right],
+    \label{eq:single_phase_flux}
+\end{equation}
+where $\Omega_{\rm ap}$ is the solid angle of the $1~\mathrm{arcsec^2}$
+aperture.  The optical depth is
+\begin{equation}
+    \tau_{\lambda,i}
+    =\kappa_{\lambda,\mathrm{eff}}^{\mathrm d}
+     \Sigma_i^{\mathrm{LOS}},
+    \label{eq:single_phase_tau}
+\end{equation}
+with $\Sigma_i^{\mathrm{LOS}}$ the dust surface density along
+the observed line of sight.
+ 
+For this version of the model, the optical depths at 18~$\mu$m were prescribed
+from the color-temperature optical-depth map of \citet{Smith:2003}:
+\begin{equation}
+    \tau_{18,1}=0.30,
+    \qquad
+    \tau_{18,2}=0.10.
+    \label{eq:single_phase_prescribed_tau}
+\end{equation}
+The two surface densities are therefore not free parameters.  At every
+posterior evaluation they follow from the shared opacity,
+\begin{equation}
+    \Sigma_i^{\mathrm{LOS}}
+    =\frac{\tau_{18,i}}{\kappa_{18,\mathrm{eff}}^{\mathrm d}},
+    \qquad
+    \tau_{\lambda,i}
+    =\tau_{18,i}
+    \frac{\kappa_{\lambda,\mathrm{eff}}^{\mathrm d}}
+         {\kappa_{18,\mathrm{eff}}^{\mathrm d}}.
+    \label{eq:single_phase_tau_scaling}
+\end{equation}
+The apertures thus have different column densities but the same opacity
+curve.
+ 
+The two spectra were fitted simultaneously with a joint likelihood,
+\begin{equation}
+    \ln\mathcal{L}_{\rm tot}
+    =\ln\mathcal{L}_1+\ln\mathcal{L}_2.
+    \label{eq:single_phase_joint_likelihood}
+\end{equation}
+The five physical parameters were
+\begin{equation}
+    \boldsymbol{\theta}
+    =\left(T_1,T_2,a_{\min},a_{\max},q\right),
+    \label{eq:single_phase_parameters}
+\end{equation}
+together with the calibration amplitude $A$ of
+Section~\ref{sec:flux_uncertainties}, giving six sampled coordinates.  $A$
+multiplies the emergent flux of Equation~\ref{eq:single_phase_flux} after the
+radiative transfer, $F_{\nu,i}^{\rm model}=A\,F_{\nu,i}$, with the prior
+$A\sim\mathcal{N}(1,0.15^2)$ truncated at $A>0$.  One amplitude is used for
+both apertures, since one instrumental calibration applies to both.  It does
+not enter the optical depth, opacity, grain sizes or column densities, and
+hence no derived mass.
+ 
+We adopted uniform bounded priors of $50\leq T_i\leq800$~K,
+$0.1\leq a_{\min}<a_{\max}\leq10~\mu$m, and $2\leq q\leq5$; the radius
+prior was sampled in logarithmic coordinates.  The likelihood was evaluated
+in $\log_{10}F_\nu$ as a Gaussian with the moment-matched width
+\begin{equation}
+    \sigma_{\log_{10}F}
+    =\frac{1}{\ln 10}\,
+     \sqrt{\ln\!\left[1+
+       \left(\frac{\sigma_{F_\nu}}{F_\nu}\right)^{2}\right]},
+    \qquad
+    \sigma_{F_\nu}
+    =\left[(0.05F_\nu)^2+(3~\mathrm{Jy})^2\right]^{1/2},
+    \label{eq:single_phase_noise_model}
+\end{equation}
+where $F_\nu$ is the observed aperture-integrated flux density in
+$\mathrm{erg\,s^{-1}\,cm^{-2}\,Hz^{-1}}$ for a $1~\mathrm{arcsec^2}$ aperture,
+and $1~\mathrm{Jy}=10^{-23}~\mathrm{erg\,s^{-1}\,cm^{-2}\,Hz^{-1}}$.  This is
+the lognormal form of Equation~\ref{eq:flux_uncertainty}.  We used 50 walkers and 25,000 steps, discarded the first 5,000 steps, and
+retained every 50th step.
+ 
+The single-phase calculation keeps the homogeneous dust and the prescribed
+optical depths of \citet{Smith:2003}.  The Area~2 line of sight is one
+effective isothermal slab; its $80^\circ$ foreground and warmer rear
+crossings are not separated.  $T_1$ and $T_2$ are fitted independently, with
+no distance law or ordering imposed.  The fitted $T_2>T_1$ is therefore an
+effective color temperature of the superposed Area~2 emission, raised by the
+warmer rear wall.  This loose temperature treatment gives the single-phase
+model its best chance to fit the data.
+ 
+\subsubsection{Fit results}
+ 
+The posterior medians and central 68\% intervals are listed in
+Table~\ref{tab:single_phase_results}.  The common grain distribution gives an
+18~$\mu$m opacity per unit dust mass of
+\begin{equation}
+    \kappa_{18,\mathrm{eff}}^{\mathrm d}
+    =897^{+67}_{-58}~\mathrm{cm^2\,g_{dust}^{-1}},
+    \label{eq:single_phase_kappa18_result}
+\end{equation}
+The corresponding opacity per unit gas-plus-dust mass is
+$\kappa_{18,\mathrm{eff}}^{\mathrm{tot}}
+=8.97^{+0.67}_{-0.58}~\mathrm{cm^2\,g_{tot}^{-1}}$ for
+$\mathcal{R}_{\mathrm{td}}=100$.  The prescribed optical depths therefore
+imply
+\begin{align}
+    \Sigma_1^{\mathrm{LOS}}
+    &=\left(3.34^{+0.23}_{-0.23}\right)
+      \times10^{-4}~\mathrm{g\,cm^{-2}},\\
+    \Sigma_2^{\mathrm{LOS}}
+    &=\left(1.11^{+0.08}_{-0.08}\right)
+      \times10^{-4}~\mathrm{g\,cm^{-2}}.
+    \label{eq:single_phase_sigma_results}
+\end{align}
+ 
+For the single-phase model we find
+\begin{equation}
+    A=0.37^{+0.037}_{-0.034},
+    \label{eq:single_phase_amplitude_result}
+\end{equation}
+i.e., $4.2\sigma$ below the prior mean, well beyond any plausible
+calibration error.  Because $A$ rescales the spectra of both apertures
+uniformly, this discrepancy cannot be absorbed by a change in temperature,
+grain size or column density, and the failure is therefore in the absolute
+flux level rather than merely in the spectral shape.  We regard this as a
+strong indication against the single-phase description, not as a
+recalibration of the data, and hence do not apply $A$ to any derived
+physical quantity.
+ 
+\begin{deluxetable}{lcc}
+\tablecaption{Homogeneous single-phase joint-fit results
+\label{tab:single_phase_results}}
+\tablehead{
+\colhead{Parameter} & \colhead{Posterior median} & \colhead{68\% interval}
+}
+\startdata
+$T_1$ (K) & 182.5 & $-3.4,+3.6$ \\
+$T_2$ (K) & 270.9 & $-6.7,+7.2$ \\
+$a_{\min}$ ($\mu$m) & 0.19 & $-0.07,+0.15$ \\
+$a_{\max}$ ($\mu$m) & 8.89 & $-1.23,+0.80$ \\
+$q$ & 3.05 & $-0.22,+0.19$ \\
+$A$ & 0.37 & $-0.034,+0.037$ \\
+$\kappa_{18,\mathrm{eff}}^{\mathrm d}$
+    ($\mathrm{cm^2\,g_{dust}^{-1}}$)
+    & 897 & $-58,+67$ \\
+$\kappa_{18,\mathrm{eff}}^{\mathrm{tot}}$
+    ($\mathrm{cm^2\,g_{tot}^{-1}}$)
+    & 8.97 & $-0.58,+0.67$ \\
+$\Sigma_1^{\mathrm{LOS}}$ ($\mathrm{g\,cm^{-2}}$)
+    & $3.34\times10^{-4}$ & $(-0.23,+0.23)\times10^{-4}$ \\
+$\Sigma_2^{\mathrm{LOS}}$ ($\mathrm{g\,cm^{-2}}$)
+    & $1.11\times10^{-4}$ & $(-0.08,+0.08)\times10^{-4}$ \\
+\enddata
+\tablecomments{The optical depths at 18~$\mu$m are fixed.
+$A$ is a single calibration amplitude common to both apertures and carries
+the prior $A\sim\mathcal{N}(1,0.15^2)$; it rescales the predicted flux only
+and does not enter any tabulated column density, opacity, or mass.  The
+total-mass opacity is obtained from the dust opacity using
+$\kappa^{\mathrm{tot}}=\kappa^{\mathrm d}/100$ and is not fitted separately.
+The reported column densities are derived quantities.  Intervals
+give the 16th- and 84th-percentile offsets from the posterior median.}
+\end{deluxetable}
+ 
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=\textwidth]
+        {../figures/fig03_single_phase_fit.pdf}
+    \caption{Simultaneous single-phase fit to the Area~1 and Area~2 infrared
+    spectra.  Open symbols are the measured flux densities.  Solid curves are the
+    posterior-predictive median and the gray bands, mostly hidden under the
+    curves, are the central 68\% posterior-predictive intervals.  The curves
+    include the fitted calibration amplitude, $A=0.37$; namely, the transfer
+    calculation itself lies a factor of 2.7 above both spectra.  Both apertures share the same dust
+    composition and continuous grain-size distribution; only the temperature
+    and the prescribed 18~$\mu$m optical depth differ between the two
+    apertures.}
+    \label{fig:single_phase_joint_fit}
+\end{figure*}
+ 
+Figure~\ref{fig:single_phase_joint_fit} shows that the model reproduces
+parts of both spectra but not both together.  At the posterior median
+$\chi^2=191.9$ for five residual degrees of freedom (six sampled
+coordinates, eleven fluxes), i.e., $\chi^2/\nu=38.4$.  Along the chain the
+median $\chi^2$ is 196.2 (68\% interval 193.2--200.7).  One opacity curve
+and one temperature per aperture cannot reproduce at once the
+short-wavelength emission, the silicate feature and the long-wavelength
+continuum.  The failure persists although each aperture has its own free
+temperature, so it is not caused by an imposed temperature--distance law.
+The data require more than one homogeneous dust phase, and a flux scale that
+no single-phase solution reaches.  A two-phase medium is the physically
+motivated alternative tested next.
+ 
+\subsubsection{Connection to the mass model}
+\label{sec:single_phase_mass}
+ 
+The prescribed optical depths and fitted opacity determine local LOS dust
+column densities.  Their conversion to radial column densities and their normalization of the
+latitude-dependent polar-lobe mass profile are presented together with the
+two-phase results in Section~\ref{sec:modeling_lobe_mass}.
+ 
+% Prevent the single-phase table and fit figure from entering the two-phase section.
+\FloatBarrier
+\subsection{Two-phase model}
+\label{sec:two_phase_model}
+ 
+\subsubsection{Physical motivation}
+ 
+The homogeneous single-phase model cannot reproduce the spectra of both
+apertures with one nebula-wide grain distribution with a single temperature per area.  In particular, the
+Area~1 spectrum requires a warm, optically thin contribution at short
+wavelengths together with a cooler component that gives rise to the longer
+wavelength emission.  Increasing a single temperature to reproduce the
+short-wavelength flux makes the spectrum approach a blackbody too rapidly,
+whereas lowering that temperature suppresses the short-wavelength emission.
+We therefore modeled dense and rarefied dust phases.  The HST-derived
+fraction $f_i$ sets the dense contribution, and $1-f_i$ sets the rarefied
+contribution.  Its geometric use in each aperture is specified below.
+ 
+In the two-phase model, the column densities were fitted directly to the observed
+aperture spectra.  Because these column densities determine the optical depths in the
+radiative-transfer equations, they are likewise LOS quantities.
+ 
+\paragraph{The calculation of the projected covering fractions.}
+The dense-component covering fraction, $f$, was estimated from archival
+HST/ACS HRC images. The Area~1 and Area~2 apertures were transferred from
+the $18\,\mu\mathrm{m}$ reference map to the HST frame by matching the
+projected nebular morphology. Within each aperture, the ratio
+\begin{equation}
+    R_{\mathrm{UV/opt}}
+    =
+    \frac{I(\mathrm{F220W})}{I(\mathrm{F550M})}
+    \label{eq:uv_opt_ratio}
+\end{equation}
+was calculated for every valid pixel. The distribution of
+$R_{\mathrm{UV/opt}}$ was then fitted with a two-component Gaussian mixture,
+\begin{equation}
+    \mathcal{P}(R)
+    =
+    f\,\mathcal{N}\!\left(R\mid\mu_{\mathrm{d}},s_{\mathrm{d}}^{2}\right)
+    +(1-f)\,\mathcal{N}\!\left(R\mid\mu_{\mathrm{r}},s_{\mathrm{r}}^{2}\right),
+    \qquad
+    \mu_{\mathrm{d}}<\mu_{\mathrm{r}}.
+    \label{eq:covering_fraction_mixture}
+\end{equation}
+Here $\mathcal{P}(R)$ is the probability density of the measured ratio,
+$\mathcal{N}(R\mid\mu,s^2)$ is a normalized Gaussian density with mean
+$\mu$ and standard deviation $s$, and the subscripts $\mathrm{d}$ and
+$\mathrm{r}$ denote the dense and rarefied components, respectively.  Thus,
+$\mu_{\mathrm{d}}$ and $\mu_{\mathrm{r}}$ are the mean values of the
+dimensionless ultraviolet-to-optical ratio in the dense and rarefied pixel
+populations, while $s_{\mathrm{d}}$ and $s_{\mathrm{r}}$ are their
+pixel-to-pixel standard deviations.  The mixture weights are $f$ and $1-f$.
+The component with the lower ultraviolet-to-optical ratio was associated
+with the dense phase, since stronger dust attenuation suppresses the F220W
+intensity relative to F550M. Its mixture weight is the projected
+dense-component covering fraction. The adopted values are
+\begin{equation}
+    f_1=0.50,
+    \qquad
+    f_2=0.44.
+    \label{eq:two_phase_covering_fractions}
+\end{equation}
+For the limb-brightened Area~1 ray, $f_1$ can be understood as the
+fraction of the LOS path occupied by dense material.  For Area~2, the same value of $f_2$
+was adopted for the
+dense component in both the foreground and rear shell intersections because
+their clump distributions cannot be separated in the projected HST image.
+ 
+\subsubsection{Grain populations and opacity}
+ 
+Each phase was assigned a continuous power-law grain-size distribution,
+\begin{equation}
+    \frac{dN}{da}=A a^{-p},
+    \qquad
+    a_{\min}\leq a\leq a_{\max,j},
+    \label{eq:two_phase_size_distribution}
+\end{equation}
+where $A$ is the number-normalization constant, $a_{\min}=0.05~\mu$m is
+fixed, and the number-distribution slope $p$ is shared by all phases and
+locations.  The normalization $A$ cancels when the absorption cross section is
+divided by the grain mass to calculate the mass opacity; the fitted dust
+column density supplies the absolute material normalization.  The maximum size is linked to the local
+dust density through
+\begin{equation}
+    a_{\max,j}
+    =a_{\max,\mathrm{d},1}
+    \left(\frac{\rho_j}{\rho_{\mathrm{d},1}}\right)^q ,
+    \label{eq:two_phase_density_size_relation}
+\end{equation}
+where $\rho_{\mathrm{d},1}$ and $\rho_{\mathrm{r},1}$ are the local dust mass
+densities of the dense and rarefied phases in Area~1, respectively, and
+$\rho_j$ is the local dust mass density of phase $j$.  The quantity
+$a_{\max,\mathrm{d},1}$ is the fitted maximum grain size of the dense phase
+in Area~1, and $q$ is a shared empirical density--size exponent.  These
+relations reduce the number of independent grain-size parameters while
+allowing denser material to contain larger grains.
+ 
+For each composition and grain radius, the absorption efficiency was
+calculated using Mie theory.  Because Equation~\ref{eq:two_phase_size_distribution}
+is a number distribution and the grain mass scales as $a^3$, the
+mass-weighted opacity of a phase is
+\begin{equation}
+    \kappa_{\lambda,j}^{\mathrm d}
+    =
+    \frac{
+        \displaystyle\int_{a_{\min}}^{a_{\max,j}}
+        \kappa_\lambda^{\mathrm d}(a)a^{3-p}\,da
+    }{
+        \displaystyle\int_{a_{\min}}^{a_{\max,j}}
+        a^{3-p}\,da
+    }.
+    \label{eq:two_phase_effective_opacity}
+\end{equation}
+The superscript ${\mathrm d}$ denotes opacity per unit dust mass; division by
+$\mathcal{R}_{\mathrm{td}}=100$ gives the corresponding opacity per unit
+gas-plus-dust mass.
+The silicate fraction was fixed at 0.99.  In Area~1 the corundum and iron
+fractions were fixed at 0.005 each.  In Area~2 the corundum fraction was
+fitted between 0 and 0.010, with the remaining non-silicate fraction assigned
+to iron.
+ 
+\subsubsection{Area~1 radiative transfer}
+ 
+Area~1 was treated as a single limb-brightened mixed ray at latitude
+$60^\circ$.  The model identifies $f_1$ with the fraction of the total path
+length occupied by dense material and $1-f_1$ with the fraction occupied by
+rarefied material.  The total LOS dust column density is
+\begin{align}
+    \Sigma_1^{\mathrm{LOS}}
+        &=\left[f_1\rho_{\mathrm{d},1}
+          +(1-f_1)\rho_{\mathrm{r},1}\right]L_1,\\
+    L_1&=\frac{\Sigma_1^{\mathrm{LOS}}}
+        {f_1\rho_{\mathrm{d},1}+(1-f_1)\rho_{\mathrm{r},1}},\\
+    \Sigma_{1,\mathrm{dense}}^{\mathrm{LOS}}
+        &=f_1\rho_{\mathrm{d},1}L_1,\\
+    \Sigma_{1,\mathrm{rare}}^{\mathrm{LOS}}
+        &=(1-f_1)\rho_{\mathrm{r},1}L_1.
+    \label{eq:two_phase_area1_columns}
+\end{align}
+Here $L_1$ is the total LOS path length.  The dense and rarefied path lengths
+are $f_1L_1$ and $(1-f_1)L_1$, respectively.  The two phase column densities
+sum exactly to the fitted total.  Defining
+\begin{equation}
+    \tau_{\lambda,1}
+    =\kappa_{\lambda,\mathrm{dense},1}^{\mathrm d}
+      \Sigma_{1,\mathrm{dense}}^{\mathrm{LOS}}
+     +\kappa_{\lambda,\mathrm{rare},1}^{\mathrm d}
+      \Sigma_{1,\mathrm{rare}}^{\mathrm{LOS}},
+    \label{eq:two_phase_area1_tau}
+\end{equation}
+the emergent intensity is
+\begin{equation}
+    I_{\nu,1}
+    =
+    \frac{1-e^{-\tau_{\lambda,1}}}{\tau_{\lambda,1}}
+    \left[
+      \kappa_{\lambda,\mathrm{dense},1}^{\mathrm d}
+      \Sigma_{1,\mathrm{dense}}^{\mathrm{LOS}}
+      B_\nu(T_{\mathrm{d},1})
+      +
+      \kappa_{\lambda,\mathrm{rare},1}^{\mathrm d}
+      \Sigma_{1,\mathrm{rare}}^{\mathrm{LOS}}
+      B_\nu(T_{\mathrm{r},1})
+    \right].
+    \label{eq:two_phase_area1_transfer}
+\end{equation}
+This expression retains the finite-optical-depth limit and does not replace
+the two phases by a linear average temperature.
+ 
+\subsubsection{Area~2 foreground--background geometry}
+ 
+The Area~2 aperture is transparent enough that its LOS intersects the shell
+twice: the foreground wall at latitude $80^\circ$ and a rear wall at
+$46^\circ$.  The rear crossing is located on the same homologous shell,
+$R(\theta)=v(\theta)t_{\mathrm{kin}}$, that defines the adopted mass
+distribution, by tracing the sight line through the center of the aperture;
+it lies at $0.62\,R_1$ from the star.  The dense and rare column densities fitted for Area~2 are the total
+observed LOS column densities through both crossings.  For either phase $j$, the
+partition is fixed by
+\begin{align}
+    \Sigma_{j,\mathrm{back}}^{\mathrm{rad}}
+        &=Q_{\mathrm{bf}}\,
+          \Sigma_{j,\mathrm{front}}^{\mathrm{rad}},\\
+    \Sigma_j^{\mathrm{LOS}}
+        &=\frac{\Sigma_{j,\mathrm{front}}^{\mathrm{rad}}}{C_{\mathrm{front}}}
+          +\frac{\Sigma_{j,\mathrm{back}}^{\mathrm{rad}}}{C_{\mathrm{back}}},
+    \label{eq:two_phase_area2_partition}
+\end{align}
+where the Smith latitude distribution and the projected shell geometry give
+\begin{equation}
+    Q_{\mathrm{bf}}=2.57,
+    \qquad
+    C_{\mathrm{front}}=0.70,
+    \qquad
+    C_{\mathrm{back}}=2.10.
+    \label{eq:two_phase_area2_geometry_values}
+\end{equation}
+This deterministic solution assigns 0.54 of each fitted Area~2 LOS column density
+to the foreground and 0.46 to the rear.  The LOS column densities enter the
+radiative transfer, whereas the corresponding radial column densities enter the
+density, grain-growth, and mass relations.
+ 
+Figure~\ref{fig:two_phase_transfer_geometry} summarizes the two transfer
+geometries used in the joint likelihood. 
+ 
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=\textwidth]
+        {../figures/fig04_two_phase_geometry.pdf}
+    \caption{Radiative-transfer geometry of the two-phase model.  Dark hatched
+    regions represent dense clumps, pale regions represent rarefied material,
+    and arrows show propagation toward the observer at the left.
+    \textit{(a)} Area~1 is modeled as a single mixed ray at
+    $|\theta|=60^\circ$, with adopted dense path-length fraction $f_1=0.50$.
+    Its fitted line-of-sight column density, $\Sigma_1^{\mathrm{LOS}}$, determines the
+    optical depth in the likelihood.  The column density used for the physical mass
+    normalization is instead
+    $\Sigma_1^{\mathrm{rad}}=C_1\Sigma_1^{\mathrm{LOS}}$, with $C_1=0.30$.
+    The posterior-median fitted temperatures are
+    $T_{\rm d,1}=124.0$~K and $T_{\rm r,1}=265.2$~K.
+    \textit{(b)} The Area~2 sight line intersects an $80^\circ$ foreground
+    wall and a $46^\circ$ rear wall.  For each dust phase, the fitted total
+    LOS column density is partitioned between the foreground and rear crossings with
+    fractions 0.54 and 0.46, respectively.  Their radial conversion
+    factors are $C_{\rm f}=0.70$ and $C_{\rm b}=2.10$.  Both crossings
+    use the measured covering fraction $f_2=0.44$, while their projected
+    clump masks are treated as statistically independent.  Distance scaling
+    of the Area~1 temperatures gives dense/rarefied temperatures of
+    116.9/250.0~K for the foreground and 157.2/336.1~K for the rear wall.
+    The foreground emits directly and attenuates the rear emission, so the
+    emergent intensity is
+    $I_{\nu,2}=E_{\rm f}+{\cal T}_{\rm f}E_{\rm b}$.  LOS column densities therefore
+    enter the radiative transfer, whereas the corresponding radial column densities
+    enter the density, grain-growth, and mass relations.  The schematic is not
+    drawn to scale.}
+    \label{fig:two_phase_transfer_geometry}
+\end{figure*}
+ 
+Only $T_{\mathrm{d},1}$ and $T_{\mathrm{r},1}$ were fitted.  Temperatures at
+the two Area~2 intersections were derived during every posterior evaluation
+from radiative-equilibrium distance scaling,
+\begin{equation}
+    T_j(R)=T_{j,1}
+    \left(\frac{R_1}{R}\right)^{2/(4+\beta)}.
+    \label{eq:two_phase_temperature_scaling}
+\end{equation}
+The run reported here used the fixed value $\beta=0$, and therefore
+$T\propto R^{-1/2}$.  This $\beta$ appears only in the deterministic
+temperature--distance relation; the wavelength-dependent opacity remains
+the full Mie opacity of Equation~\ref{eq:two_phase_effective_opacity}.
+ 
+The foreground and rear projected clump masks were treated as statistically
+independent.  The same measured covering fraction $f_2$ was used for both
+walls because no separate rear-wall fraction is available.  Defining
+\begin{align}
+    E_{\mathrm{front}}
+      &= f_2 B_\nu(T_{\mathrm{d,f}})
+            \left(1-e^{-\tau_{\mathrm{d,f}}}\right)
+       +(1-f_2)B_\nu(T_{\mathrm{r,f}})
+            \left(1-e^{-\tau_{\mathrm{r,f}}}\right),\\
+    {\cal T}_{\mathrm{front}}
+      &= f_2e^{-\tau_{\mathrm{d,f}}}
+        +(1-f_2)e^{-\tau_{\mathrm{r,f}}},\\
+    E_{\mathrm{back}}
+      &= f_2 B_\nu(T_{\mathrm{d,b}})
+            \left(1-e^{-\tau_{\mathrm{d,b}}}\right)
+       +(1-f_2)B_\nu(T_{\mathrm{r,b}})
+            \left(1-e^{-\tau_{\mathrm{r,b}}}\right),
+    \label{eq:two_phase_area2_terms}
+\end{align}
+the total Area~2 intensity is
+\begin{equation}
+    I_{\nu,2}
+    =E_{\mathrm{front}}
+     +{\cal T}_{\mathrm{front}}E_{\mathrm{back}}.
+    \label{eq:two_phase_area2_transfer}
+\end{equation}
+Equation~\ref{eq:two_phase_area2_transfer} includes the blackbody limit of
+each covered phase and attenuates the rear emission by the phase-averaged
+foreground transmission.
+ 
+The likelihoods of the two apertures were added,
+\begin{equation}
+    \ln{\cal L}_{\mathrm{tot}}
+    =\ln{\cal L}_1+\ln{\cal L}_2.
+    \label{eq:two_phase_joint_likelihood}
+\end{equation}
+The model contains the following 11 sampled parameters:
+\begin{equation}
+\begin{split}
+    \boldsymbol{\theta}=\big(&
+    T_{\mathrm{d},1},T_{\mathrm{r},1},p,q,
+    a_{\max,\mathrm{d},1},
+    \log_{10}\!\left(\frac{\rho_{\mathrm{d},1}}{\rho_{\mathrm{r},1}}\right),
+    \log_{10}\Sigma_1^{\mathrm{LOS}},\\
+    &\log_{10}\Sigma_{2,\mathrm{dense}}^{\mathrm{LOS}},
+    \log_{10}\Sigma_{2,\mathrm{rare}}^{\mathrm{LOS}},
+    X_{\mathrm{cor},2},A\big).
+\end{split}
+    \label{eq:two_phase_parameter_vector}
+\end{equation}
+Here the two Area~2 column densities are the total front-plus-rear LOS column
+densities of their respective phases.  The Area~1 density contrast enters as a
+single ratio, because only that ratio affects the likelihood: a common
+rescaling of both densities is exactly compensated by the inverse rescaling
+of the inferred path length $L_1$.  The final coordinate is the calibration amplitude
+introduced in Section~\ref{sec:single_phase_fixed_tau}, with the same prior
+$A\sim\mathcal{N}(1,0.15^2)$ and the same operation: it multiplies the
+complete predicted spectrum of both apertures at every wavelength after the
+radiative transfer, and it does not scale the optical depths, the fitted
+column densities, the temperatures, the grain sizes, or the derived masses.
+We adopted uniform priors within the following bounds:
+\begin{align}
+50 &\leq T_{\mathrm{d},1}<T_{\mathrm{r},1}\leq800~\mathrm{K},
+&2&<p<5, &0&\leq q\leq2,\\
+0.05&<a_{\max,\mathrm{d},1}\leq10~\mu\mathrm{m},
+&0&\leq\log_{10}\!\left(\frac{\rho_{\mathrm{d},1}}{\rho_{\mathrm{r},1}}\right)\leq6,
+&& \\
+-6&\leq\log_{10}\Sigma_1^{\mathrm{LOS}}\leq-1,
+&-6&\leq\log_{10}\Sigma_{2,\mathrm{dense}}^{\mathrm{LOS}}\leq-1,
+&-6&\leq\log_{10}\Sigma_{2,\mathrm{rare}}^{\mathrm{LOS}}\leq-3.5,
+\end{align}
+with $\Sigma_{2,\mathrm{dense}}^{\mathrm{LOS}}>
+\Sigma_{2,\mathrm{rare}}^{\mathrm{LOS}}$ and
+$0\leq X_{\mathrm{cor},2}\leq0.010$.  Derived temperatures and maximum grain
+sizes were additionally required to remain within 50--800~K and
+0.05--10~$\mu$m, respectively.
+ 
+The posterior was sampled with 50 walkers and
+24,000 steps; the first 6,000 steps were discarded and every twentieth
+remaining step was retained, leaving 45,000 posterior samples.  No
+autocorrelation-time stopping criterion was used.  The likelihood is the same
+one used for the single-phase fit: a Gaussian in $\log_{10}F_\nu$ with the
+moment-matched width of Equation~\ref{eq:single_phase_noise_model}, i.e. a 5\%
+fractional uncertainty combined with an additive $3~\mathrm{Jy}$ background
+floor.
+ 
+\subsubsection{Fit results}
+ 
+Figure~\ref{fig:two_phase_joint_fit} shows the simultaneous fit and the
+foreground--rear decomposition of the Area~2 spectrum.  The distance scaling
+gives median Area~2 foreground temperatures of $116.9$ and $250.0$~K for the
+dense and rare phases, respectively, and rear temperatures of $157.2$ and
+$336.1$~K.  Since the rear wall is hotter than the foreground, it supplies
+most of the Area~2 flux.  The inferred density contrast in Area~1 is
+$\log_{10}(\rho_{\mathrm{d},1}/\rho_{\mathrm{r},1})=1.90\,[1.77,2.02]$,
+corresponding to a dense-to-rare ratio of 79.  The absolute density scale is
+not independently constrained: multiplying both Area~1 densities by a common
+factor and dividing the derived path length by the same factor leaves the
+spectrum unchanged.  Only the ratio is a parameter; the common scale is
+absorbed by $L_1$.
+ 
+In the two-phase model, on the other hand, we obtain
+\begin{equation}
+    A=1.05\,[0.91,1.19],
+    \label{eq:two_phase_amplitude_result}
+\end{equation}
+consistent with unity to within 5\% and well inside the 15\% prior.  Thus,
+unlike the single-phase model, the two-phase model reproduces the absolute
+flux of both apertures without requiring an unphysical rescaling.  The
+posterior width of $A$ is comparable to its prior width, implying that the
+spectra themselves do not constrain the absolute calibration beyond the
+prior.
+ 
+The sampler has 11 coordinates, and the Jacobian of the predictions at the
+posterior median is of full rank, namely, ten identifiable combinations of
+the physical parameters together with the calibration amplitude.  The eleven positive flux measurements therefore
+leave no ordinary residual degrees of freedom, and a conventional reduced
+$\chi^2$ is not defined.  The non-reduced $\chi^2$ is $46.4$
+in total ($19.0$ in Area~1 and $27.5$ in Area~2).
+ 
+\paragraph{Sensitivity to the grain-size slope.}
+The canonical Mathis--Rumpl--Nordsieck distribution has
+$dn/da\propto a^{-3.5}$, i.e. $p=3.5$, and remains a common reference for
+astrophysical dust models \citep{Mathis:1977}.  The same slope has also been
+applied in previous modeling of the
+Homunculus and other LBV ejecta \citep{Morris2017,VamvatiraNakou:2015}.
+ 
+We tested this conventional choice by repeating the full joint two-phase
+MCMC with $p$ fixed at 3.5, while allowing the remaining parameters to
+vary.  The maximum-posterior solution gave $\chi^2_1=13.9$ and
+$\chi^2_2=25.7$, for a total $\chi^2=39.6$.  When $p$ was fitted freely,
+the corresponding total was $\chi^2=24.7$; fixing the MRN slope therefore
+worsened the fit by $\Delta\chi^2=14.9$ for one additional constraint.  The
+deterioration is present in both apertures and cannot be attributed to a
+single sightline.  The free fit in the production chain of
+Table~\ref{tab:two_phase_results} instead favors $p=2.16\,[2.04,2.37]$,
+a distribution shallower than the canonical one in which large grains matter.
+ 
+\begin{deluxetable}{lcc}
+\tablecaption{Two-phase joint-fit posterior
+\label{tab:two_phase_results}}
+\tablehead{
+\colhead{Parameter} & \colhead{Posterior median} & \colhead{68\% interval}
+}
+\startdata
+$T_{\mathrm{d},1}$ (K) & 124.03 & $-7.24,+7.42$\\
+$T_{\mathrm{r},1}$ (K) & 265.21 & $-14.04,+16.44$\\
+$p$ & 2.16 & $-0.11,+0.21$\\
+$q$ & 0.34 & $-0.047,+0.049$\\
+$a_{\max,\mathrm{d},1}$ ($\mu$m) & 6.11 & $-0.82,+0.78$\\
+$\log_{10}(\rho_{\mathrm{d},1}/\rho_{\mathrm{r},1})$
+    & 1.90 & $-0.13,+0.13$\\
+$\log_{10}\Sigma_1^{\mathrm{LOS}}$ (g cm$^{-2}$)
+    & $-3.32$ & $-0.17,+0.19$\\
+$\log_{10}\Sigma_{2,\mathrm{dense}}^{\mathrm{LOS}}$ (g cm$^{-2}$)
+    & $-3.07$ & $-0.14,+0.16$\\
+$\log_{10}\Sigma_{2,\mathrm{rare}}^{\mathrm{LOS}}$ (g cm$^{-2}$)
+    & $-4.63$ & $-0.15,+0.15$\\
+$X_{\mathrm{cor},2}$ & 0.0050 & $-0.0034,+0.0034$\\
+$A$ & 1.05 & $-0.14,+0.14$\\
+\enddata
+\tablecomments{The density contrast is a single sampled ratio; the common
+absolute density scale is degenerate with the inferred path length and is not
+a coordinate.  The sampled vector therefore has 11 coordinates, all of which
+are identified by the prediction Jacobian at the posterior median (rank
+11/11).  The last coordinate is the calibration amplitude $A$, which carries
+the Gaussian prior $A\sim\mathcal{N}(1,0.15^2)$ and rescales the predicted
+flux only.  The fitted surface densities are dust column densities measured
+along the observer's line of sight and are not scaled by $A$.  The Area~2
+foreground and rear temperatures are derived from the fitted Area~1
+temperatures using the adopted distance law.  Intervals give the 16th- and
+84th-percentile offsets from the posterior median.}
+\end{deluxetable}
+ 
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=\textwidth]
+        {../figures/fig05_two_phase_fit.pdf}
+    \caption{Joint two-phase fit to the Area~1 and Area~2 infrared spectra.
+    Open symbols are the measured flux densities.  Solid curves are the
+    posterior-predictive median of the total model, including the calibration
+    amplitude $A=1.05$, and gray bands are the pointwise central 68\%
+    posterior-predictive intervals.  In Area~2, the dashed curve is the emission of the
+    $80^\circ$ foreground wall and the dotted curve is the attenuated emission
+    of the $46^\circ$ rear wall; their sum forms the total model.}
+    \label{fig:two_phase_joint_fit}
+\end{figure*}
+ 
+ 
+\subsubsection{Physical interpretation}
+ 
+The two-phase model resolves the specific spectral failure of the
+single-phase description: a warm rarefied component can supply the
+short-wavelength flux without forcing the cooler dense material to behave as
+a single blackbody.  Area~2 additionally receives substantial attenuated
+emission from the warmer rear intersection, so assigning its entire observed
+flux to the $80^\circ$ foreground would overestimate the foreground column density
+and its inferred mass.  The explicit two-wall transfer calculation avoids
+that error.
+ 
+The model is conditional on its fixed geometry and covering fractions.
+Its robust conclusion is not one exact mass, but that plausible two-phase
+fits allow lobe masses of only a few solar masses, and that a mass inferred
+from a local spectrum depends strongly on how projection and multiple shell
+crossings are treated.  The remaining difference between the two aperture
+normalizations most likely reflects spatial inhomogeneity that the model
+does not capture.
+ 
+\section{Modeling the Lobe Mass}
+\label{sec:modeling_lobe_mass}
+ 
+The spectral models determine dust column densities along the observer's line of
+sight.  Section~\ref{sec:los_to_radial_column} derived the
+mass-distribution-dependent conversion to radial column density and the normalization
+of the adopted latitude profile.  We now apply these relations separately
+to the column densities inferred from the single-phase and two-phase spectral models.
+ 
+\subsection{Mass inferred from the single-phase model}
+\label{sec:single_phase_global_mass}
+ 
+In the single-phase calculation, the 18~$\mu$m optical depths adopted from
+\citet{Smith:2003} were combined with the opacity obtained from the shared
+grain-size distribution. 
+%Before the viewing geometry was corrected, the
+%Area~1 and Area~2 normalizations gave
+%\begin{equation}
+%    M_{\mathrm{lobes},1}^{\mathrm{uncorr}}=6.26~M_\odot,
+%    \qquad
+%    M_{\mathrm{lobes},2}^{\mathrm{uncorr}}=3.54~M_\odot.
+%    \label{eq:single_phase_uncorrected_global_masses}
+%\end{equation}
+Applying the aperture-specific factors in
+Equations~\ref{eq:area1_los_correction_values} and
+\ref{eq:area2_los_correction_values} once gives
+\begin{equation}
+    M_{\mathrm{lobes},1}^{\mathrm{LOS\mbox{-}corr}}=2.04~M_\odot,
+    \qquad
+    M_{\mathrm{lobes},2}^{\mathrm{LOS\mbox{-}corr}}=1.61~M_\odot,
+    \label{eq:single_phase_corrected_global_masses}
+\end{equation}
+with 68\% intervals of $1.89$--$2.18$ and $1.50$--$1.72~M_\odot$,
+respectively.  The LOS correction affects only the physical mass
+normalization and does not alter the prescribed optical depths or the
+spectral fit.  The calibration amplitude does not enter this conversion: it
+rescales the predicted flux and leaves the prescribed optical depths, and
+hence the column densities and masses, unchanged.
+ 
+\subsection{Mass inferred from the two-phase model}
+\label{sec:two_phase_global_mass}
+ 
+Unlike the single phase model, the two-phase model fitted the local LOS column densities. The Area~1 radial column density was obtained with the same
+$C_1=0.30$ conversion. The Area~2 sight line required an additional
+step because it intersects an $80^\circ$ foreground wall and a
+$46^\circ$ rear wall. For each dust phase $j$, the fitted total LOS column density
+was partitioned according to
+\begin{align}
+    \Sigma_{j,\mathrm{back}}^{\mathrm{rad}}
+        &=Q_{\mathrm{bf}}\Sigma_{j,\mathrm{front}}^{\mathrm{rad}},\\
+    \Sigma_j^{\mathrm{LOS}}
+        &=\frac{\Sigma_{j,\mathrm{front}}^{\mathrm{rad}}}{C_{\mathrm{front}}}
+          +\frac{\Sigma_{j,\mathrm{back}}^{\mathrm{rad}}}{C_{\mathrm{back}}},
+    \label{eq:mass_area2_two_wall_partition}
+\end{align}
+with
+\begin{equation}
+    Q_{\mathrm{bf}}=2.57,
+    \qquad
+    C_{\mathrm{front}}=0.70,
+    \qquad
+    C_{\mathrm{back}}=2.10.
+    \label{eq:mass_area2_two_wall_coefficients}
+\end{equation}
+This assigns 0.54 of each fitted Area~2 LOS column density to the foreground and
+0.46 to the rear crossing. Only the foreground radial column density was used to
+normalize the $80^\circ$ mass distribution; the rear crossing is another
+view of the same global shell and was not added as an independent nebular
+mass.
+ 
+The posterior mass estimates are
+\begin{equation}
+    M_1^{\mathrm{LOS\mbox{-}corr}} =2.67^{+1.42}_{-0.85}~M_\odot,
+        \hskip 1cm 
+    M_{2,\mathrm{front}}^{\mathrm{LOS\mbox{-}corr}} 
+        =4.65^{+2.04}_{-1.25}~M_\odot.
+           \label{eq:two_phase_global_mass_results}
+\end{equation}
+
+%\begin{align}
+%    M_1^{\mathrm{uncorr}}
+%       &=6.53^{+2.89}_{-1.82}~M_\odot,
+%    &
+%    M_1^{\mathrm{LOS\mbox{-}corr}}
+%       &=1.94^{+0.85}_{-0.54}~M_\odot,\\
+%    M_{2,\mathrm{front}}^{\mathrm{uncorr}}
+%       &=7.72^{+3.78}_{-2.22}~M_\odot,
+%    &
+%    M_{2,\mathrm{front}}^{\mathrm{LOS\mbox{-}corr}}
+%       &=5.41^{+2.65}_{-1.56}~M_\odot.
+%    \label{eq:two_phase_global_mass_results}
+%\end{align}
+The corrected Area~2-to-Area~1 mass ratio has a posterior median of 1.77 and
+a central 68\% interval of 1.42--2.14.  The discrepancy shows that the two
+apertures do not provide identical normalizations of the adopted latitude
+distribution, even though their local spectra are reproduced by the
+two-phase model.
+ 
+%\begin{deluxetable}{llcc}
+%\tablecaption{Global two-lobe mass inferred from each local normalization
+%\label{tab:global_mass_comparison}}
+%\tablehead{
+%\colhead{Spectral model} & \colhead{Normalization} &
+%\colhead{Uncorrected ($M_\odot$)} &
+%\colhead{LOS-corrected ($M_\odot$)}
+%}
+%\startdata
+%Single phase & Area~1 & 6.26 & 1.86 \\
+%Single phase & Area~2 & 3.54 & 1.47 \\
+%Two phase & Area~1 & $6.53^{+2.89}_{-1.82}$ & $1.94^{+0.85}_{-0.54}$ \\
+%Two phase & Area~2 foreground & $7.72^{+3.78}_{-2.22}$ &
+%$5.41^{+2.65}_{-1.56}$ \\
+%\enddata
+%\tablecomments{All values include the adopted total-to-dust conversion factor
+%of 100. ``Uncorrected'' denotes the result obtained before converting the fitted
+%LOS column density into a radial column density.}
+%\end{deluxetable}
+ 
+\subsection{Comparison and physical interpretation}
+\label{sec:mass_model_comparison}
+ 
+The single-phase model fails to fit both spectra, whereas the two-phase
+model reproduces them, which favors inhomogeneous dust.  Allowing dense and
+rarefied phases does not restore a high lobe mass: with the viewing geometry
+treated consistently, the masses remain a few solar masses.  The exact
+normalization depends on the aperture, so we do not quote a single value.
+ 
+Throughout this calculation, $M_{\mathrm{lobes}}$ denotes only the material
+obtained by extrapolating the polar mass-per-solid-angle distribution.  It is
+not an estimate of the complete Homunculus mass, $M_{\mathrm{Hom}}$, because
+it excludes central and equatorial material responsible for much of the
+residual infrared emission.  The central two-phase estimates,
+$2.67$--$4.65~M_\odot$, are below the previously inferred
+$\gtrsim10~M_\odot$ lobe scale.  Their 68\% intervals extend to
+$4.1$ and $6.7~M_\odot$, respectively.  The Area~2 normalization is the one
+most sensitive to the adopted temperature law
+(Section~\ref{sec:residual_major_axis}).
+ 
+The single-phase result compares directly with the earlier infrared
+interpretation.  It uses optical-depth information from
+\citet{Smith:2003}, adopts a nebula-wide homogeneous grain distribution, and
+normalizes the latitude profile of \citet{Smith:2006_Structure}. Nevertheless,
+it yields only 
+$1.61$--$2.04~M_\odot$, far below the $\gtrsim10~M_\odot$ assigned
+to the polar lobes by \citet{Smith:2003}.  The low mass is therefore not a
+product of the two-phase model.
+ 
+These normalizations do not show where the remaining emitting material
+is, since flux also depends on temperature and opacity.  They do show that a
+high global mass cannot be recovered by scaling the polar latitude profile to
+the measured lobe columns.  This points to material outside that profile,
+most naturally in the central and equatorial regions.  The next section
+tests this by comparing the observed emission with the emission predicted by
+the latitude distribution normalized to each area.
+ 
+ 
+ 
+\section{Modeling the Residual Flux}
+\label{sec:residual_flux}
+ 
+The independent mass normalizations derived from Areas~1 and 2 imply only a
+few solar masses in the polar lobes, substantially below the mass commonly
+obtained by assigning most of the Homunculus material to the latitude
+distribution of \citet{Smith:2006_Structure}.  We therefore tested whether
+that distribution, when normalized locally to either aperture, can reproduce
+the spatially integrated 18~$\mu$m emission.  We then examined the
+two-dimensional morphology of the emission that remains unaccounted for.
+Finally, after identifying the corresponding long-wavelength deficit in the
+integrated spectrum, we constructed an obscured component
+required to close that deficit while preserving the agreement in the
+5--7~$\mu$m band.
+ 
+ All calculations in this section use $\beta=0$, i.e., $T\propto R^{-1/2}$,
+the temperature law adopted in the local fits.  The emissivity is still the
+full wavelength-dependent Mie opacity.
+ 
+\subsection{Major-axis distribution of the 18~$\mu$m emission}
+\label{sec:residual_major_axis}
+ 
+For each aperture $i$ we take its posterior LOS column densities of the dense
+and rarefied phases, and distribute them over the nebula using the projected
+column density of Figure~\ref{fig:general}.  Namely, if $K(x,y)$ is the
+column density per unit total homunculus mass of Figure~\ref{fig:general} and
+$\langle K\rangle_i$ its mean over aperture $i$, then
+\begin{equation}
+    \Sigma_{x,i}^{\mathrm{LOS}}(x,y)
+    =\Sigma_{x,i}^{\mathrm{LOS}}\,\frac{K(x,y)}{\langle K\rangle_i},
+    \qquad x\in\{\mathrm d,\mathrm r\}.
+    \label{eq:figure2_column_map}
+\end{equation}
+By construction, the map reproduces the fitted columns inside the anchoring
+aperture, so no rescaling of the columns is needed.  Since
+Figure~\ref{fig:general} already contains all the shell crossings and the
+finite radial width of the ejecta, the same projection that enters the mass
+calculation now enters the emission.  The column is split between the front
+and rear walls using the two-wall geometry of Section~\ref{sec:two_phase_model}.
+The grain distribution, covering fraction and Mie opacities are those of the
+local fit.  A single temperature field is used for both normalizations.  It
+is fixed by the Area~1 temperatures and scales as
+\begin{equation}
+    T_x(R)=T_{x,1}\left(\frac{R_1}{R}\right)^{1/2},
+    \qquad x\in\{\mathrm d,\mathrm r\},
+    \label{eq:profile_temperature_scaling_beta0}
+\end{equation}
+so that inside Area~2 it gives the temperatures appropriate to that radius.
+ 
+The emission maps are the direct output of the transfer calculation;
+neither the columns nor the fluxes are rescaled after the fit.  The maps
+correspond to the posterior draw whose calibration amplitude equals the
+posterior median, $A=1.05$.  Note that the Area~1- and Area~2-normalized
+maps are alternative descriptions of the same nebula, and are therefore not
+to be added.  The displayed profile is
+\begin{equation}
+    \frac{dF_{18}}{ds}(s)=\int I_{18}(s,u)\,du,
+    \label{eq:minor_axis_integrated_profile}
+\end{equation}
+where $s$ and $u$ are the coordinates along the major and minor axes.  No new
+fit is performed.
+ 
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=0.94\textwidth]
+        {../figures/fig06_major_axis_profile.pdf}
+    \caption{Minor-axis-integrated 18~$\mu$m emission along the Homunculus
+    major axis.  The black curve is the observed profile.  The dashed and
+    dash--dotted curves are the Area~1- and Area~2-normalized models,
+    obtained by distributing the fitted LOS columns with the projected
+    column density of Figure~\ref{fig:general}
+    (Equation~\ref{eq:figure2_column_map}).  Both use one temperature field,
+    $T\propto R^{-1/2}$, fixed by the Area~1 temperatures
+    $T_{\mathrm d,1}=131$~K and $T_{\mathrm r,1}=259$~K at $R_1$
+    (Equation~\ref{eq:profile_temperature_scaling_beta0}); on the Area~2
+    foreground wall it gives 123 and 244~K.  The dotted curve is the mixture
+    $\alpha$(Area~1)$+(1-\alpha)$(Area~2) with $\alpha=0.29$; $\alpha$ is
+    defined by the fit to the integrated spectrum in
+    Section~\ref{sec:hidden_residual_component} and
+    Figure~\ref{fig:hidden_component_spectrum}.  The maps use the posterior
+    draw with the median calibration amplitude, $A=1.05$. 
+    %  No column or
+    %flux rescaling is applied.
+    %Uncertainties in the geometry, latitude profile, opacities and distance
+    %are not propagated.
+    }
+    \label{fig:residual_major_axis_profile}
+\end{figure*}
+ 
+The observed profile integrates to $9.98\times10^4$~Jy.  The Area~1- and
+Area~2-normalized models give $3.60\times10^4$ and $8.07\times10^4$~Jy,
+i.e., 36\% and 81\% of the observed flux, and their mixture with
+$\alpha=0.29$ gives 68\%.  The shortfall is not uniform.  The Area~2 normalization overproduces
+the emission at the projected shell rims near $\pm1\arcsec$ and in the
+southeastern wing, and falls short between 1 and $5\arcsec$ on either side
+of the center.  The residual, observed minus mixture, is
+$3.22\times10^4$~Jy, or 32\% of the observed flux, and peaks near the
+center.  
+ 
+Within the anchoring apertures, the columns agree with the local fits by
+construction, and the mapped 18~$\mu$m intensity tests the temperatures.  In
+Area~2 the mean mapped intensity agrees with the local intensity of the same
+posterior draw to 2\% ($1.023$).  In Area~1 it exceeds the local intensity by a
+factor of 1.6.  The excess is thermal and follows from the
+geometry of a limb-brightened sight line, i.e, the local fit assigns one
+temperature per phase to the whole Area~1 column, evaluated at
+$R_1=R(60^\circ)$.  In the inclined shell, however, a straight sight line
+cannot remain at one latitude.  The Area~1 ray grazes the lobe wall from
+$62^\circ$ down to $45^\circ$, and because the lobe narrows toward the
+waist, the radius along it falls from $1.07$ to $0.56\,R_1$.  About half of
+the column lies inside $0.8\,R_1$.  The fitted $T_1$ is therefore an
+effective temperature of the whole chord. The map evaluates every element at its own radius with
+$T_1$ placed at $R_1$, which counts the inner part of the chord as hotter
+than the local fit does.  At 18~$\mu$m, a 12\% increase in temperature
+raises the emission by the observed factor.
+
+Placing $T_1$ at $60^\circ$ instead, i.e., dividing it by 1.12 before
+scaling it to Area~2, removes the Area~1 excess but cools Area~2.  In a
+joint refit this degrades the fit by $\Delta\chi^2\approx4$.  We therefore retain $R_1$ as the anchor and regard the factor of 1.6 as the systematic uncertainty of
+extrapolating the Area~1 temperatures along a limb-brightened sight line.
+
+\subsection{Two-dimensional morphology}
+\label{sec:residual_2d_morphology}
+ 
+Since the integration along the minor axis discards the spatial
+information, Figure~\ref{fig:residual_2d_comparison} shows the full
+two-dimensional maps of both normalizations of
+Section~\ref{sec:residual_major_axis}, together with the mixture
+\begin{equation}
+    I_\alpha(x,y)=\alpha\,I_1(x,y)+(1-\alpha)\,I_2(x,y),
+    \label{eq:alpha_mixture_map}
+\end{equation}
+where $I_1$ and $I_2$ are the Area~1- and Area~2-normalized maps, and
+$\alpha$ is the fraction of the lobe emission that follows the Area~1
+normalization.  We stress that $\alpha$ is not a free parameter of the maps.
+It is obtained from the fit to the integrated spectrum
+(Section~\ref{sec:hidden_residual_component}), which yields $\alpha=0.29$.
+ 
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=\textwidth]
+        {../figures/fig07_2d_maps_alpha_mixture.pdf}
+    \caption{Observed and model 18~$\mu$m surface brightness.  (a) The
+    observed image, restricted to the model footprint and smoothed by one
+    pixel for display.  (b) and (c) The Area~1- and Area~2-normalized models
+    of Section~\ref{sec:residual_major_axis}.  (d) The mixture
+    $\alpha$(b)$+(1-\alpha)$(c) with $\alpha=0.29$; $\alpha$ is defined by
+    the fit to the integrated spectrum in
+    Section~\ref{sec:hidden_residual_component} and
+    Figure~\ref{fig:hidden_component_spectrum}, where its posterior median
+    is given.  The temperature field is fixed by the Area~1 temperatures,
+    $T_{\mathrm d,1}=131$~K and $T_{\mathrm r,1}=259$~K, and scales as
+    $T\propto R^{-1/2}$; on the Area~2 foreground wall it gives $123$ and $244$~K.  All
+    panels share the same logarithmic scale.  The cross marks the stellar
+    position.}
+    \label{fig:residual_2d_comparison}
+\end{figure*}
+ 
+Within the model footprint, the observed image contains
+$8.61\times10^4$~Jy.  The Area~1 and Area~2 normalizations supply 42\% and
+93\% of it, and their mixture with $\alpha=0.29$ 78\%.  The Area~2 map concentrates its
+emission in the projected shell rims, while the observed emission is
+brightest in the central region and along the waist.  Converting the residual intensity into mass requires the
+temperature, opacity, optical depth and emitting area of the unresolved
+material, which is what we turn to next.
+ 
+\subsection{A hidden component in the integrated spectrum}
+\label{sec:hidden_residual_component}
+
+We now turn to the spatially integrated spectrum of \citet{Smith:2003}.
+We describe the lobe contribution by a mixture of the Area~1- and
+Area~2-normalized whole-nebula spectra, $\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}$,
+calculated with the temperature field of
+Equation~\ref{eq:profile_temperature_scaling_beta0}, and use the same
+$\alpha$ in Figures~\ref{fig:residual_major_axis_profile}
+and~\ref{fig:residual_2d_comparison}.  As in the image, the mixture falls
+short of the observed spectrum, with a deficit that increases toward
+100~$\mu$m.  We attribute this deficit to a hot background
+component of projected area $\mathcal A$, temperature $T_{\mathrm b}$ and
+optical depth $\tau_{\mathrm b,\nu}$, seen through a foreground screen of
+optical depth $\tau_{\mathrm f,\nu}$ covering the same area, which absorbs
+part of the background radiation and is consequently heated by it.  The model
+spectrum is therefore
+\begin{equation}
+    F_\nu=\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}
+    +\mathcal A\,B_\nu(T_{\mathrm b})
+     \left(1-e^{-\tau_{\mathrm b,\nu}}\right)e^{-\tau_{\mathrm f,\nu}}
+    +\Delta F_{\nu,\mathrm f},
+    \label{eq:hidden_component_transfer}
+\end{equation}
+where $\Delta F_{\nu,\mathrm f}$ is the additional emission of the screen
+due to the absorbed background radiation.  The screen's ordinary emission
+is not added, since the screen is lobe material whose emission is already
+part of the baseline.  Both optical depths follow the opacity of the
+Area~2 foreground dense phase,
+\begin{equation}
+    \tau_{x,\nu}
+    =\tau_{x,100}
+     \frac{\kappa_{\nu,\mathrm{dense,f}}^{\mathrm d}}
+          {\kappa_{100,\mathrm{dense,f}}^{\mathrm d}},
+    \qquad x\in\{\mathrm b,\mathrm f\}.
+    \label{eq:hidden_tau_scaling}
+\end{equation}
+
+\paragraph{Position of the background.}
+At the wavelengths that carry its energy the background is optically thick:
+with the fitted $\tau_{\mathrm b,100}$, Equation~\ref{eq:hidden_tau_scaling}
+gives $\tau_{\mathrm b}\simeq7$ at 7~$\mu$m and $\simeq20$ at 10~$\mu$m.
+Starlight is therefore absorbed in its star-facing surface.  We take the
+background to partly enclose the star, as a concave structure behind it whose
+inner face looks toward us.  Its walls then absorb one another's infrared
+emission as well as the starlight, and the absorbed energy leaves through the
+open side.  A structure covering the far hemisphere absorbs $L_\star/2$ and
+radiates it through an opening of area $\pi R_{\mathrm b}^2$, so that
+\begin{equation}
+    \sigma T_{\mathrm b}^4=\frac{L_\star}{2\pi R_{\mathrm b}^2},
+    \qquad
+    R_{\mathrm b}=\left(\frac{L_\star}{2\pi\sigma T_{\mathrm b}^4}\right)^{1/2},
+    \label{eq:hidden_radius}
+\end{equation}
+with $L_\star=5\times10^6\,L_\odot$.  The trapped radiation raises the
+temperature at a given radius by $2^{1/4}$ above that of a surface heated
+directly by the star.  We use this radius for the kinetic energy in
+Section~\ref{sec:residual_flux_energy}.
+
+\paragraph{Heating of the screen by the background.}
+The screen is placed at the radius of the Area~2 foreground wall,
+$R_{80}$, so that it sees the background across a distance
+$d=R_{80}-R_{\mathrm b}$ and under the solid angle
+\begin{equation}
+    \Omega_{\mathrm b}
+    =2\pi\left[1-\frac{d}{\left(d^2+\mathcal A D^2/\pi\right)^{1/2}}\right].
+    \label{eq:hidden_solid_angle}
+\end{equation}
+We divide the screen into $N=24$ plane-parallel layers of optical depth
+$\Delta\tau_{\nu}=\tau_{\mathrm f,\nu}/N$, numbered from the background side,
+with layer $j$ at fractional depth $z_j=(j-\tfrac12)/N$.  The background
+radiation absorbed per unit dust mass in layer $j$ is
+\begin{equation}
+    H_j=\Omega_{\mathrm b}\int\kappa_\nu^{\mathrm d}\,
+        B_\nu(T_{\mathrm b})\left(1-e^{-\tau_{\mathrm b,\nu}}\right)
+        e^{-z_j\tau_{\mathrm f,\nu}}\,d\nu .
+    \label{eq:screen_direct_heating}
+\end{equation}
+Without the background, the screen has the temperature of the Area~2
+foreground dense phase, $T_0=T_{\mathrm{d,f}}$.  The heated temperature
+$T_j$ of each layer follows from local radiative equilibrium,
+\begin{equation}
+    4\pi\int\kappa_\nu^{\mathrm d}
+      \left[B_\nu(T_j)-B_\nu(T_0)\right]d\nu
+    =H_j+4\pi\int\kappa_\nu^{\mathrm d}\,J_{\nu,j}\,d\nu ,
+    \label{eq:screen_equilibrium}
+\end{equation}
+where $J_{\nu,j}$ is the mean intensity at layer $j$ of the incremental
+emission, $B_\nu(T_k)-B_\nu(T_0)$, of all the other layers.  We evaluate
+$J_{\nu,j}$ with a three-angle discrete-ordinate quadrature and solve
+Equation~\ref{eq:screen_equilibrium} by $\Lambda$ iteration.  Because each
+layer is shielded by those between it and the background, the temperature
+falls monotonically from the background side to the observer side.  The
+heated screen adds the emergent increment
+\begin{equation}
+    \Delta F_{\nu,\mathrm f}
+    =\mathcal A\sum_{j=1}^{N}
+     \left[B_\nu(T_j)-B_\nu(T_0)\right]
+     \left(1-e^{-\Delta\tau_\nu}\right)
+     e^{-(N-j)\Delta\tau_\nu},
+    \label{eq:screen_increment}
+\end{equation}
+in which the emission of each layer is attenuated by the layers in front of
+it.  Most of the energy absorbed from the background is re-emitted at
+20--60~$\mu$m, where the screen is optically thin.
+
+\paragraph{Energy budget.}
+Since the background is optically thick and heated from the star's side,
+its far side is cold, and it radiates through its star-facing surface only,
+\begin{equation}
+    L_{\mathrm b}=\pi\mathcal A D^2\int B_\nu(T_{\mathrm b})
+    \left(1-e^{-\tau_{\mathrm b,\nu}}\right)d\nu .
+    \label{eq:hidden_luminosity}
+\end{equation}
+The lobes are heated by the same star.  We therefore require that the
+background and the lobes together do not exceed the stellar luminosity,
+\begin{equation}
+    L_{\mathrm b}+L_{\mathrm{lobes}}(\alpha)\leq L_\star ,
+    \label{eq:hidden_energy_budget}
+\end{equation}
+where $L_{\mathrm{lobes}}(\alpha)=4\pi D^2\int
+[\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}]\,d\nu$ over 5--100~$\mu$m, and impose
+it as a hard limit.
+
+We sample $(\alpha,T_{\mathrm b},\tau_{\mathrm f,100},\tau_{\mathrm b,100})$
+with an MCMC, using the same likelihood and flux uncertainties as in the
+local fits (Equation~\ref{eq:flux_uncertainty}).  For every state, the area
+$\mathcal A$ is not a free parameter but is set so that the model exactly
+closes the 100~$\mu$m flux.  The priors are uniform, with
+$200<T_{\mathrm b}<800$~K.  We used 32 walkers and 4,000 steps, of which the
+first 1,200 were discarded.  The mean acceptance fraction is 0.50 and the
+autocorrelation times are 31--89 steps.  The layered transfer is tabulated
+over $T_{\mathrm b}$, both optical depths and $\mathcal A$, and interpolated.
+
+\begin{deluxetable}{lc}
+\tablecaption{Hidden background and heated foreground: posterior
+\label{tab:hidden_component_solutions}}
+\tablehead{\colhead{Quantity} & \colhead{Median and 68\% interval}}
+\startdata
+$\alpha$ & $0.29^{+0.012}_{-0.013}$ \\
+$T_{\mathrm b}$ (K) & $396^{+4}_{-5}$ \\
+$\tau_{\mathrm b,100}$ & $0.78^{+0.05}_{-0.04}$ \\
+$\tau_{\mathrm f,100}$ & $0.27^{+0.004}_{-0.005}$ \\
+$\mathcal A$ (arcsec$^2$) & $5.64^{+0.29}_{-0.24}$ \\
+$R_{\mathrm b}$ ($10^{16}$~cm) & $4.67^{+0.12}_{-0.10}$ \\
+$T_{\mathrm f}$, background side (K) & $162^{+0.6}_{-1.3}$ \\
+$T_{\mathrm f}$, observer side (K) & $130^{+0.2}_{-0.4}$ \\
+$L_{\mathrm b}$ ($10^6\,L_\odot$) & $2.44^{+0.05}_{-0.11}$ \\
+$L_{\mathrm b}+L_{\mathrm{lobes}}$ ($10^6\,L_\odot$) & $4.95^{+0.04}_{-0.11}$ \\
+$M_{\mathrm b}$ ($M_\odot$) & $6.30^{+0.12}_{-0.08}$ \\
+$M_{\mathrm f}$ ($M_\odot$) & $2.21^{+0.11}_{-0.10}$ \\
+$M_{\mathrm b}+M_{\mathrm f}$ ($M_\odot$) & $8.52^{+0.06}_{-0.05}$ \\
+\enddata
+\tablecomments{Masses are total (gas plus dust) masses for
+$\mathcal{R}_{\mathrm{td}}=100$, $M_x=\mathcal{R}_{\mathrm{td}}\,
+\mathcal A D^2\tau_{x,100}/\kappa^{\mathrm d}_{100}$.  $R_{\mathrm b}$ follows
+from Equation~\ref{eq:hidden_radius}.  The energy budget of
+Equation~\ref{eq:hidden_energy_budget} is active, so the upper intervals of
+the luminosities are set by the prior.  Intervals are conditional on the
+fixed lobe spectra, opacity and geometry.}
+\end{deluxetable}
+
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=0.94\textwidth]
+        {../figures/fig08_hidden_component.pdf}
+    \caption{Integrated spectrum of the Homunculus from Figure~8 of
+    \citet{Smith:2003} (black) and the posterior-predictive median of the
+    model of Equation~\ref{eq:hidden_component_transfer} (solid red).  The
+    dashed blue curve is the lobe mixture
+    $\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}$ with $\alpha=0.29$, where
+    $F_{\nu,1}$ and $F_{\nu,2}$ are the whole-nebula spectra of the
+    Area~1- and Area~2-normalized maps of
+    Figures~\ref{fig:residual_major_axis_profile}
+    and~\ref{fig:residual_2d_comparison}.  The dotted
+    orange curve is the background component before the foreground, the
+    dashed orange curve the part transmitted through the screen, and the
+    short-dashed orange curve the part absorbed by it.  The dashed purple
+    curve is the additional emission of the screen heated by the absorbed
+    radiation (Equation~\ref{eq:screen_increment}).  The light purple curve,
+    shown for comparison only, is the emission the screen would have without
+    this heating.  The background has $T_{\mathrm b}=396$~K and
+    $\tau_{\mathrm b,100}=0.78$, the screen $\tau_{\mathrm f,100}=0.27$, and
+    both cover $\mathcal A=5.64~\mathrm{arcsec^2}$.  The background and the
+    lobes together radiate no more than $5\times10^6\,L_\odot$.}
+    \label{fig:hidden_component_spectrum}
+\end{figure*}
+
+The model follows the observed spectrum to within about 15\% from 10 to
+100~$\mu$m, with a 10--15\% deficit at 25--45~$\mu$m.  It exceeds the
+observations by up to 23\% at 7--9~$\mu$m and falls short by 19\% at
+5~$\mu$m.  These are problems of spectral shape rather than of the energy
+budget.  The heated screen spans 162~K on the background side to 130~K on
+the observer side, compared with $T_0\simeq117$~K without the background.
+
+Finally, the reconstructed 18~$\mu$m image and the digitized spectrum are
+distinct observational products.  The former integrates to
+$10.0\times10^4$~Jy, whereas the latter gives $5.7\times10^4$~Jy at
+18~$\mu$m.  Their absolute calibrations and effective apertures were not
+forced to agree.  We therefore use the image to diagnose the spatial
+morphology of the residual and the spectrum to test its wavelength
+dependence, without interpreting the difference between those two
+18~$\mu$m normalizations as a physical residual.
+
+\subsection{Physical consistency of the hidden component}
+\label{sec:hidden_consistency}
+
+The solution satisfies the energy budget: the background radiates
+$2.44\times10^6\,L_\odot$ and the lobes $2.51\times10^6\,L_\odot$, together
+$4.95\times10^6\,L_\odot$, at the limit of Equation~\ref{eq:hidden_energy_budget}.
+Counting the background through one face is what allows this; a slab
+radiating through both faces would exceed $L_\star$ when combined with the
+lobes.  One face is appropriate because the slab is optically thick where it
+emits most of its energy, so that its far side is cold.
+
+Equation~\ref{eq:hidden_radius} places the 396~K surface at
+$R_{\mathrm b}=4.7\times10^{16}$~cm, i.e., $1.36\arcsec$ from the star.  The
+hidden component is therefore central, inside the region where the
+residual image of Figure~\ref{fig:residual_2d_comparison} peaks.
+
+The geometry is consistent as well.  Material within $R_{\mathrm b}$ of the
+star projects inside a disk of area $\pi R_{\mathrm b}^2=5.8~\mathrm{arcsec^2}$,
+which accommodates the fitted $\mathcal A=5.64~\mathrm{arcsec^2}$.  The
+structure can present to us at most the energy it absorbs,
+$L_\star/2=2.5\times10^6\,L_\odot$, which covers the required
+$L_{\mathrm b}=2.44\times10^6\,L_\odot$.  Without the trapped radiation, a
+surface heated directly by the star would reach 396~K only at
+$3.3\times10^{16}$~cm, where neither the area nor the luminosity fits.  The
+enclosing geometry is therefore required, and it must cover most of the
+hemisphere behind the star.
+
+\subsection{Implications for the Homunculus mass}
+\label{sec:residual_flux_implications}
+
+The locally normalized polar-lobe model describes portions of the faint
+outer emission but cannot reproduce the bright central Homunculus with a
+single global mass rescaling.  The two-dimensional morphology places most of
+the positive residual in the central and equatorial region, where the
+mass-per-solid-angle prescription of \citet{Smith:2006_Structure} contributes
+little material.  The spectral construction shows that optically thick
+material hidden behind a wavelength-dependent foreground screen can provide
+substantial far-infrared emission without requiring the polar lobes
+themselves to contain the full previously inferred Homunculus mass.
+
+The $2.67$--$4.65~M_\odot$ range is the mass scale favored for the polar
+lobes under the two local normalizations.  These are alternative
+normalizations of the same lobe distribution and are not added.  Since the
+mixture with $\alpha=0.29$ reproduces the integrated spectrum, the same
+weights give
+\begin{equation}
+    M_{\mathrm{lobes},\alpha}=\alpha\,M_{\mathrm{lobes},1}
+    +(1-\alpha)\,M_{\mathrm{lobes},2},
+    \label{eq:alpha_weighted_mass}
+\end{equation}
+where $M_{\mathrm{lobes},1}=2.7^{+1.4}_{-0.9}~M_\odot$ and
+$M_{\mathrm{lobes},2}=4.7^{+2.0}_{-1.3}~M_\odot$ are the Area~1- and
+Area~2-normalized lobe masses of Section~\ref{sec:two_phase_global_mass}.
+Sampling $\alpha$ and the two masses from their respective posteriors gives
+$M_{\mathrm{lobes},\alpha}=4.1^{+1.8}_{-1.1}~M_\odot$.
+
+The background mass, $6.3~M_\odot$, is in addition to the lobe mass.  The
+screen contains a further $2.2~M_\odot$.  Since its ordinary emission is
+part of the lobe baseline, the screen is most naturally lobe material in
+front of the central region, in which case its mass is already contained in
+the lobe estimate.  If, instead, it is additional material, the hidden
+component and screen together contain $8.5~M_\odot$.
+
+The lobe-mass range is therefore not a complete inventory of all material
+near $\eta$~Carinae.  The mass associated with the central residual remains
+less securely constrained because its inferred value depends strongly on
+temperature, projected area, foreground optical depth, composition, and the
+total-to-dust ratio.  The polar lobes may therefore contain only a few solar
+masses while the total circumstellar mass is larger and dominated by
+material not represented by the adopted smooth latitude law.
+
+\subsection{Implications for the Homunculus energy}
+\label{sec:residual_flux_energy}
+
+The results of \cite{Smith:2006_Structure} can be used to estimate the total kinetic energy of the Homunculus nebula. The mass-weighted mean square expansion velocity of the 
+homunculus can be estimated to be
+\begin{equation}
+  \langle v^2\rangle
+  = \frac{\displaystyle\int_0^{\pi/2}
+           v(\theta)^2\,\frac{dM}{d\theta}\,d\theta}
+          {\displaystyle\int_0^{\pi/2}
+           \frac{dM}{d\theta}\,d\theta}
+  = 2.38\times10^{5}\ \mathrm{km^2\,s^{-2}},
+  \label{eq:smith-v2}
+\end{equation}
+where \(v(\theta)\) is Smith's latitude-dependent expansion speed and
+\(dM/d\theta\) is the mass distribution integrated over both lobes.  The
+corresponding mass-weighted rms speed is
+\begin{equation}
+  \sqrt{\langle v^2\rangle}
+  = 488\ \mathrm{km\,s^{-1}}.
+\end{equation}
+
+The kinetic energy therefore scales with total mass as
+\begin{equation}
+  E_{\mathrm{kin}}
+  = \frac{1}{2}M\langle v^2\rangle
+  = 2.37\times10^{48}\ \mathrm{erg}
+    \left(\frac{M_\mathrm{lobes}}{M_\odot}\right).
+  \label{eq:smith-ekin}
+\end{equation}
+Taking the lobe mass from the two component fit gives $E_{\mathrm{kin}} = (0.6 - 1.1) \times10^{49}\ \mathrm{erg}$. This should be compared with the total radiated energy during the giant eruption, of $(2 - 3) \times10^{49}\ \mathrm{erg}$ \citep{Humphreys:2005, Smith:2013, Smith:2018}. 
+
+The hidden background is not included in $M_\mathrm{lobes}$.  If it was
+ejected in the Great Eruption and has expanded homologously since, its speed
+is $v_{\mathrm b}=R_{\mathrm b}/t_{\mathrm{kin}}$, and with
+$R_{\mathrm b}=4.7\times10^{16}$~cm from Equation~\ref{eq:hidden_radius} and
+$t_{\mathrm{kin}}=160$~yr,
+\begin{equation}
+  v_{\mathrm b}\simeq93~\mathrm{km\,s^{-1}},
+  \qquad
+  E_{\mathrm{kin,b}}=\tfrac12 M_{\mathrm b}v_{\mathrm b}^2
+  \simeq5.4\times10^{47}~\mathrm{erg},
+  \label{eq:hidden_kinetic_energy}
+\end{equation}
+i.e., 5--9\% of the kinetic energy of the lobes.  The screen, being lobe
+material, moves with the lobes and is already counted in
+$M_{\mathrm{lobes}}$.
+Its speed is comparable to the slowest, equatorial ejecta of the
+Great Eruption \citep[65--110~$\mathrm{km\,s^{-1}}$ within $10^\circ$ of the equator;][]{Smith:2006_Structure},
+so it may be slow eruption material; either way it does not change the
+energy budget of the eruption.
+
+\section{Discussion and Conclusions}
+\label{sec:discussion_conclusions}
+ 
+The central result of this work is a distinction between the mass of the
+polar lobes and the total mass of the Homunculus.  Normalizing the polar
+latitude distribution of \citet{Smith:2006_Structure} to resolved lobe
+spectra gives only a few solar masses after the fitted LOS column densities are
+converted to radial column densities.  The central two-phase estimates are
+$2.7^{+1.4}_{-0.9}~M_\odot$ from Area~1 and
+$4.7^{+2.0}_{-1.3}~M_\odot$ from the Area~2 foreground.  These are
+independent normalizations of the same assumed lobe profile, not two masses
+to be added.  Their median ratio of 1.77 (central 68\% interval 1.42--2.14) measures
+the sensitivity of the inference to aperture and geometry.  Both lie below
+the frequently quoted $\gtrsim10~M_\odot$ lobe scale.
+ 
+The spectral fits clarify the role of dust structure.  A homogeneous
+single-phase model, even with independent effective temperatures in the two
+apertures, is strongly inconsistent with the adopted flux uncertainties
+($\chi^2=191.9$ for five residual degrees of freedom) and requires a
+calibration amplitude $A=0.37$, i.e. a factor $2.7$ of flux reduction, far
+outside the adopted 15\% calibration prior.  The two-phase construction reproduces the observed
+spectral structure by combining cool dense clumps with warm rarefied
+material and, in Area~2, by treating the foreground and rear shell crossings
+explicitly.  This supports an inhomogeneous local dust distribution.
+With 11 sampled coordinates and 11 fluxes the fit has no residual degrees
+of freedom, so a reduced chi-square is not defined.  The amplitude,
+$A=1.05\,[0.91,1.19]$, is consistent with the prior, so the two-phase fit
+needs no flux-scale correction.  The posterior approaches the lower prior boundary on $p$ and
+the upper permitted grain-size range, identifying quantities that require
+additional wavelength coverage.
+ 
+The LOS-to-radial distinction is essential to the mass calculation.  The
+infrared likelihood constrains optical depths along the observer's sight
+line, whereas $dM/d\Omega$ requires the radial material column density through the
+expanding shell.  The aperture-specific finite-shell correction is therefore
+applied only to the derived physical column densities and exactly once; it does not
+modify the column densities that generate the fitted flux.  Even the simplified
+single-phase calculation, which adopts the optical depths of
+\citet{Smith:2003}, a common grain distribution, and the latitude profile of
+\citet{Smith:2006_Structure}, yields only $1.61$--$2.04~M_\odot$ after this
+correction.  The low lobe normalization is consequently not produced solely
+by introducing the two-phase model.
+ 
+The spatial residual explains why a low lobe mass need not imply an equally
+low total Homunculus mass.  The Area~2 normalization reproduces 81\% of the total
+18~$\mu$m flux but not its distribution: it overproduces the shell rims and
+the outer wings, and falls short around the center.  The Area~1
+normalization is too faint everywhere.  The mixture fitted to the
+integrated spectrum leaves 32\% of the flux, concentrated toward the center,
+while it already exceeds the observed profile in the southeastern wing.
+Increasing the lobe mass would therefore overproduce the wings.  The latitude profile is an incomplete description of the emitting
+material in the central and equatorial region.
+ 
+Flux cannot, however, be converted to missing mass without specifying the
+temperature, opacity, optical depth, and projected area.  The hidden
+component of Section~\ref{sec:hidden_residual_component} is one constructive
+example.  A 396~K background seen through a $\tau_{100}=0.27$ screen,
+covering $5.6~\mathrm{arcsec^2}$, closes the long-wavelength deficit while,
+together with the lobes, radiating no more than the luminosity of
+$\eta$~Car.  It contains $6.3~M_\odot$, and $8.5~M_\odot$ if the screen is
+additional material.  Combined with the lobe bracket, the total is
+$9.0$--$11.0~M_\odot$ if the screen belongs to the lobes, and
+$11.2$--$13.2~M_\odot$ if it does not.  Radiative equilibrium in a structure that partly encloses
+the star places the background $4.7\times10^{16}$~cm, about $1.4\arcsec$, from
+the star, where its projected area and luminosity both fit and its kinetic
+energy is only 5--9\% of that of the lobes.
+ 
+Several limitations prevent a more precise inventory.  The three-dimensional
+geometry, aperture registration, projected covering fractions, grain
+compositions, temperature laws, and total-to-dust factor are held fixed and
+are not jointly marginalized.  Uncertainties in the latitude-dependent mass and
+velocity profiles of \citet{Smith:2006_Structure} are not propagated.  The
+Area~2 rear covering fraction is assumed to equal the foreground value, while
+the density--grain-size relation is an economical parameterization.  The
+largest single systematic is the radius at which the fitted Area~1
+temperatures are placed.  The limb-brightened Area~1 sight line spans
+$62^\circ$--$45^\circ$, so its fitted temperature is a chord average;
+placing it at $60^\circ$ instead of $R_1$ raises the Area~2 mass by a factor
+of 1.7 (Section~\ref{sec:residual_major_axis}).
+ 
+Our conclusions are therefore:
+\begin{enumerate}
+    \item The two resolved spectra reject the adopted homogeneous
+    single-phase model and are consistent with an inhomogeneous two-phase
+    medium, although the current two-phase parameterization is not
+    independently overconstrained.
+ 
+    \item After the LOS-to-radial conversion, the central local
+    normalizations favor a polar-lobe mass of a few solar masses.  The two
+    apertures yield different normalizations. This discrepancy is probably 
+    an indication of systematic variations.
+ 
+    \item The bright central and equatorial infrared emission is not
+    reproduced by a smooth extrapolation of either locally normalized polar
+    profile.  The integrated infrared luminosity therefore cannot be assigned
+    entirely to the polar lobes.
+ 
+    \item A compact, obscured component can close the long-wavelength
+    residual with a modest dust mass, but its total mass is degenerate with
+    temperature, area, opacity, foreground optical depth, and spatial overlap.
+\end{enumerate}
+ 
+Taken together, the data support polar lobes containing only a few solar
+masses while allowing a larger total Homunculus mass associated with
+central and equatorial structures.  A definitive total mass will require
+spatially resolved far-infrared observations and a joint model that
+propagates the geometry, covering fractions, temperature structure, opacity,
+and latitude-profile uncertainties.
+ 
+ 
+\clearpage
+\bibliography{the_bibliography}{}
+\bibliographystyle{aasjournalv7}
+ 
+ 
+\end{document}

@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-11-13T20:57:53.326355+00:00",
+  "fixed_optical_depths": {
+    "area1_tau18": 0.3,
+    "area2_tau18": 0.1
+  },
+  "flux_uncertainty": {
+    "background_floor_Jy": 3.0,
+    "formula": "sqrt((0.05*F_obs)^2 + (3 Jy)^2)",
+    "fractional_term": 0.05,
+    "likelihood_space": "Gaussian in log10 flux",
+    "sigma_log10_formula": "sqrt(log(1+(sigma_F/F_obs)^2))/ln(10)"
+  },
+  "global_calibration": {
+    "does_not_scale": "tau, kappa, surface density, grain distribution, or mass",
+    "operation": "one common A multiplies complete Area-1 and Area-2 spectra at every wavelength after transfer",
+    "prior": "Normal(1, 0.15^2), restricted to A>0"
+  },
+  "input_hashes_sha256": {
+    "data/model_inputs/corundumAl203data": "cd70277ad42a51c8f115d8418bf8e89757ed06fee1e796e10dc1855a9a489790",
+    "data/model_inputs/eps_Sil": "77b7b916d1c189fc7a45295703a8ba1deeb09c1dff49c235a64b5a3ab57233e8",
+    "data/model_inputs/iron_ordaldata": "e04921b3ff512cb4be4aabf5e808d929770a8baad680f659d35900623f1eda08",
+    "data/model_inputs/lobe.edge.data": "97b65dcad6e8aa8d44910437668f5a866aca226414127716005a39607fbaa6a5",
+    "data/model_inputs/lobeedgedata2": "55aeb0756d84c987a7de96b5b7961122e96ae606868a1944bec9c3720acc3070"
+  },
+  "model": "fixed-tau single-phase power-law grain distribution with one shared calibration amplitude",
+  "number_calibration_nuisance_parameters": 1,
+  "number_physical_parameters": 5,
+  "number_positive_flux_measurements": 11,
+  "number_sampled_parameters": 6,
+  "parameter_names": [
+    "T_region1_K",
+    "T_region2_K",
+    "a_small_micron",
+    "a_large_micron",
+    "slope_q",
+    "global_calibration_amplitude"
+  ],
+  "posterior_predictive": {
+    "draws": 2000,
+    "grid_points": 500
+  },
+  "sampler": {
+    "burn": 5000,
+    "fixed_length": true,
+    "package": "emcee.EnsembleSampler",
+    "seed": 20261114,
+    "steps": 25000,
+    "tau_based_stopping_rule": false,
+    "thin_for_saved_posterior": 50,
+    "walkers": 50
+  },
+  "software": {
+    "emcee": "3.1.6",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "platform": "macOS-14.1.2-x86_64-i386-64bit",
+    "python": "3.11.1 (v3.11.1:a7a450f84a, Dec  6 2022, 15:24:06) [Clang 13.0.0 (clang-1300.0.29.30)]"
+  },
+  "source_hashes_sha256": {
+    "calculate_single_phase_mass.py": "4b4b0b9fbfcc65517dd5965d2e92dd2cd9e94ddda1e31a5502a32f5e9a18c7f6",
+    "run_single_phase_global_calibration.py": "23570a2e29a5939dbee190b8bb9574e44815b233993e21f8b36881126e7e2bbe",
+    "single_phase_fit.py": "103e755b515b4968a34999310ff12c2160a2901c24008441b6064c342a56a6fb",
+    "single_phase_global_calibration_model.py": "ed7b93423e5bec71d901a0581ca01cb1078921f4f42a7dd58a5f387f28aa3447"
+  }
+}

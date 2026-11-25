@@ -1,0 +1,82 @@
+{
+  "created_utc": "2026-11-23T08:26:30.922394+00:00",
+  "density_ratio_prior": {
+    "coordinate": "log10(rho_dense,1/rho_rare,1)",
+    "distribution": "uniform",
+    "maximum": 6.0,
+    "minimum": 0.0
+  },
+  "flux_uncertainty": {
+    "background_floor_Jy": 3.0,
+    "formula": "sqrt((0.05*F_obs)^2 + (3 Jy)^2)",
+    "fractional_term": 0.05,
+    "likelihood_space": "Gaussian in log10 flux",
+    "sigma_log10_formula": "sqrt(log(1+(sigma_F/F_obs)^2))/ln(10)"
+  },
+  "global_calibration": {
+    "coordinate": "A",
+    "does_not_scale": "optical depths, physical columns, temperatures, grain sizes, LOS/radial factors, or masses",
+    "operation": "one common A multiplies the complete predicted spectrum at all wavelengths in both areas after radiative transfer",
+    "prior": "Normal(1, 0.15^2), truncated to A>0"
+  },
+  "input_hashes_sha256": {
+    "data/model_inputs/corundumAl203data": "cd70277ad42a51c8f115d8418bf8e89757ed06fee1e796e10dc1855a9a489790",
+    "data/model_inputs/eps_Sil": "77b7b916d1c189fc7a45295703a8ba1deeb09c1dff49c235a64b5a3ab57233e8",
+    "data/model_inputs/iron_ordaldata": "e04921b3ff512cb4be4aabf5e808d929770a8baad680f659d35900623f1eda08",
+    "data/model_inputs/lobe.edge.data": "97b65dcad6e8aa8d44910437668f5a866aca226414127716005a39607fbaa6a5",
+    "data/model_inputs/lobeedgedata2": "55aeb0756d84c987a7de96b5b7961122e96ae606868a1944bec9c3720acc3070"
+  },
+  "model": "Eta Carinae identifiable two-phase model with global calibration",
+  "number_calibration_nuisance_parameters": 1,
+  "number_identifiable_physical_parameters": 10,
+  "number_positive_flux_measurements": 11,
+  "number_sampled_parameters": 11,
+  "parameter_names": [
+    "area1_T_dense_K",
+    "area1_T_rare_K",
+    "p_size_distribution_shared",
+    "q_density_size_shared",
+    "area1_a_dense_max_micron",
+    "area1_log10_rho_dense_over_rare",
+    "area1_log10_sigma_total_LOS_g_cm2",
+    "area2_log10_sigma_dense_total_LOS_g_cm2",
+    "area2_log10_sigma_rare_total_LOS_g_cm2",
+    "area2_corundum_fraction",
+    "global_calibration_amplitude"
+  ],
+  "posterior_predictive": {
+    "band": "16th\u201384th percentile calibrated latent model flux",
+    "draws": 2000,
+    "grid_points": 500,
+    "principal_curve": "median calibrated latent model flux",
+    "replicated_data": "also saved at observed wavelengths using adopted log-flux noise"
+  },
+  "sampler": {
+    "burn": 6000,
+    "fixed_length": true,
+    "package": "emcee.EnsembleSampler",
+    "seed": 20261114,
+    "steps": 24000,
+    "tau_based_stopping_rule": false,
+    "thin_for_saved_posterior": 20,
+    "walkers": 50
+  },
+  "smith_2003_pdf_sha256": "653ad1c4ae25af6e3d2131cfd459988b8f05090c73d51c9f258ce34583b243df",
+  "software": {
+    "emcee": "3.1.6",
+    "matplotlib": "3.10.8",
+    "numpy": "2.2.6",
+    "platform": "macOS-14.1.2-x86_64-i386-64bit",
+    "python": "3.11.1 (v3.11.1:a7a450f84a, Dec  6 2022, 15:24:06) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "scipy": "1.13.1"
+  },
+  "source_hashes_sha256": {
+    "run_two_phase_ratio_global_calibration.py": "be4c18fa161ecbbd7b91aa9a6bfb4653e7bc61896f3ec63c34e2bf74c5365e35",
+    "two_phase_ratio_global_calibration_model.py": "1bd67922b4bd77f4371a6291cd70e854724a8fcc756c2da30ff07b467f23f32b",
+    "two_phase_ratio_model.py": "0166fb087c9f70e2371c2dbd032b79695d4eb7edffcdd3981b201e7f11a8efb8"
+  },
+  "temperature_law": {
+    "beta": 0.0,
+    "distance_exponent": 0.5
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "condition_number": 267.8118073230908,
+  "finite_difference_base_steps": [
+    0.00018254036488532413,
+    0.0002709354255272131,
+    1e-06,
+    8.887160668645697e-06,
+    3.050666175794193e-06,
+    1e-06
+  ],
+  "number_parameters": 6,
+  "number_predictions": 11,
+  "ordinary_residual_degrees_of_freedom": 5,
+  "parameter_column_scaling": "posterior standard deviation",
+  "posterior_parameter_scale": [
+    3.5265906017213955,
+    6.964923593225093,
+    0.12080356273417384,
+    0.9870549313277855,
+    0.21822620249957758,
+    0.03516925900519615
+  ],
+  "prediction_space": "log10 calibrated flux whitened by exact lognormal widths",
+  "rank": 6,
+  "singular_values": [
+    6.878071929134836,
+    4.034786654502805,
+    2.258603926604783,
+    0.5241381225975076,
+    0.1695622173833281,
+    0.025682482030514292
+  ],
+  "step_sensitivity_trials": [
+    {
+      "finite_difference_step_factor": 0.5,
+      "matrix_rank_tolerance": 1.6799626411786768e-14,
+      "rank": 6,
+      "singular_values": [
+        6.878071931644221,
+        4.034786655705814,
+        2.25860392772278,
+        0.5241381272430231,
+        0.16956222454018446,
+        0.02568247010516583
+      ]
+    },
+    {
+      "finite_difference_step_factor": 1.0,
+      "matrix_rank_tolerance": 1.6799626405657618e-14,
+      "rank": 6,
+      "singular_values": [
+        6.878071929134836,
+        4.034786654502805,
+        2.258603926604783,
+        0.5241381225975076,
+        0.1695622173833281,
+        0.025682482030514292
+      ]
+    },
+    {
+      "finite_difference_step_factor": 2.0,
+      "matrix_rank_tolerance": 1.6799626408443257e-14,
+      "rank": 6,
+      "singular_values": [
+        6.878071930275327,
+        4.0347866542424,
+        2.2586039225846806,
+        0.5241381230377474,
+        0.16956222357292985,
+        0.025682477513544986
+      ]
+    }
+  ]
+}

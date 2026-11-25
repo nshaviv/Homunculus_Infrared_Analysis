@@ -1,0 +1,11 @@
+{
+  "amplitude_pearson_correlations": {
+    "T_region1_K": -0.9534364891771893,
+    "T_region2_K": -0.9648220960746321,
+    "a_large_micron": -0.0016878230039803481,
+    "a_small_micron": -0.08733290803535647,
+    "slope_q": 0.7122941366565274
+  },
+  "interpretation": "posterior trade-off; inspect with Jacobian rank and singular values",
+  "maximum_absolute_nonamplitude_correlation": 0.9648220960746321
+}

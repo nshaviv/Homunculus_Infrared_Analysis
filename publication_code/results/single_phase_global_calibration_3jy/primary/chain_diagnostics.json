@@ -1,0 +1,42 @@
+{
+  "acceptance_fraction_maximum": 0.46388,
+  "acceptance_fraction_mean": 0.4516568,
+  "acceptance_fraction_median": 0.45104,
+  "acceptance_fraction_minimum": 0.43844,
+  "autocorrelation_estimation_warning": null,
+  "autocorrelation_time_steps": [
+    103.22979844586972,
+    103.78233514271795,
+    96.72510565377155,
+    95.19753842505752,
+    97.97841106215553,
+    100.84851917955515
+  ],
+  "effective_sample_size_estimate": [
+    9687.125375182892,
+    9635.551162197631,
+    10338.577489690315,
+    10504.473293573987,
+    10206.330039028906,
+    9915.862009035114
+  ],
+  "number_walkers": 50,
+  "post_burn_steps_per_tau": [
+    193.74250750365783,
+    192.7110232439526,
+    206.77154979380632,
+    210.08946587147972,
+    204.12660078057812,
+    198.31724018070227
+  ],
+  "post_burn_steps_per_walker": 20000,
+  "tau_based_stopping_rule_used": false,
+  "walker_split_rhat_heuristic": [
+    1.006379311765899,
+    1.0057923226542906,
+    1.0037877339558174,
+    1.0054860247328603,
+    1.0059631843874375,
+    1.0056726427578726
+  ]
+}

@@ -1,0 +1,5 @@
+mass_quantity,posterior_q16_Msun,posterior_median_Msun,posterior_q84_Msun,units
+area1_total_mass_without_LOS_correction,5.827055828855522,6.264367036874548,6.700114641795066,Msun
+area1_total_mass_with_LOS_correction,1.7259991968393862,1.8555326724021128,1.9846030019488299,Msun
+area2_total_mass_without_LOS_correction,3.2955548154425247,3.542880926563233,3.7893227249414387,Msun
+area2_total_mass_with_LOS_correction,1.3647834015939664,1.4672082102048352,1.5692667996446161,Msun

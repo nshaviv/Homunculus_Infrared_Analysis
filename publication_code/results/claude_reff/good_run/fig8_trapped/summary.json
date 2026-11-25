@@ -1,0 +1,156 @@
+{
+  "status": "four-parameter depth-resolved Figure-8 MCMC with energy ceiling",
+  "parameter_vector": [
+    "alpha",
+    "background_temperature_K",
+    "tau_foreground_100",
+    "tau_background_100"
+  ],
+  "deepseek_results_used": false,
+  "priors": {
+    "alpha": [
+      0.0,
+      1.0
+    ],
+    "background_temperature_K": [
+      300.0,
+      800.0
+    ],
+    "tau_foreground_100": [
+      0.25,
+      2.2
+    ],
+    "tau_background_100": [
+      0.18,
+      1.8
+    ],
+    "one_face_luminosity_max_Lsun": 2548478.4986686525,
+    "form": "uniform coordinates plus a hard one-face luminosity ceiling"
+  },
+  "fixed": {
+    "foreground_temperature": "derived depth by depth from radiative equilibrium",
+    "emitting_area": "derived by exact 100-micron closure",
+    "opacity": "representative posterior dense Area-2 Mie opacity",
+    "post_fit_s_correction": false
+  },
+  "posterior": {
+    "alpha": {
+      "q16": 0.2797291794253278,
+      "median": 0.29304242104546385,
+      "q84": 0.3053126898708594
+    },
+    "background_temperature_K": {
+      "q16": 391.1832132852245,
+      "median": 396.25275732856267,
+      "q84": 400.66346185638025
+    },
+    "tau_foreground_100": {
+      "q16": 0.26625783691187316,
+      "median": 0.27147537206410466,
+      "q84": 0.2754235308373938
+    },
+    "tau_background_100": {
+      "q16": 0.7333328911981212,
+      "median": 0.7752777094334313,
+      "q84": 0.8226323707436969
+    },
+    "area_arcsec2": {
+      "q16": 5.406462222648011,
+      "median": 5.641258039548041,
+      "q84": 5.925866747998843
+    },
+    "temperature_inner_K": {
+      "q16": 161.20664173186205,
+      "median": 162.46916651419374,
+      "q84": 163.06607639996878
+    },
+    "temperature_outer_K": {
+      "q16": 129.8296483269394,
+      "median": 130.2117133836743,
+      "q84": 130.4209144324073
+    },
+    "temperature_maximum_K": {
+      "q16": 164.90573520588842,
+      "median": 166.3347714355496,
+      "q84": 166.9628383793635
+    },
+    "one_face_luminosity_Lsun": {
+      "q16": 2330977.987619401,
+      "median": 2436041.569441649,
+      "q84": 2483166.4495695634
+    },
+    "two_face_luminosity_Lsun": {
+      "q16": 4661955.975238802,
+      "median": 4872083.138883298,
+      "q84": 4966332.899139127
+    },
+    "background_factor100_mass_Msun": {
+      "q16": 6.226818948881242,
+      "median": 6.304107906469207,
+      "q84": 6.419494628217903
+    },
+    "foreground_factor100_mass_Msun": {
+      "q16": 2.1127933263167233,
+      "median": 2.2142032755602625,
+      "q84": 2.323897612402554
+    },
+    "combined_factor100_mass_Msun": {
+      "q16": 8.471775516873496,
+      "median": 8.522694722823712,
+      "q84": 8.586983484437182
+    },
+    "hidden_radius_cm": {
+      "q16": 1.1822186312449306e+17,
+      "median": 1.2081308216839283e+17,
+      "q84": 1.240129465924517e+17
+    },
+    "equivalent_projected_radius_cm": {
+      "q16": 4.5137229295610456e+16,
+      "median": 4.6106939393249736e+16,
+      "q84": 4.72557056157269e+16
+    },
+    "projected_radius_over_stellar_distance": {
+      "q16": 0.3744680435490212,
+      "median": 0.38279610424347105,
+      "q84": 0.3865133974761188
+    }
+  },
+  "sampling": {
+    "walkers": 32,
+    "steps": 4000,
+    "burn": 1200,
+    "thin": 5,
+    "mean_acceptance_fraction": 0.503359375,
+    "autocorrelation_time_steps": [
+      89.28319844338236,
+      60.59665733978067,
+      30.69897311691814,
+      60.890962836203094
+    ]
+  },
+  "exact_validation_at_joint_posterior_sample": {
+    "theta": [
+      0.2932837928933676,
+      396.0990332077235,
+      0.27018718606240877,
+      0.7763417439120458
+    ],
+    "maximum_fractional_total_flux_error": 0.04732016366230407,
+    "interpolated_area_arcsec2": 5.617239334876329,
+    "exact_area_arcsec2": 5.459689083591843,
+    "exact_one_face_luminosity_Lsun": 2342922.5302190436
+  },
+  "posterior_predictive_median_over_observed": {
+    "5_micron": 0.8064335052736764,
+    "7_micron": 1.1862265239267384,
+    "8.66_micron": 1.2250203128192547,
+    "18_micron": 1.0600874292233262,
+    "30_micron": 0.8606544978504913,
+    "40_micron": 0.883508560436418,
+    "50_micron": 0.9540661236376878,
+    "60_micron": 1.0215364004103884,
+    "100_micron": 0.9999999999762531
+  },
+  "interpretation": "The one-face ceiling is a necessary energy condition, not a full two-sided energy budget. A two-face thermal slab emits twice the reported one-face luminosity.",
+  "likelihood_caveat": "The digitized integrated spectrum is treated pointwise with the 5%-plus-3-Jy uncertainty; neighboring digitized points are not statistically independent, so posterior widths are conditional."
+}

@@ -1,0 +1,327 @@
+\subsection{A hidden component in the integrated spectrum}
+\label{sec:hidden_residual_component}
+
+We now turn to the spatially integrated spectrum of \citet{Smith:2003}.
+We describe the lobe contribution by a mixture of the Area~1- and
+Area~2-normalized whole-nebula spectra, $\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}$,
+calculated with the temperature field of
+Equation~\ref{eq:profile_temperature_scaling_beta0}, and use the same
+$\alpha$ in Figures~\ref{fig:residual_major_axis_profile}
+and~\ref{fig:residual_2d_comparison}.  As in the image, the mixture falls
+short of the observed spectrum, with a deficit that increases toward
+100~$\mu$m.  We attribute this deficit to a hot background
+component of projected area $\mathcal A$, temperature $T_{\mathrm b}$ and
+optical depth $\tau_{\mathrm b,\nu}$, seen through a foreground screen of
+optical depth $\tau_{\mathrm f,\nu}$ covering the same area, which absorbs
+part of the background radiation and is consequently heated by it.  The model
+spectrum is therefore
+\begin{equation}
+    F_\nu=\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}
+    +\mathcal A\,B_\nu(T_{\mathrm b})
+     \left(1-e^{-\tau_{\mathrm b,\nu}}\right)e^{-\tau_{\mathrm f,\nu}}
+    +\Delta F_{\nu,\mathrm f},
+    \label{eq:hidden_component_transfer}
+\end{equation}
+where $\Delta F_{\nu,\mathrm f}$ is the additional emission of the screen
+due to the absorbed background radiation.  The screen's ordinary emission
+is not added, since the screen is lobe material whose emission is already
+part of the baseline.  Both optical depths follow the opacity of the
+Area~2 foreground dense phase,
+\begin{equation}
+    \tau_{x,\nu}
+    =\tau_{x,100}
+     \frac{\kappa_{\nu,\mathrm{dense,f}}^{\mathrm d}}
+          {\kappa_{100,\mathrm{dense,f}}^{\mathrm d}},
+    \qquad x\in\{\mathrm b,\mathrm f\}.
+    \label{eq:hidden_tau_scaling}
+\end{equation}
+
+\paragraph{Position of the background.}
+At the wavelengths that carry its energy the background is optically thick:
+with the fitted $\tau_{\mathrm b,100}$, Equation~\ref{eq:hidden_tau_scaling}
+gives $\tau_{\mathrm b}\simeq7$ at 7~$\mu$m and $\simeq20$ at 10~$\mu$m.
+Starlight is therefore absorbed in its star-facing surface.  We take the
+background to partly enclose the star, as a concave structure behind it whose
+inner face looks toward us.  Its walls then absorb one another's infrared
+emission as well as the starlight, and the absorbed energy leaves through the
+open side.  A structure covering the far hemisphere absorbs $L_\star/2$ and
+radiates it through an opening of area $\pi R_{\mathrm b}^2$, so that
+\begin{equation}
+    \sigma T_{\mathrm b}^4=\frac{L_\star}{2\pi R_{\mathrm b}^2},
+    \qquad
+    R_{\mathrm b}=\left(\frac{L_\star}{2\pi\sigma T_{\mathrm b}^4}\right)^{1/2},
+    \label{eq:hidden_radius}
+\end{equation}
+with $L_\star=5\times10^6\,L_\odot$.  The trapped radiation raises the
+temperature at a given radius by $2^{1/4}$ above that of a surface heated
+directly by the star.  We use this radius for the kinetic energy in
+Section~\ref{sec:residual_flux_energy}.
+
+\paragraph{Heating of the screen by the background.}
+The screen is placed at the radius of the Area~2 foreground wall,
+$R_{80}$, so that it sees the background across a distance
+$d=R_{80}-R_{\mathrm b}$ and under the solid angle
+\begin{equation}
+    \Omega_{\mathrm b}
+    =2\pi\left[1-\frac{d}{\left(d^2+\mathcal A D^2/\pi\right)^{1/2}}\right].
+    \label{eq:hidden_solid_angle}
+\end{equation}
+We divide the screen into $N=24$ plane-parallel layers of optical depth
+$\Delta\tau_{\nu}=\tau_{\mathrm f,\nu}/N$, numbered from the background side,
+with layer $j$ at fractional depth $z_j=(j-\tfrac12)/N$.  The background
+radiation absorbed per unit dust mass in layer $j$ is
+\begin{equation}
+    H_j=\Omega_{\mathrm b}\int\kappa_\nu^{\mathrm d}\,
+        B_\nu(T_{\mathrm b})\left(1-e^{-\tau_{\mathrm b,\nu}}\right)
+        e^{-z_j\tau_{\mathrm f,\nu}}\,d\nu .
+    \label{eq:screen_direct_heating}
+\end{equation}
+Without the background, the screen has the temperature of the Area~2
+foreground dense phase, $T_0=T_{\mathrm{d,f}}$.  The heated temperature
+$T_j$ of each layer follows from local radiative equilibrium,
+\begin{equation}
+    4\pi\int\kappa_\nu^{\mathrm d}
+      \left[B_\nu(T_j)-B_\nu(T_0)\right]d\nu
+    =H_j+4\pi\int\kappa_\nu^{\mathrm d}\,J_{\nu,j}\,d\nu ,
+    \label{eq:screen_equilibrium}
+\end{equation}
+where $J_{\nu,j}$ is the mean intensity at layer $j$ of the incremental
+emission, $B_\nu(T_k)-B_\nu(T_0)$, of all the other layers.  We evaluate
+$J_{\nu,j}$ with a three-angle discrete-ordinate quadrature and solve
+Equation~\ref{eq:screen_equilibrium} by $\Lambda$ iteration.  Because each
+layer is shielded by those between it and the background, the temperature
+falls monotonically from the background side to the observer side.  The
+heated screen adds the emergent increment
+\begin{equation}
+    \Delta F_{\nu,\mathrm f}
+    =\mathcal A\sum_{j=1}^{N}
+     \left[B_\nu(T_j)-B_\nu(T_0)\right]
+     \left(1-e^{-\Delta\tau_\nu}\right)
+     e^{-(N-j)\Delta\tau_\nu},
+    \label{eq:screen_increment}
+\end{equation}
+in which the emission of each layer is attenuated by the layers in front of
+it.  Most of the energy absorbed from the background is re-emitted at
+20--60~$\mu$m, where the screen is optically thin.
+
+\paragraph{Energy budget.}
+Since the background is optically thick and heated from the star's side,
+its far side is cold, and it radiates through its star-facing surface only,
+\begin{equation}
+    L_{\mathrm b}=\pi\mathcal A D^2\int B_\nu(T_{\mathrm b})
+    \left(1-e^{-\tau_{\mathrm b,\nu}}\right)d\nu .
+    \label{eq:hidden_luminosity}
+\end{equation}
+The lobes are heated by the same star.  We therefore require that the
+background and the lobes together do not exceed the stellar luminosity,
+\begin{equation}
+    L_{\mathrm b}+L_{\mathrm{lobes}}(\alpha)\leq L_\star ,
+    \label{eq:hidden_energy_budget}
+\end{equation}
+where $L_{\mathrm{lobes}}(\alpha)=4\pi D^2\int
+[\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}]\,d\nu$ over 5--100~$\mu$m, and impose
+it as a hard limit.
+
+We sample $(\alpha,T_{\mathrm b},\tau_{\mathrm f,100},\tau_{\mathrm b,100})$
+with an MCMC, using the same likelihood and flux uncertainties as in the
+local fits (Equation~\ref{eq:flux_uncertainty}).  For every state, the area
+$\mathcal A$ is not a free parameter but is set so that the model exactly
+closes the 100~$\mu$m flux.  The priors are uniform, with
+$200<T_{\mathrm b}<800$~K.  We used 32 walkers and 4,000 steps, of which the
+first 1,200 were discarded.  The mean acceptance fraction is 0.50 and the
+autocorrelation times are 31--89 steps.  The layered transfer is tabulated
+over $T_{\mathrm b}$, both optical depths and $\mathcal A$, and interpolated.
+
+\begin{deluxetable}{lc}
+\tablecaption{Hidden background and heated foreground: posterior
+\label{tab:hidden_component_solutions}}
+\tablehead{\colhead{Quantity} & \colhead{Median and 68\% interval}}
+\startdata
+$\alpha$ & $0.29^{+0.012}_{-0.013}$ \\
+$T_{\mathrm b}$ (K) & $396^{+4}_{-5}$ \\
+$\tau_{\mathrm b,100}$ & $0.78^{+0.05}_{-0.04}$ \\
+$\tau_{\mathrm f,100}$ & $0.27^{+0.004}_{-0.005}$ \\
+$\mathcal A$ (arcsec$^2$) & $5.64^{+0.29}_{-0.24}$ \\
+$R_{\mathrm b}$ ($10^{16}$~cm) & $4.67^{+0.12}_{-0.10}$ \\
+$T_{\mathrm f}$, background side (K) & $162^{+0.6}_{-1.3}$ \\
+$T_{\mathrm f}$, observer side (K) & $130^{+0.2}_{-0.4}$ \\
+$L_{\mathrm b}$ ($10^6\,L_\odot$) & $2.44^{+0.05}_{-0.11}$ \\
+$L_{\mathrm b}+L_{\mathrm{lobes}}$ ($10^6\,L_\odot$) & $4.95^{+0.04}_{-0.11}$ \\
+$M_{\mathrm b}$ ($M_\odot$) & $6.30^{+0.12}_{-0.08}$ \\
+$M_{\mathrm f}$ ($M_\odot$) & $2.21^{+0.11}_{-0.10}$ \\
+$M_{\mathrm b}+M_{\mathrm f}$ ($M_\odot$) & $8.52^{+0.06}_{-0.05}$ \\
+\enddata
+\tablecomments{Masses are total (gas plus dust) masses for
+$\mathcal{R}_{\mathrm{td}}=100$, $M_x=\mathcal{R}_{\mathrm{td}}\,
+\mathcal A D^2\tau_{x,100}/\kappa^{\mathrm d}_{100}$.  $R_{\mathrm b}$ follows
+from Equation~\ref{eq:hidden_radius}.  The energy budget of
+Equation~\ref{eq:hidden_energy_budget} is active, so the upper intervals of
+the luminosities are set by the prior.  Intervals are conditional on the
+fixed lobe spectra, opacity and geometry.}
+\end{deluxetable}
+
+\begin{figure*}[tbh]
+    \centering
+    \includegraphics[width=0.94\textwidth]
+        {../figures/fig08_hidden_component.pdf}
+    \caption{Integrated spectrum of the Homunculus from Figure~8 of
+    \citet{Smith:2003} (black) and the posterior-predictive median of the
+    model of Equation~\ref{eq:hidden_component_transfer} (solid red).  The
+    dashed blue curve is the lobe mixture
+    $\alpha F_{\nu,1}+(1-\alpha)F_{\nu,2}$ with $\alpha=0.29$, where
+    $F_{\nu,1}$ and $F_{\nu,2}$ are the whole-nebula spectra of the
+    Area~1- and Area~2-normalized maps of
+    Figures~\ref{fig:residual_major_axis_profile}
+    and~\ref{fig:residual_2d_comparison}.  The dotted
+    orange curve is the background component before the foreground, the
+    dashed orange curve the part transmitted through the screen, and the
+    short-dashed orange curve the part absorbed by it.  The dashed purple
+    curve is the additional emission of the screen heated by the absorbed
+    radiation (Equation~\ref{eq:screen_increment}).  The light purple curve,
+    shown for comparison only, is the emission the screen would have without
+    this heating.  The background has $T_{\mathrm b}=396$~K and
+    $\tau_{\mathrm b,100}=0.78$, the screen $\tau_{\mathrm f,100}=0.27$, and
+    both cover $\mathcal A=5.64~\mathrm{arcsec^2}$.  The background and the
+    lobes together radiate no more than $5\times10^6\,L_\odot$.}
+    \label{fig:hidden_component_spectrum}
+\end{figure*}
+
+The model follows the observed spectrum to within about 15\% from 10 to
+100~$\mu$m, with a 10--15\% deficit at 25--45~$\mu$m.  It exceeds the
+observations by up to 23\% at 7--9~$\mu$m and falls short by 19\% at
+5~$\mu$m.  These are problems of spectral shape rather than of the energy
+budget.  The heated screen spans 162~K on the background side to 130~K on
+the observer side, compared with $T_0\simeq117$~K without the background.
+
+Finally, the reconstructed 18~$\mu$m image and the digitized spectrum are
+distinct observational products.  The former integrates to
+$10.0\times10^4$~Jy, whereas the latter gives $5.7\times10^4$~Jy at
+18~$\mu$m.  Their absolute calibrations and effective apertures were not
+forced to agree.  We therefore use the image to diagnose the spatial
+morphology of the residual and the spectrum to test its wavelength
+dependence, without interpreting the difference between those two
+18~$\mu$m normalizations as a physical residual.
+
+\subsection{Physical consistency of the hidden component}
+\label{sec:hidden_consistency}
+
+The solution satisfies the energy budget: the background radiates
+$2.44\times10^6\,L_\odot$ and the lobes $2.51\times10^6\,L_\odot$, together
+$4.95\times10^6\,L_\odot$, at the limit of Equation~\ref{eq:hidden_energy_budget}.
+Counting the background through one face is what allows this; a slab
+radiating through both faces would exceed $L_\star$ when combined with the
+lobes.  One face is appropriate because the slab is optically thick where it
+emits most of its energy, so that its far side is cold.
+
+Equation~\ref{eq:hidden_radius} places the 396~K surface at
+$R_{\mathrm b}=4.7\times10^{16}$~cm, i.e., $1.36\arcsec$ from the star.  The
+hidden component is therefore central, inside the region where the
+residual image of Figure~\ref{fig:residual_2d_comparison} peaks.
+
+The geometry is consistent as well.  Material within $R_{\mathrm b}$ of the
+star projects inside a disk of area $\pi R_{\mathrm b}^2=5.8~\mathrm{arcsec^2}$,
+which accommodates the fitted $\mathcal A=5.64~\mathrm{arcsec^2}$.  The
+structure can present to us at most the energy it absorbs,
+$L_\star/2=2.5\times10^6\,L_\odot$, which covers the required
+$L_{\mathrm b}=2.44\times10^6\,L_\odot$.  Without the trapped radiation, a
+surface heated directly by the star would reach 396~K only at
+$3.3\times10^{16}$~cm, where neither the area nor the luminosity fits.  The
+enclosing geometry is therefore required, and it must cover most of the
+hemisphere behind the star.
+
+\subsection{Implications for the Homunculus mass}
+\label{sec:residual_flux_implications}
+
+The locally normalized polar-lobe model describes portions of the faint
+outer emission but cannot reproduce the bright central Homunculus with a
+single global mass rescaling.  The two-dimensional morphology places most of
+the positive residual in the central and equatorial region, where the
+mass-per-solid-angle prescription of \citet{Smith:2006_Structure} contributes
+little material.  The spectral construction shows that optically thick
+material hidden behind a wavelength-dependent foreground screen can provide
+substantial far-infrared emission without requiring the polar lobes
+themselves to contain the full previously inferred Homunculus mass.
+
+The $2.67$--$4.65~M_\odot$ range is the mass scale favored for the polar
+lobes under the two local normalizations.  These are alternative
+normalizations of the same lobe distribution and are not added.  Since the
+mixture with $\alpha=0.29$ reproduces the integrated spectrum, the same
+weights give
+\begin{equation}
+    M_{\mathrm{lobes},\alpha}=\alpha\,M_{\mathrm{lobes},1}
+    +(1-\alpha)\,M_{\mathrm{lobes},2},
+    \label{eq:alpha_weighted_mass}
+\end{equation}
+where $M_{\mathrm{lobes},1}=2.7^{+1.4}_{-0.9}~M_\odot$ and
+$M_{\mathrm{lobes},2}=4.7^{+2.0}_{-1.3}~M_\odot$ are the Area~1- and
+Area~2-normalized lobe masses of Section~\ref{sec:two_phase_global_mass}.
+Sampling $\alpha$ and the two masses from their respective posteriors gives
+$M_{\mathrm{lobes},\alpha}=4.1^{+1.8}_{-1.1}~M_\odot$.
+
+The background mass, $6.3~M_\odot$, is in addition to the lobe mass.  The
+screen contains a further $2.2~M_\odot$.  Since its ordinary emission is
+part of the lobe baseline, the screen is most naturally lobe material in
+front of the central region, in which case its mass is already contained in
+the lobe estimate.  If, instead, it is additional material, the hidden
+component and screen together contain $8.5~M_\odot$.
+
+The lobe-mass range is therefore not a complete inventory of all material
+near $\eta$~Carinae.  The mass associated with the central residual remains
+less securely constrained because its inferred value depends strongly on
+temperature, projected area, foreground optical depth, composition, and the
+total-to-dust ratio.  The polar lobes may therefore contain only a few solar
+masses while the total circumstellar mass is larger and dominated by
+material not represented by the adopted smooth latitude law.
+
+\subsection{Implications for the Homunculus energy}
+\label{sec:residual_flux_energy}
+
+The results of \cite{Smith:2006_Structure} can be used to estimate the total kinetic energy of the Homunculus nebula. The mass-weighted mean square expansion velocity of the 
+homunculus can be estimated to be
+\begin{equation}
+  \langle v^2\rangle
+  = \frac{\displaystyle\int_0^{\pi/2}
+           v(\theta)^2\,\frac{dM}{d\theta}\,d\theta}
+          {\displaystyle\int_0^{\pi/2}
+           \frac{dM}{d\theta}\,d\theta}
+  = 2.38\times10^{5}\ \mathrm{km^2\,s^{-2}},
+  \label{eq:smith-v2}
+\end{equation}
+where \(v(\theta)\) is Smith's latitude-dependent expansion speed and
+\(dM/d\theta\) is the mass distribution integrated over both lobes.  The
+corresponding mass-weighted rms speed is
+\begin{equation}
+  \sqrt{\langle v^2\rangle}
+  = 488\ \mathrm{km\,s^{-1}}.
+\end{equation}
+
+The kinetic energy therefore scales with total mass as
+\begin{equation}
+  E_{\mathrm{kin}}
+  = \frac{1}{2}M\langle v^2\rangle
+  = 2.37\times10^{48}\ \mathrm{erg}
+    \left(\frac{M_\mathrm{lobes}}{M_\odot}\right).
+  \label{eq:smith-ekin}
+\end{equation}
+Taking the lobe mass from the two component fit gives $E_{\mathrm{kin}} = (0.6 - 1.1) \times10^{49}\ \mathrm{erg}$. This should be compared with the total radiated energy during the giant eruption, of $(2 - 3) \times10^{49}\ \mathrm{erg}$ \citep{Humphreys:2005, Smith:2013, Smith:2018}. 
+
+The hidden background is not included in $M_\mathrm{lobes}$.  If it was
+ejected in the Great Eruption and has expanded homologously since, its speed
+is $v_{\mathrm b}=R_{\mathrm b}/t_{\mathrm{kin}}$, and with
+$R_{\mathrm b}=4.7\times10^{16}$~cm from Equation~\ref{eq:hidden_radius} and
+$t_{\mathrm{kin}}=160$~yr,
+\begin{equation}
+  v_{\mathrm b}\simeq93~\mathrm{km\,s^{-1}},
+  \qquad
+  E_{\mathrm{kin,b}}=\tfrac12 M_{\mathrm b}v_{\mathrm b}^2
+  \simeq5.4\times10^{47}~\mathrm{erg},
+  \label{eq:hidden_kinetic_energy}
+\end{equation}
+i.e., 5--9\% of the kinetic energy of the lobes.  The screen, being lobe
+material, moves with the lobes and is already counted in
+$M_{\mathrm{lobes}}$.
+Its speed is comparable to the slowest, equatorial ejecta of the
+Great Eruption \citep[65--110~$\mathrm{km\,s^{-1}}$ within $10^\circ$ of the equator;][]{Smith:2006_Structure},
+so it may be slow eruption material; either way it does not change the
+energy budget of the eruption.
+

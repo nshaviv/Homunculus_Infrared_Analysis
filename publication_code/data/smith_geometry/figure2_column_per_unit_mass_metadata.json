@@ -1,0 +1,13 @@
+{
+  "total_mass_msun": 1.0,
+  "recovered_mass_msun": 1.0000000000000002,
+  "inclination_deg": 41.0,
+  "image_epoch": 2000.0,
+  "ejection_epoch": 1847.1,
+  "ejection_duration_years": 20.0,
+  "finite_duration_layers": 101,
+  "distance_kpc": 2.3,
+  "pixel_size_arcsec": 0.031685181393171974,
+  "map_half_width_arcsec": 10.297683952780892,
+  "profile_solid_angle_integral": 0.9999998344893885
+}

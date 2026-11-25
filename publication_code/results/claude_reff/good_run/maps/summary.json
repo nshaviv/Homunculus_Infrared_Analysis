@@ -1,0 +1,23 @@
+{
+  "author": "Claude (Anthropic), 2026-11-23",
+  "posterior": "/Users/maggi/Documents/ChatGPT/eta carinae and the homunculus nebula/publication_code/results/claude_reff/smith_rear/mcmc_smith_rear_front80",
+  "representative_posterior_index": 35339,
+  "global_calibration_amplitude": 1.049278563668929,
+  "any_post_fit_rescaling": false,
+  "area1": {
+    "whole_map_integrated_flux_jy": 36037.927458433456,
+    "mapped_aperture_mean_jy_arcsec2": 242.77508886941212,
+    "local_posterior_predictive_jy_arcsec2": 151.071896186911,
+    "diagnostic_mapped_to_local_flux_ratio": 1.6070168906137445,
+    "temperature_reference_dense_K": 130.83646247657407,
+    "temperature_reference_rare_K": 259.0407404598367
+  },
+  "area2": {
+    "whole_map_integrated_flux_jy": 80677.24976091701,
+    "mapped_aperture_mean_jy_arcsec2": 322.54889859966,
+    "local_posterior_predictive_jy_arcsec2": 315.10459252090953,
+    "diagnostic_mapped_to_local_flux_ratio": 1.0236248733133158,
+    "temperature_reference_dense_K": 130.83646247657407,
+    "temperature_reference_rare_K": 259.0407404598367
+  }
+}

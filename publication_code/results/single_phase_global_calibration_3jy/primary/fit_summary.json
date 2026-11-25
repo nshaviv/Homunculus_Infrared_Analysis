@@ -1,0 +1,20 @@
+{
+  "MAP_curve_or_mass_used": false,
+  "chi_square_area1_at_posterior_median_parameters": 121.34947884211894,
+  "chi_square_area2_at_posterior_median_parameters": 70.55275534240111,
+  "chi_square_total_at_posterior_median_parameters": 191.90223418452007,
+  "jacobian_rank_at_posterior_median": 6,
+  "mean_acceptance_fraction": 0.4516568,
+  "minimum_chi_square_in_saved_posterior": 189.9781852260777,
+  "number_calibration_nuisance_coordinates": 1,
+  "number_physical_coordinates": 5,
+  "number_positive_flux_measurements": 11,
+  "number_sampled_coordinates": 6,
+  "ordinary_residual_degrees_of_freedom": 5,
+  "posterior_chi_square_median": 196.20740640778715,
+  "posterior_chi_square_q16": 193.2204028401161,
+  "posterior_chi_square_q84": 200.6743784744104,
+  "principal_band": "posterior predictive 16th-84th percentiles",
+  "principal_curve": "posterior predictive median",
+  "tau_based_stopping_rule_used": false
+}
