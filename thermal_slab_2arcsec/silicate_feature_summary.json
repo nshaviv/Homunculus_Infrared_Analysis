@@ -1,0 +1,206 @@
+{
+  "large_original": {
+    "label": "10\u201320 \u03bcm grains, original column",
+    "sigma_dust_g_cm2": 0.00398904013984457,
+    "inner_peak_outer_K": [
+      207.44068961082462,
+      212.21880755148555,
+      174.7925643753688
+    ],
+    "absorption_opacity_9p7_to_continuum": 0.9392530871643144,
+    "effective_emission_depth_9p7_to_continuum": 0.9642956437442018,
+    "outer_thermal_peak_wavelength_in_nu_Fnu_um": 18.063888660607752,
+    "bolometric_residual": -1.6677240502225457e-08,
+    "wavelengths": {
+      "8": {
+        "tau_abs": 0.7758501931627604,
+        "tau_ext": 1.4729508480396025,
+        "outer_thermal_Fnu_cgs": 2.3898567777397333e-10,
+        "effective_thermal_depth": 0.3228589592794949
+      },
+      "9.7": {
+        "tau_abs": 0.7424013463313983,
+        "tau_ext": 1.6264905170436987,
+        "outer_thermal_Fnu_cgs": 6.115384845393975e-10,
+        "effective_thermal_depth": 0.3188381153242057
+      },
+      "10": {
+        "tau_abs": 0.7493670012750994,
+        "tau_ext": 1.6453144327995943,
+        "outer_thermal_Fnu_cgs": 6.972230508599595e-10,
+        "effective_thermal_depth": 0.32080977026138074
+      },
+      "13": {
+        "tau_abs": 0.8130788732280132,
+        "tau_ext": 1.702298929296371,
+        "outer_thermal_Fnu_cgs": 1.713762223997839e-09,
+        "effective_thermal_depth": 0.3428346464724587
+      },
+      "18": {
+        "tau_abs": 0.8814043422286385,
+        "tau_ext": 1.7626852151077572,
+        "outer_thermal_Fnu_cgs": 3.1462993645043887e-09,
+        "effective_thermal_depth": 0.36641121582632213
+      },
+      "40": {
+        "tau_abs": 1.0,
+        "tau_ext": 1.99324437875161,
+        "outer_thermal_Fnu_cgs": 3.191172745997814e-09,
+        "effective_thermal_depth": 0.39932832151398956
+      }
+    }
+  },
+  "large_tenth": {
+    "label": "10\u201320 \u03bcm grains, one-tenth column",
+    "sigma_dust_g_cm2": 0.000398904013984457,
+    "inner_peak_outer_K": [
+      179.8864222327728,
+      179.8864222327728,
+      174.35967985893004
+    ],
+    "absorption_opacity_9p7_to_continuum": 0.9392530871643144,
+    "effective_emission_depth_9p7_to_continuum": 0.9428966320801094,
+    "outer_thermal_peak_wavelength_in_nu_Fnu_um": 21.37725976371177,
+    "bolometric_residual": -5.847503304910562e-10,
+    "wavelengths": {
+      "8": {
+        "tau_abs": 0.07758501931627604,
+        "tau_ext": 0.14729508480396025,
+        "outer_thermal_Fnu_cgs": 1.3930428741127318e-11,
+        "effective_thermal_depth": 0.0720490304908141
+      },
+      "9.7": {
+        "tau_abs": 0.07424013463313983,
+        "tau_ext": 0.16264905170436988,
+        "outer_thermal_Fnu_cgs": 4.431140336724646e-11,
+        "effective_thermal_depth": 0.06916357300195562
+      },
+      "10": {
+        "tau_abs": 0.07493670012750994,
+        "tau_ext": 0.16453144327995944,
+        "outer_thermal_Fnu_cgs": 5.24183027534019e-11,
+        "effective_thermal_depth": 0.0697766240393278
+      },
+      "13": {
+        "tau_abs": 0.08130788732280131,
+        "tau_ext": 0.17022989292963708,
+        "outer_thermal_Fnu_cgs": 1.6764957911111368e-10,
+        "effective_thermal_depth": 0.075377987994373
+      },
+      "18": {
+        "tau_abs": 0.08814043422286384,
+        "tau_ext": 0.1762685215107757,
+        "outer_thermal_Fnu_cgs": 3.8882101279440203e-10,
+        "effective_thermal_depth": 0.08132092544737596
+      },
+      "40": {
+        "tau_abs": 0.09999999999999999,
+        "tau_ext": 0.19932443787516102,
+        "outer_thermal_Fnu_cgs": 5.406341428331767e-10,
+        "effective_thermal_depth": 0.091432706002795
+      }
+    }
+  },
+  "small_tenth": {
+    "label": "0.10\u20130.20 \u03bcm grains, one-tenth column",
+    "sigma_dust_g_cm2": 0.000398904013984457,
+    "inner_peak_outer_K": [
+      394.6247871471115,
+      394.6247871471115,
+      179.658755929345
+    ],
+    "absorption_opacity_9p7_to_continuum": 3.7144048164033925,
+    "effective_emission_depth_9p7_to_continuum": 1.0552400268495095,
+    "outer_thermal_peak_wavelength_in_nu_Fnu_um": 11.528402995600501,
+    "bolometric_residual": -3.681311986678509e-09,
+    "wavelengths": {
+      "8": {
+        "tau_abs": 0.33170646685901933,
+        "tau_ext": 0.3317825444509131,
+        "outer_thermal_Fnu_cgs": 1.0057546082556862e-09,
+        "effective_thermal_depth": 0.2000283397295014
+      },
+      "9.7": {
+        "tau_abs": 1.2809283866365486,
+        "tau_ext": 1.2815210818857028,
+        "outer_thermal_Fnu_cgs": 1.7318436841295046e-09,
+        "effective_thermal_depth": 0.2213959650536122
+      },
+      "10": {
+        "tau_abs": 1.1891220416087294,
+        "tau_ext": 1.1896903001803558,
+        "outer_thermal_Fnu_cgs": 1.9482775270333608e-09,
+        "effective_thermal_depth": 0.2350620161434009
+      },
+      "13": {
+        "tau_abs": 0.36583966977043175,
+        "tau_ext": 0.3660128316763138,
+        "outer_thermal_Fnu_cgs": 2.7342348851220734e-09,
+        "effective_thermal_depth": 0.22558865436400422
+      },
+      "18": {
+        "tau_abs": 0.45994167157240873,
+        "tau_ext": 0.4599899291944857,
+        "outer_thermal_Fnu_cgs": 3.991419340043569e-09,
+        "effective_thermal_depth": 0.26688429005629694
+      },
+      "40": {
+        "tau_abs": 0.09371877099468476,
+        "tau_ext": 0.09372186044695141,
+        "outer_thermal_Fnu_cgs": 8.651453795853719e-10,
+        "effective_thermal_depth": 0.0848742270753214
+      }
+    }
+  },
+  "small_thin": {
+    "label": "0.10\u20130.20 \u03bcm grains, thin at 9.7 \u03bcm",
+    "sigma_dust_g_cm2": 2.311970599829393e-05,
+    "inner_peak_outer_K": [
+      383.70331216563596,
+      383.70331216563596,
+      314.527808609861
+    ],
+    "absorption_opacity_9p7_to_continuum": 3.7144048164033925,
+    "effective_emission_depth_9p7_to_continuum": 3.5239532397542135,
+    "outer_thermal_peak_wavelength_in_nu_Fnu_um": 9.471924587077478,
+    "bolometric_residual": -5.013220948420154e-10,
+    "wavelengths": {
+      "8": {
+        "tau_abs": 0.019225065987458757,
+        "tau_ext": 0.019229475297708794,
+        "outer_thermal_Fnu_cgs": 5.916307637971656e-10,
+        "effective_thermal_depth": 0.018858363481701255
+      },
+      "9.7": {
+        "tau_abs": 0.07424013463313983,
+        "tau_ext": 0.07427448610473862,
+        "outer_thermal_Fnu_cgs": 2.957652388202812e-09,
+        "effective_thermal_depth": 0.06906344945878085
+      },
+      "10": {
+        "tau_abs": 0.06891921623821033,
+        "tau_ext": 0.06895215140718941,
+        "outer_thermal_Fnu_cgs": 2.859497355738884e-09,
+        "effective_thermal_depth": 0.06445808554204178
+      },
+      "13": {
+        "tau_abs": 0.02120336048544973,
+        "tau_ext": 0.02121339661497901,
+        "outer_thermal_Fnu_cgs": 1.0934473110001414e-09,
+        "effective_thermal_depth": 0.020778714719546287
+      },
+      "18": {
+        "tau_abs": 0.02665733071197496,
+        "tau_ext": 0.026660127630520485,
+        "outer_thermal_Fnu_cgs": 1.3057139581400446e-09,
+        "effective_thermal_depth": 0.026002500946607474
+      },
+      "40": {
+        "tau_abs": 0.005431758909307377,
+        "tau_ext": 0.005431937967992164,
+        "outer_thermal_Fnu_cgs": 1.1978301832975263e-10,
+        "effective_thermal_depth": 0.00540497550078018
+      }
+    }
+  }
+}

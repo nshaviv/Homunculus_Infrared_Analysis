@@ -1,0 +1,5 @@
+# Caption
+
+Equilibrium dust temperature and outer-face thermal \(\nu F_\nu\) for astronomical-silicate slabs at star–slab separations of 0.5″, 1″, 2″, 3″, 4″, and 5″. Each distance is identified above its temperature and spectrum pair. The seven normal absorption optical depths at 40 μm are shown by color. Only grain radii 0.10–0.20 μm are included. Depth \(m/\Sigma\) is measured from the illuminated face. In the spectra, the dotted lines mark 9.7 and 40 μm. Axes are identical across separations to show the relative cooling and dimming at greater distance. Spectra are thermal surface fluxes per unit slab area, with no Earth-distance or projected-area scaling.
+
+Increasing separation generally moves the outer thermal peak to longer wavelengths. At fixed separation the illuminated skin temperature varies little with column, whereas the outer-face temperature decreases. Narrow opacity windows at small separations can control the peak for the least opaque slabs. At 3″ and 4″ the 100 μm surface flux is higher at \(\tau_{40}=5\) than at 10 in this sampled grid.

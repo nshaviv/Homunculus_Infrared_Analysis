@@ -1,0 +1,215 @@
+{
+  "distance_arcsec": 2,
+  "grain_radius_um": [
+    0.1,
+    0.2
+  ],
+  "definition_of_tau40": "normal absorption optical depth",
+  "coarse_and_fine_wavelength_points_depth_cells": [
+    [
+      620,
+      240
+    ],
+    [
+      1240,
+      480
+    ]
+  ],
+  "cases": {
+    "0.5": {
+      "sigma_dust_g_cm2": 0.002128196996987299,
+      "extinction_tau40": 0.500016482569254,
+      "absorption_tau9p7": 6.836200594436162,
+      "temperature_inner_mid_outer_K": [
+        396.0021486177378,
+        175.5825708967612,
+        141.1771666083666
+      ],
+      "outer_thermal_peak_nuFnu_um": 23.325148318398604,
+      "fraction_incident_power": {
+        "thermal_inner": 0.5880668812720863,
+        "thermal_outer": 0.12814282762067333,
+        "reflected_starlight": 0.2821676219939084,
+        "scattered_starlight_outer": 0.0003016877269574992,
+        "direct_starlight_outer": 0.0013209813864971105
+      },
+      "outer_thermal_nuFnu_erg_s_cm2": {
+        "5": 2166.5868956989743,
+        "7": 7092.646431990108,
+        "8": 5321.537742073261,
+        "9.7": 2336.107821440781,
+        "13": 19744.837325231256,
+        "18": 28043.334280289626,
+        "24": 34442.029929021475,
+        "40": 14758.200790939858,
+        "100": 419.01543465683795,
+        "200": 16.50820509100005,
+        "500": 0.19163054788052666
+      },
+      "relative_bolometric_residual": 1.2260998764318448e-13,
+      "max_local_radiative_equilibrium_residual": 2.2670937309241237e-12,
+      "newton_iterations": 8,
+      "coarse_to_fine": {
+        "max_temperature_change_K": 0.07704215121273705,
+        "max_outer_thermal_change_5_to_500um_fraction": 0.007537536064721406,
+        "outer_thermal_power_change_fraction": -0.0004146864083772739
+      }
+    },
+    "1": {
+      "sigma_dust_g_cm2": 0.004256393993974598,
+      "extinction_tau40": 1.000032965138508,
+      "absorption_tau9p7": 13.672401188872325,
+      "temperature_inner_mid_outer_K": [
+        396.3759580390642,
+        167.70147317024254,
+        125.4347186002996
+      ],
+      "outer_thermal_peak_nuFnu_um": 28.15811423699235,
+      "fraction_incident_power": {
+        "thermal_inner": 0.6327379712383713,
+        "thermal_outer": 0.0846415958664549,
+        "reflected_starlight": 0.2821503969140781,
+        "scattered_starlight_outer": 5.8362608070896784e-05,
+        "direct_starlight_outer": 0.00041167357747353404
+      },
+      "outer_thermal_nuFnu_erg_s_cm2": {
+        "5": 876.0483452181691,
+        "7": 3172.7536710740096,
+        "8": 729.7490797044792,
+        "9.7": 602.2361381030225,
+        "13": 6784.790455909327,
+        "18": 13146.327634214922,
+        "24": 21572.172823917226,
+        "40": 16392.570308951083,
+        "100": 712.6405599467038,
+        "200": 30.048726354268393,
+        "500": 0.35675107534251127
+      },
+      "relative_bolometric_residual": 2.0444880390051763e-10,
+      "max_local_radiative_equilibrium_residual": 5.133299819429774e-09,
+      "newton_iterations": 5,
+      "coarse_to_fine": {
+        "max_temperature_change_K": 0.11917551977543894,
+        "max_outer_thermal_change_5_to_500um_fraction": 0.00791822198871106,
+        "outer_thermal_power_change_fraction": -0.0006842520186328693
+      }
+    },
+    "2": {
+      "sigma_dust_g_cm2": 0.008512787987949196,
+      "extinction_tau40": 2.000065930277016,
+      "absorption_tau9p7": 27.34480237774465,
+      "temperature_inner_mid_outer_K": [
+        396.63039141412094,
+        160.13023418283518,
+        109.48498240692372
+      ],
+      "outer_thermal_peak_nuFnu_um": 33.72680909410368,
+      "fraction_incident_power": {
+        "thermal_inner": 0.6655683418394485,
+        "thermal_outer": 0.05224313258268507,
+        "reflected_starlight": 0.282108176290391,
+        "scattered_starlight_outer": 5.764775903300047e-06,
+        "direct_starlight_outer": 7.45847606663916e-05
+      },
+      "outer_thermal_nuFnu_erg_s_cm2": {
+        "5": 140.52199558921842,
+        "7": 638.9524786732222,
+        "8": 71.14505796412949,
+        "9.7": 105.0760042246691,
+        "13": 1803.9517959371547,
+        "18": 5085.331584248863,
+        "24": 10593.589652324223,
+        "40": 13509.85993665127,
+        "100": 1138.3798509308458,
+        "200": 54.0535244643242,
+        "500": 0.6656702427566145
+      },
+      "relative_bolometric_residual": 2.490942335665211e-10,
+      "max_local_radiative_equilibrium_residual": 1.1728822235933078e-08,
+      "newton_iterations": 5,
+      "coarse_to_fine": {
+        "max_temperature_change_K": 0.1844204213976468,
+        "max_outer_thermal_change_5_to_500um_fraction": 0.01306867892980823,
+        "outer_thermal_power_change_fraction": -0.0012837335202395828
+      }
+    },
+    "5": {
+      "sigma_dust_g_cm2": 0.02128196996987299,
+      "extinction_tau40": 5.00016482569254,
+      "absorption_tau9p7": 68.36200594436163,
+      "temperature_inner_mid_outer_K": [
+        396.8201911044939,
+        149.57191244307086,
+        89.71446518853764
+      ],
+      "outer_thermal_peak_nuFnu_um": 43.35249775495586,
+      "fraction_incident_power": {
+        "thermal_inner": 0.6922810887397812,
+        "thermal_outer": 0.025706380418453214,
+        "reflected_starlight": 0.2820110549446348,
+        "scattered_starlight_outer": 4.1646416135344676e-08,
+        "direct_starlight_outer": 1.4342507823757584e-06
+      },
+      "outer_thermal_nuFnu_erg_s_cm2": {
+        "5": 0.657890080892821,
+        "7": 11.334186907225789,
+        "8": 1.7684238042865328,
+        "9.7": 5.087767006698884,
+        "13": 185.42980276536946,
+        "18": 983.626403396574,
+        "24": 3070.668871688796,
+        "40": 6643.419608296059,
+        "100": 1706.014383414647,
+        "200": 110.9502668576316,
+        "500": 1.5051070453309776
+      },
+      "relative_bolometric_residual": 6.773432109091727e-14,
+      "max_local_radiative_equilibrium_residual": 9.493114167948765e-12,
+      "newton_iterations": 6,
+      "coarse_to_fine": {
+        "max_temperature_change_K": 0.3301628489110726,
+        "max_outer_thermal_change_5_to_500um_fraction": 0.025288051873882167,
+        "outer_thermal_power_change_fraction": -0.003635065561543027
+      }
+    },
+    "10": {
+      "sigma_dust_g_cm2": 0.04256393993974598,
+      "extinction_tau40": 10.00032965138508,
+      "absorption_tau9p7": 136.72401188872325,
+      "temperature_inner_mid_outer_K": [
+        396.889684330542,
+        142.0799267636376,
+        76.74301983819583
+      ],
+      "outer_thermal_peak_nuFnu_um": 50.718151681726944,
+      "fraction_incident_power": {
+        "thermal_inner": 0.7035987853450715,
+        "thermal_outer": 0.014514553065600126,
+        "reflected_starlight": 0.28188663791238394,
+        "scattered_starlight_outer": 6.836253981658355e-11,
+        "direct_starlight_outer": 2.3606334391925123e-08
+      },
+      "outer_thermal_nuFnu_erg_s_cm2": {
+        "5": 0.0011568200463389043,
+        "7": 0.22968702265149896,
+        "8": 0.053777046532789446,
+        "9.7": 0.29796594461648823,
+        "13": 21.673304624251415,
+        "18": 209.80056581420664,
+        "24": 958.6414944486166,
+        "40": 3251.0453644146,
+        "100": 1749.716672951612,
+        "200": 175.13256534299637,
+        "500": 2.7547659934305284
+      },
+      "relative_bolometric_residual": -2.247547927107709e-12,
+      "max_local_radiative_equilibrium_residual": 7.213184882990796e-11,
+      "newton_iterations": 6,
+      "coarse_to_fine": {
+        "max_temperature_change_K": 0.5047531421488429,
+        "max_outer_thermal_change_5_to_500um_fraction": 0.06451610473388392,
+        "outer_thermal_power_change_fraction": -0.009104097782633547
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+\documentclass[a4paper, table]{article}
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\graphicspath{{../}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tocbibind}
+\usepackage{microtype}
+\usepackage{mlmodern}
+\usepackage{ragged2e}
+
+\usetikzlibrary{positioning,calc}
+
+% ---------- Clean blue style (brandless) ----------
+\definecolor{ReportBlue}{RGB}{21,101,192}
+\definecolor{ReportBlueDark}{RGB}{13,71,161}
+\definecolor{ReportDark}{RGB}{28,28,28}
+\definecolor{ReportGray}{RGB}{110,110,110}
+\definecolor{ReportLightGray}{RGB}{245,245,245}
+\definecolor{ReportPaleBlue}{RGB}{232,242,252}
+
+\hypersetup{
+  pdftitle={An illuminated dust slab near Eta Carinae},
+  pdfsubject={Non-gray two-stream dust radiative equilibrium},
+  colorlinks=true,
+  linkcolor=ReportBlue,
+  urlcolor=ReportBlue,
+  citecolor=ReportBlue
+}
+\urlstyle{same}
+
+\renewcommand{\labelitemi}{\scriptsize\textcolor{ReportBlue}{$\blacksquare$}}
+\renewcommand{\labelitemii}{\scriptsize\textcolor{ReportBlue}{$\square$}}
+\renewcommand{\labelenumi}{\textbf{\textcolor{ReportBlue}{\arabic*.}}}
+
+\titleformat{\section}
+  {\sffamily\color{ReportBlue}\Large\bfseries}
+  {\thesection\enskip\color{ReportGray}$\vert$\enskip}
+  {0cm}{}
+\titleformat{\subsection}
+  {\sffamily\color{ReportBlue}\large\bfseries}
+  {\thesubsection\enskip\color{ReportGray}$\vert$\enskip}
+  {0cm}{}
+\titleformat{\subsubsection}
+  {\sffamily\color{ReportBlue}\bfseries}
+  {\thesubsubsection\enskip\color{ReportGray}$\vert$\enskip}
+  {0cm}{}
+
+\DeclareCaptionFont{ReportBlue}{\color{ReportBlue}}
+\captionsetup{labelfont={ReportBlue,bf}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setcounter{tocdepth}{2}
+\counterwithin{equation}{section}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+% ---------- Metadata ----------
+\newcommand{\reporttitlelines}[2]{\begin{tabular}{@{}l@{}}\strut #1\\[0.22em]\strut #2\end{tabular}}
+\newcommand\reporttitle{\reporttitlelines{An illuminated dust slab}{near Eta Carinae}}
+\newcommand\reportsubtitle{Non-gray two-stream radiative equilibrium,\\ thermal structure, and emergent infrared spectra}
+\newcommand\reportauthor{Technical report}
+\newcommand\reportdate{December 2, 2026}
+\newcommand\headershorttitle{An illuminated dust slab near Eta Carinae}
+\newcommand\footertext{} % e.g. a confidentiality note; empty by default
+
+% Optional cover image; leave as the sentinel to use the blue band.
+\newcommand\coverimage{_missing_cover_image_}
+
+% ---------- Header / Footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{16.7pt}
+\lhead{\sffamily\small\bfseries\textcolor{ReportBlue}{\headershorttitle}}
+\rhead{\sffamily\small\textcolor{ReportGray}{\reportdate}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\cfoot{\footnotesize\textcolor{ReportGray}{\footertext}}
+\rfoot{\footnotesize Page \thepage}
+
+% ---------- Helpers ----------
+\newenvironment{reportbox}[1]
+{\begin{center}\begin{tabular}{|p{0.92\linewidth}|}\hline\rowcolor{ReportPaleBlue}\textbf{\textcolor{ReportBlue}{#1}}\\\hline}
+{\\\hline\end{tabular}\end{center}}
+
+% Brandless cover: blue band with faint hatching and the title in white.
+\newcommand{\brandlesscover}{%
+\IfFileExists{\coverimage}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north,inner sep=0pt] at (current page.north)
+      {\includegraphics[width=\paperwidth]{\coverimage}};
+  \end{tikzpicture}%
+}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ReportBlue] (current page.north west) rectangle ([yshift=-10.5cm]current page.north east);
+    \foreach \x in {0,1,...,16}{%
+      \draw[white,opacity=0.06,line width=1.0pt]
+        ([xshift=\x cm]current page.north east) -- ++(-6,-10.5);
+    }
+    \node[anchor=north west,text=white,font=\sffamily\Huge\bfseries,
+          text width=0.82\paperwidth,align=left]
+      at ([xshift=2.5cm,yshift=-3.7cm]current page.north west) {\reporttitle};
+    \node[anchor=north west,text=white,font=\sffamily\Large,
+          text width=0.82\paperwidth,align=left]
+      at ([xshift=2.5cm,yshift=-7.5cm]current page.north west) {\reportsubtitle};
+  \end{tikzpicture}%
+}}
+
+% ---------- Document ----------
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\brandlesscover
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west,text=ReportDark,font=\sffamily\Large]
+    at ([xshift=2.5cm,yshift=-11.5cm]current page.north west) {\reportauthor};
+  \node[anchor=north west,text=ReportGray,font=\sffamily\large]
+    at ([xshift=2.5cm,yshift=-12.5cm]current page.north west) {\reportdate};
+\end{tikzpicture}
+\null
+\end{titlepage}
+
+\pagenumbering{arabic}
+\input{body}
+
+\end{document}

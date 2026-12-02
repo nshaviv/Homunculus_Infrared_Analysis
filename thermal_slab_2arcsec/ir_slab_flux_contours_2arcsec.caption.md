@@ -1,0 +1,3 @@
+# Caption
+
+Thermal surface flux emerging from the unilluminated face of the small-grain silicate slab at 2″ from Eta Car. The color and contours show \(\log_{10}(\nu F_\nu)\) for a continuous interpolation across wavelength and the normal 40 μm absorption depth. The right axis gives the corresponding full dust column through the slab. The vertical dotted markers indicate 9.7 μm (the silicate band) and 40 μm (the reference optical depth). The bottom of the color scale includes fainter fluxes below its lowest labeled value. There is no projected-area or Earth-distance scaling, and the flux excludes emergent starlight.

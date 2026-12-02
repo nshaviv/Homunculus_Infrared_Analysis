@@ -1,0 +1,22 @@
+{
+  "0.5": {
+    "temperature_change_max_K": 0.8917069244328104,
+    "outer_face_temperature_K": 107.44277983350507,
+    "relative_outer_thermal_power_change": -0.012904840006093043,
+    "spectrum_5_to_500_relative_max": 0.06662928415226677,
+    "at_40_and_100um_relative_changes": [
+      -0.011604586157443975,
+      -0.005168817367618317
+    ]
+  },
+  "5": {
+    "temperature_change_max_K": 0.10455084726044106,
+    "outer_face_temperature_K": 38.123371715186806,
+    "relative_outer_thermal_power_change": -0.0012392394871161283,
+    "spectrum_5_to_500_relative_max": 0.023963314748718934,
+    "at_40_and_100um_relative_changes": [
+      -0.0030441417065362186,
+      -0.0012467964334181847
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+\newcommand{\mic}{\,\mu\mathrm{m}}
+\newcommand{\taun}{\tau_{40,\mathrm{abs}}}
+
+\section{Model and principal results}
+
+We calculate the thermal equilibrium of a plane-parallel sheet of astronomical silicate irradiated on one side by Eta Carinae. The calculation follows absorption and scattering of ultraviolet and visible starlight and repeated absorption, scattering, and emission of the dust's thermal radiation. The principal outputs are the temperature through the sheet and the spectrum emerging from the face opposite the star. The spectra are surface fluxes per unit slab area.
+
+At \(2''\), increasing the normal 40 \(\mu\)m absorption depth from 0.5 to 10 leaves the illuminated surface near 397 K. The outer face cools from 141 to 77 K, and its thermal peak in \(\nu F_\nu\) shifts from 23.3 to 50.7 \(\mu\)m. Even at the smallest column, the absorption depth at 9.7 \(\mu\)m is 6.84. The strong silicate resonance limits the view of the hot interior and produces a depression in the outer mid-infrared spectrum.
+
+Extending the grid to \(\taun=50\) gives an outer-face temperature of about 108 K and a spectral peak near 35 \(\mu\)m at \(0.5''\), compared with 38 K and 102 \(\mu\)m at \(5''\). In the thickest cases the short-wavelength wings are more sensitive to the numerical grid than the temperature or peak wavelength.
+
+\subsection{Physical inputs}
+Let \(m=\int_0^z\rho_{\rm d}(z')\,dz'\) be dust column measured from the illuminated face, in \(\mathrm{g\,cm^{-2}}\), with total dust column \(\Sigma\). The grain population is uniform, and all grains at a given depth share one equilibrium temperature. Opacities are per gram of dust; a geometric thickness, gas opacity, and a gas-to-dust ratio are not needed for this calculation.
+
+The models use astronomical-silicate spheres \cite{laor,draine}, of solid density \(\rho_{\rm gr}=3.2\,{\rm g\,cm^{-3}}\) and radii \(a=0.10\)--\(0.20\mic\). The grain distribution is uniform in dust mass per logarithmic radius. For the Mie efficiencies \(Q_{\nu,j}\), with \(j=\mathrm{a},\mathrm{s}\) denoting absorption and scattering, respectively, the mass opacity is
+\begin{equation}
+\kappa_{\nu,j}=
+\frac{1}{\ln(a_{\max}/a_{\min})}
+\int_{\ln a_{\min}}^{\ln a_{\max}}
+  \frac{3Q_{\nu,j}(a)}{4\rho_{\rm gr}a}\,d\ln a,
+\qquad \chi_\nu=\kappa_{\nu,\mathrm{a}}+\kappa_{\nu,\mathrm{s}}.
+\end{equation}
+We quadrature-average over 11 logarithmically spaced radii. The normal absorption depth \(\taun=\kappa_{40,\mathrm{a}}\Sigma\), with \(\kappa_{40,\mathrm{a}}=234.94\ {\rm cm^2\,g^{-1}}\), fixes the model columns. Scattering increases the total extinction depth at 40 \(\mu\)m by only 0.0033\%, but is retained at all wavelengths.
+
+\begin{table}[H]
+\centering
+\caption{Dust columns used in the calculation and their normal absorption depths at the silicate resonance.}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(\taun\) & 0.5 & 1 & 2 & 5 & 10 & 20 & 50\\
+\(\Sigma\) (\(\mathrm{g\,cm^{-2}}\)) & 0.00213 & 0.00426 & 0.00851 & 0.0213 & 0.0426 & 0.0851 & 0.213\\
+\(\tau_{\mathrm{abs}}(9.7\mic)\) & 6.84 & 13.67 & 27.34 & 68.36 & 136.72 & 273.45 & 683.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The source is an 18,000 K blackbody of luminosity \(5\times10^6\,L_\odot\), incident normally. The angular separations \(0.5'',1'',2'',3'',4'',5''\) are treated as true star--sheet distances of 1,150, 2,300, 4,600, 6,900, 9,200, and 11,500 AU at the adopted distance of 2.3 kpc. They are not deprojected. The bolometric incident flux spans \(5.14\times 10^6\) to \(5.14\times 10^4\ {\rm erg\,s^{-1}\,cm^{-2}}\).
+
+\clearpage
+\section{Transfer equations and boundary conditions}
+
+\subsection{Direct beam and diffuse field}
+The positive direction points from the illuminated boundary toward the outer face. The stellar beam has incident specific flux \(F_{\nu,*}^{\rm in}\), where \(r\) is the star--sheet separation. It attenuates according to the full extinction coefficient:
+\begin{align}
+F_{\nu,*}^{\rm in}
+ &= \frac{L_*}{4\pi r^2}\,
+    \frac{\pi B_\nu(T_*)}{\sigma_{\rm SB}T_*^4},
+& F_{\nu,*}(m)&=F_{\nu,*}^{\rm in}e^{-\chi_\nu m},
+& J_{\nu,*}(m)&=\frac{F_{\nu,*}(m)}{4\pi}.
+\label{eq:star}
+\end{align}
+The last relation applies to a normal, collimated beam. The diffuse radiation, including scattered starlight and thermal radiation, is represented by ordinates \(+\mu\) and \(-\mu\), with \(\mu=1/\sqrt{3}\) and unit quadrature weights. For isotropic, coherent scattering,
+\begin{align}
+\pm\mu\frac{\partial I_\nu^\pm}{\partial m}
+ &=-\chi_\nu I_\nu^\pm+\kappa_{\nu,\mathrm{a}}B_\nu[T(m)]
+    +\kappa_{\nu,\mathrm{s}}\bigl(J_{\nu,\mathrm{d}}+J_{\nu,*}\bigr),
+& J_{\nu,\mathrm{d}}&=\frac{I_\nu^++I_\nu^-}{2}.
+\label{eq:transport}
+\end{align}
+Here \(I_\nu^\pm\) are the specific intensities of the two streams, \(J_{\nu,\mathrm{d}}\) is the diffuse mean intensity, and \(B_\nu\) is the Planck function. Including \(J_{\nu,*}\) in the scattering source transfers the scattered portion of the attenuated stellar beam into the diffuse field.
+
+\subsection{Boundary conditions and temperature}
+No diffuse radiation enters from outside the slab. The stellar beam is specified separately by Eq.~\eqref{eq:star}:
+\begin{equation}
+I_\nu^+(0)=0,\qquad I_\nu^-(\Sigma)=0,\qquad F_{\nu,*}(0)=F_{\nu,*}^{\rm in}.
+\end{equation}
+Both faces radiate freely into vacuum. Their temperatures are determined by radiative equilibrium instead of being imposed. At every depth, true absorption balances thermal emission:
+\begin{equation}
+\int_0^\infty\kappa_{\nu,\mathrm{a}}
+\left\{B_\nu[T(m)]-J_{\nu,\mathrm{d}}(m)-J_{\nu,*}(m)\right\}\,d\nu=0.
+\label{eq:re}
+\end{equation}
+The factor \(4\pi\) common to the absorbed and emitted power per gram cancels. Coherent scattering changes the path of photons but does not enter Eq.~\eqref{eq:re} as a true absorption process.
+
+\subsection{Escaping radiation and energy conservation}
+The signed net flux in the positive direction is \(F_{\nu,*}+2\pi\mu(I_\nu^+-I_\nu^-)\). Equations~\eqref{eq:transport} and \eqref{eq:re} make its frequency integral constant through the slab. The positive fluxes leaving the two faces are
+\begin{align}
+F_{\nu,\mathrm{in\ face}}^{\rm esc} &= 2\pi\mu I_\nu^-(0),\\
+F_{\nu,\mathrm{out\ face}}^{\rm esc} &= 2\pi\mu I_\nu^+(\Sigma)+F_{\nu,*}(\Sigma).
+\end{align}
+Their frequency-integrated sum must equal the incident stellar power per unit area. At the converged temperature, linearity of the transfer equation lets us split the outgoing flux into thermal radiation, diffuse scattered starlight, and the directly transmitted beam. The plotted spectra are the thermal component alone.
+
+\clearpage
+\section{Numerical method}
+
+\subsection{Cell averages and layer adding}
+Frequency integrals use trapezoidal quadrature in frequency on a grid spanning 0.06--1,000 \(\mu\)m, approximately logarithmic in wavelength, with diagnostic wavelengths inserted exactly. A cubic depth grid concentrates cells near each face. Each cell is assigned one temperature and a constant effective diffuse source at each frequency. The direct beam is attenuated analytically to the cell edges and averaged exactly across the cell before entering the diffuse source and the local energy balance.
+
+Suppress the frequency index for a cell of dust column \(\Delta m\). Let \(x=\chi\Delta m/\mu\), \(t=e^{-x}\), \(f=(1-t)/x\), \(\omega=\kappa_{\mathrm{s}}/\chi\), and \(\epsilon=1-\omega\). Given incident diffuse intensities \(p\) from the illuminated side and \(q\) from the outer side, the cell-mean intensity and source obey
+\begin{align}
+\overline J_{\mathrm{d}}&=\tfrac12 f(p+q)+(1-f)S,
+& S&=\epsilon B_\nu(T)+\omega(\overline J_{\mathrm{d}}+\overline J_*),\\
+S&=\frac{\epsilon B_\nu(T)+\omega\overline J_*+\tfrac12\omega f(p+q)}
+         {\epsilon+\omega f}.
+\label{eq:cell}
+\end{align}
+The outward solution in either direction is its through-going input multiplied by \(t\), plus \((1-t)S\). With \(D=\epsilon+\omega f\), Eq.~\eqref{eq:cell} gives a cell reflection coefficient \(A=(1-t)\omega f/(2D)\), a transmission coefficient \(U=t+A\), and a source term \((1-t)[\epsilon B_\nu(T)+\omega\overline J_*]/D\) emitted into each stream.
+
+Starting at the outer boundary, we combine each cell with the stack behind it. If the downstream stack has reflection coefficient \(R'\), the combined reflection is \(R=A+U^2R'/(1-AR')\); emission terms combine by the same two-stream elimination. A second sweep from the illuminated boundary recovers the interface intensities and cell means. The method uses decaying exponentials and avoids evolving an exponentially growing solution through an opaque stack.
+
+\subsection{Nonlinear radiative-equilibrium solve}
+For each column and separation we solve the direct and scattered stellar fields once. They are independent of temperature for the adopted fixed opacities. Let \(\Lambda_\nu\) map cell Planck functions to the vector of cell-mean thermal intensities, including scattering. The residual for cell \(i\) is
+\begin{equation}
+{\cal R}_i(\boldsymbol T)=\sum_j w_j\kappa_{\nu_j,\mathrm{a}}
+\bigl[B_{\nu_j}(T_i)-(\Lambda_{\nu_j}\boldsymbol B_{\nu_j})_i
+       -\overline J_{\nu_j,*,i}-\overline J_{\nu_j,\mathrm{scat},i}\bigr],
+\end{equation}
+where \(w_j\) are frequency-integration weights and \(\overline J_{\nu_j,\mathrm{scat},i}\) is the mean intensity of scattered starlight. A damped Newton iteration drives this residual to zero. The Jacobian action uses the same transfer sweep with a perturbed Planck source, \(\delta B_{\nu,i}=(\partial B_\nu/\partial T)_i\,\delta T_i\). A Krylov solver computes the temperature correction without forming the full Jacobian. The local cooling derivative scales the correction, and a line search shortens the step to keep temperatures positive and reduce the residual. Iteration stops at a relative local residual below \(2\times10^{-8}\), using each cell's thermal emission as its scale, and a column-integrated residual below \(10^{-8}\) of the incident power.
+
+\clearpage
+\section{Temperature profiles and emerging spectra}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{small_grain_distance_sweep.png}
+\caption{Equilibrium temperature and outer-face thermal spectra for all six separations. Depth is measured from the illuminated face. The colors represent normal absorption depth at 40 \(\mu\)m; dotted lines mark 9.7 and 40 \(\mu\)m. All distances use the same axes.}
+\label{fig:grid}
+\end{figure}
+
+\clearpage
+\subsection{Numerical solutions for the full grid}
+
+The face temperatures are evaluated in the first or last resolved cell. The spectral peak in each model is the grid maximum of the outer thermal \(\nu F_\nu\).
+
+\input{grid_tables}
+
+\subsection{Effect of separation and column}
+At a fixed separation the illuminated boundary temperature varies little with column and is determined mainly by the incident flux. For example, at \(\taun=1\), increasing the separation from \(1''\) to \(4''\) reduces the illuminated-face temperature from about 603 to 279 K and the outer-face temperature from 172 to 94 K. The outer peak in \(\nu F_\nu\) shifts from 14.3 to 33.5 \(\mu\)m.
+
+At \(2''\), the fraction of incident power leaving through the outer face as thermal radiation falls from 12.81\% at \(\taun=0.5\) to 1.45\% at \(\taun=10\). The fraction leaving as thermal radiation through the illuminated face rises from 58.81\% to 70.36\%. Scattered starlight leaving the illuminated face accounts for approximately 28.2\% of incident power in both cases. At \(\taun=50\), the outer face carries less than 0.6\% of the incident power at all six separations.
+
+The spectrum can get redder while the 100 \(\mu\)m flux falls. At \(4''\) the 100 \(\mu\)m \(\nu F_\nu\) rises from \(2.62\times10^2\) at \(\taun=0.5\) to \(9.13\times10^2\ {\rm erg\,s^{-1}\,cm^{-2}}\) at \(\taun=5\), then falls to \(8.81\times10^2\) at \(\taun=10\) for these sampled columns.
+
+\clearpage
+\subsection{The illuminated surface layer}
+Figure~\ref{fig:skin} expands five of the \(2''\) profiles near the illuminated face. When plotted against the absolute 40 \(\mu\)m optical depth measured inward from that face, the hot layers nearly coincide. The temperature drops at a depth far smaller than unity at 40 \(\mu\)m because the grains absorb the stellar radiation much more efficiently than they absorb at 40 \(\mu\)m. Thermal reabsorption heats the deeper layers, but their temperature remains well below that of the illuminated skin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{small_grain_column_sweep.png}
+\caption{Detailed view at \(2''\). The upper right shows the illuminated surface layers against absolute 40 \(\mu\)m absorption depth. The bottom shows the thermal spectra leaving the opposite face.}
+\label{fig:skin}
+\end{figure}
+
+\section{The \texorpdfstring{9.7 \(\mu\)m}{9.7 micron} silicate band}
+The right-hand panel of Fig.~\ref{fig:opacity} shows the strong silicate resonance for the small grains. For optically thin emission, the thermal signal is proportional to \(\kappa_{\nu,\mathrm{a}}\int B_\nu[T(m)]\,dm\), so the resonance can produce an emission peak. For the columns used here, the resonance is already optically thick at \(\taun=0.5\). At those wavelengths, the cooler outer layers limit the view of the hot interior. The deepest depression in the plotted spectrum need not coincide exactly with 9.7 \(\mu\)m: both the Planck slope and the depth sampled by escaping photons vary across the band.
+
+The 10--20 \(\mu\)m grain comparison in Fig.~\ref{fig:opacity} has a much smoother absorption opacity around the silicate band. Reducing the column of those grains does not restore a strong feature. The large grains are shown for comparison only; the thermal structure and spectra in Figs.~\ref{fig:grid} and \ref{fig:skin} use only small grains.
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{ir_opacity.png}
+\caption{Astronomical-silicate absorption, scattering, and extinction opacities. All slab solutions use the 0.10--0.20 \(\mu\)m grain radii shown on the right. The vertical markers identify 9.7 and 40 \(\mu\)m. Extinction is the sum of absorption and scattering.}
+\label{fig:opacity}
+\end{figure}
+
+\section{Verification and limitations}
+For \(\taun\leq10\), the base-wavelength and depth grids were refined from \(620\times240\) to \(1{,}240\times480\). The maximum coarse-to-fine temperature change is 1.46 K and the largest relative change in integrated outer thermal power is 1.58\%. For \(\taun=20\) and 50, both grids use 850 base wavelengths and the depth grid is refined from 480 to 960 cells. The largest coarse-to-fine changes in these cases are 3.91 K in temperature and 6.03\% in integrated outer thermal power; relative changes in the outer spectral wings can be larger. Tables and curves use the finer grid in both groups. In all 42 cases the bolometric energy budget closes to within \(1.81\times 10^{-9}\) of incident power. Energy conservation verifies the numerical balance, while resolution comparisons are needed to assess the temperature and spectrum.
+
+At \(\taun=50\), an additional check with 1,440 cells changes the outer temperature by 0.37 K at \(0.5''\) and 0.012 K at \(5''\). The 40 and 100 \(\mu\)m spectral fluxes change by 1.16\% and 0.52\% at \(0.5''\), and 0.30\% and 0.12\% at \(5''\). These comparisons isolate depth resolution; they do not quantify errors from fixed opacities or the angular approximation.
+
+The plane-parallel model excludes losses through lateral edges, any radiation incident on the outer face, and intervening attenuation of the stellar beam. It uses one diffuse angle per hemisphere and isotropic scattering. More angular resolution would be needed to model phase-dependent scattering or predict a specific viewing direction. The grain population and source spectrum are fixed; they do not account for grain-by-grain temperatures, clumps, or dust composition changes. Comparing these surface fluxes with a spectrum observed at Earth requires a projected area, viewing geometry, and transfer through any additional material.
+
+\begin{thebibliography}{9}
+\bibitem{laor} Laor, A., \& Draine, B. T. 1993, \textit{The Astrophysical Journal}, 402, 441,
+\href{https://ui.adsabs.harvard.edu/abs/1993ApJ...402..441L}{``Spectroscopic Constraints on the Properties of Dust in Active Galactic Nuclei.''}
+\bibitem{draine} Draine, B. T., \href{https://www.astro.princeton.edu/~draine/dust/dust.diel.html}{Optical Properties of Interstellar Dust Grains}, astronomical-silicate dielectric function and refractive-index table.
+\end{thebibliography}

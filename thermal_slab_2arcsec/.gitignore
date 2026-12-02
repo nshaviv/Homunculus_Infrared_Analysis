@@ -1,0 +1,5 @@
+__pycache__/
+/data/
+/report/*.aux
+/report/*.log
+/report/*.out
