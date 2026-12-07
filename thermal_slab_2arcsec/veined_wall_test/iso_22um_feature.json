@@ -1,0 +1,107 @@
+{
+  "observation": "ISO SWS 07100250, Morris et al. (2017) Figure 9b reduced spectrum",
+  "local_observed_dip": {
+    "rms_kJy_18_to_26": 3.7084325735692456,
+    "rms_kJy_21_to_23": 2.974925062053921,
+    "mean_data_minus_model_kJy_21_to_23": -2.9524594331704415,
+    "min_data_minus_model_kJy_21_to_23": -3.6646006421292796
+  },
+  "published_emission_model_A": {
+    "rms_kJy_18_to_26": 1.280389607696792,
+    "rms_kJy_21_to_23": 1.1127099194745156,
+    "mean_data_minus_model_kJy_21_to_23": -1.0008499328493563,
+    "min_data_minus_model_kJy_21_to_23": -2.078040468020575
+  },
+  "continuum_degree_1": {
+    "smooth_only": {
+      "rms_kJy_18_to_26": 1.681604220373522,
+      "rms_kJy_21_to_23": 1.6018126774187238,
+      "mean_data_minus_model_kJy_21_to_23": -1.4354315465018477,
+      "min_data_minus_model_kJy_21_to_23": -2.8469864810705516
+    },
+    "emission_only": {
+      "rms_kJy_18_to_26": 1.278255448549902,
+      "rms_kJy_21_to_23": 1.3944803678089508,
+      "mean_data_minus_model_kJy_21_to_23": -1.2778078623591942,
+      "min_data_minus_model_kJy_21_to_23": -2.4740052119812006
+    },
+    "emission_21_to_23_um_held_out": {
+      "rms_kJy_18_to_26": 1.5276936241889172,
+      "rms_kJy_21_to_23": 2.345627683542779,
+      "mean_data_minus_model_kJy_21_to_23": -2.2963172542473798,
+      "min_data_minus_model_kJy_21_to_23": -3.439295039343712
+    },
+    "emission_template_scales": [
+      1.1027465129266596,
+      3.893084193950197e-20,
+      1.59410887229981e-20
+    ],
+    "with_22um_absorption_sigma_0.45": {
+      "rms_kJy_18_to_26": 1.1353023604764583,
+      "rms_kJy_21_to_23": 1.1316460333504361,
+      "mean_data_minus_model_kJy_21_to_23": -0.46796918477767735,
+      "min_data_minus_model_kJy_21_to_23": -1.9222996723703005,
+      "absorption_depth_kJy": 2.3627246336014327
+    },
+    "with_22um_absorption_sigma_0.75": {
+      "rms_kJy_18_to_26": 0.8513899957680473,
+      "rms_kJy_21_to_23": 0.8298410265422349,
+      "mean_data_minus_model_kJy_21_to_23": 0.041079067999640985,
+      "min_data_minus_model_kJy_21_to_23": -1.02828713893674,
+      "absorption_depth_kJy": 4.167757138024119
+    },
+    "with_22um_absorption_sigma_1.1": {
+      "rms_kJy_18_to_26": 0.5933988868111499,
+      "rms_kJy_21_to_23": 0.5862369839410599,
+      "mean_data_minus_model_kJy_21_to_23": 0.12859028071894513,
+      "min_data_minus_model_kJy_21_to_23": -0.8461631200842916,
+      "absorption_depth_kJy": 4.448988342176668
+    }
+  },
+  "continuum_degree_2": {
+    "smooth_only": {
+      "rms_kJy_18_to_26": 1.5524893376396733,
+      "rms_kJy_21_to_23": 1.04013047509926,
+      "mean_data_minus_model_kJy_21_to_23": -0.7578517993038549,
+      "min_data_minus_model_kJy_21_to_23": -2.1653412553893716
+    },
+    "emission_only": {
+      "rms_kJy_18_to_26": 0.7487270020330313,
+      "rms_kJy_21_to_23": 0.5921635634864127,
+      "mean_data_minus_model_kJy_21_to_23": -0.3407034434797726,
+      "min_data_minus_model_kJy_21_to_23": -1.385455616473017
+    },
+    "emission_21_to_23_um_held_out": {
+      "rms_kJy_18_to_26": 0.886262288125582,
+      "rms_kJy_21_to_23": 1.2213431579527279,
+      "mean_data_minus_model_kJy_21_to_23": -1.1427380225604082,
+      "min_data_minus_model_kJy_21_to_23": -2.1566997751842507
+    },
+    "emission_template_scales": [
+      1.308704686726683,
+      5.649964361527796,
+      2.0601860921408194e-16
+    ],
+    "with_22um_absorption_sigma_0.45": {
+      "rms_kJy_18_to_26": 0.731316753774771,
+      "rms_kJy_21_to_23": 0.6542914229360999,
+      "mean_data_minus_model_kJy_21_to_23": -0.2379808936202938,
+      "min_data_minus_model_kJy_21_to_23": -1.3278059453299562,
+      "absorption_depth_kJy": 0.8619094481023223
+    },
+    "with_22um_absorption_sigma_0.75": {
+      "rms_kJy_18_to_26": 0.6399992421452956,
+      "rms_kJy_21_to_23": 0.6160929855564329,
+      "mean_data_minus_model_kJy_21_to_23": -0.010864224972185,
+      "min_data_minus_model_kJy_21_to_23": -1.0101918013889701,
+      "absorption_depth_kJy": 2.2596516886235976
+    },
+    "with_22um_absorption_sigma_1.1": {
+      "rms_kJy_18_to_26": 0.5526112849023713,
+      "rms_kJy_21_to_23": 0.5369271008906678,
+      "mean_data_minus_model_kJy_21_to_23": 0.06186853055417778,
+      "min_data_minus_model_kJy_21_to_23": -0.9061814595420472,
+      "absorption_depth_kJy": 3.3368771127477723
+    }
+  }
+}

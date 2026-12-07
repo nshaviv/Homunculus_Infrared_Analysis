@@ -1,14 +1,12 @@
 \section{Summary}
 
-The Homunculus is modeled as a finite-width bipolar dust shell illuminated by Eta Car A and B. Each latitude has a depth-dependent radiative-equilibrium solution; scattered starlight and thermal radiation exchange between cavity walls until the incoming spectra converge. A compact warm dust component and an ionized free--free component are then added to the emergent spectrum. The shell is solved in equilibrium; the two compact components are diagnostic additions.
+The Homunculus is modeled as a finite-width bipolar dust shell illuminated by Eta Car A and B. The shell reaches depth-dependent radiative equilibrium with exchange of scattered starlight and thermal radiation between the cavity walls. In the \(8\,\msun\) reference shell, cavity exchange raises the minimum dust temperature from 102 to 124~K. The compact dust and free--free sources are added separately.
 
-The reference shell has \(8\,\msun\) of gas and dust, a gas-to-dust mass ratio of 100, and a silicate grain number law \(dN/da\propto a^{-3}\) between 0.1 and 5~\micron. An 18,000~K primary and a 30,000~K secondary at one-quarter of the primary luminosity illuminate it. Relative to isolated wall slabs, cavity exchange changes the model's minimum dust temperature from 102 to 124~K, while the maximum changes from 355 to 357~K. These are model-wide extrema rather than measurements of the opposite wall.
+A prescribed 600~K cloud brings the 7~\micron\ flux close to the measured value, while \(10^4\)~K free--free emission helps explain the submillimeter tail. The composite is still faint at 50--100~\micron. A warm torus face behind a cooler near-side ridge can add flux there without being fully visible at shorter wavelengths. The torus and lobes have yet to be solved in coupled equilibrium.
 
-A prescribed 600~K cloud with a projected area of \(0.20\,\asec^2\) gives 10.16~kJy at 7~\micron\ for the composite, close to the observed 9.81~kJy. Its heating budget at \(1''\) is unresolved. A \(10^4\)~K free--free component substantially flattens the submillimeter tail but adds only tens of Jy at 30--100~\micron. Even with complete interception of the adopted binary's ionizing photons, the model gives 66.1~Jy at 500~\micron\ compared with 75.5~Jy observed.
+The original joint fit with a fully covered ridge and a separate Area~1 warm silicate face gives a median torus mass of \(14.5\,\msun\). The exposed face reduces the Area~1 18--25~\micron\ excess, but fits with that aperture's 10.3~\micron\ peak withheld predict only 32~Jy~\(\asec^{-2}\), compared with 77 observed. Later fits allow warm light to transmit through the ridge. They still overpredict the 18--23~\micron\ whole-nebula flux; adding olivine or corundum to the torus gives no improvement.
 
-The composite remains faint at 50--100~\micron, despite the wall-to-wall heating already included. A broken equatorial torus provides a geometry to test: a warm, directly illuminated far-side surface can be hidden behind a cooler near-side ridge at shorter wavelengths while remaining visible near 100~\micron. A coupled calculation must account for the stellar flux removed from the walls and the power absorbed and reradiated by the ridge.
-
-The joint fit of the whole nebula and two Smith apertures gives a torus mass of \(14.5\,\msun\) at the posterior median and \(16.9\,\msun\) at the mean. Replacing part of the Area~1 limb with an exposed warm silicate face reduces its 18--25~\micron\ excess. The model gives 57~Jy~\(\asec^{-2}\) at the observed 10.3~\micron\ peak of 77~Jy~\(\asec^{-2}\); withholding the peak reduces the prediction to 32~Jy~\(\asec^{-2}\). The result supports testing exposed faces in a radially layered, laterally veined wall, while leaving the vein geometry and mineralogy unresolved.
+With the same silicate--iron dust in the lobes, torus, and Area~1 face, the broadband fit favors \(8.8\,\msun\) in the two lobes combined. Direct transfer checks favor about \(6\,\msun\) as a working low-mass case; \(5\,\msun\) is a more strained trial. These are conditional infrared results at gas-to-dust ratio 100, and do not impose molecular shielding constraints.
 
 {\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}\footnotesize\tableofcontents}
 
@@ -261,6 +259,9 @@ The fixed-ridge joint fit (Section~\ref{sec:joint-inference}) gives a median tor
 \input{homunculus_joint_fit}
 
 \clearpage
+\input{homunculus_shared_dust}
+
+\clearpage
 \section{Proposed extension: coupled knots and cavity walls}
 
 \subsection{What short-wavelength reprocessing can do}
@@ -312,6 +313,10 @@ Smith, N., Gehrz, R. D., Hinz, P. M., et al. 2002, \emph{A Disrupted Circumstell
 \bibitem{morris2017}
 Morris, P. W., Gull, T. R., Hillier, D. J., et al. 2017, \emph{\(\eta\) Carinae's Dusty Homunculus Nebula from Near-infrared to Submillimeter Wavelengths: Mass, Composition, and Evidence for Fading Opacity}, ApJ, 842, 79.
 \href{https://doi.org/10.3847/1538-4357/aa71b3}{doi:10.3847/1538-4357/aa71b3}.
+
+\bibitem{zeidler2013}
+Zeidler, S., Posch, T., \& Mutschke, H. 2013, \emph{Optical constants of refractory oxides at high temperatures}, A\&A, 553, A81.
+\href{https://doi.org/10.1051/0004-6361/201220459}{doi:10.1051/0004-6361/201220459}.
 
 \bibitem{draineopt}
 Draine, B. T., \emph{Optical Properties of Interstellar Dust Grains}, astronomical silicate dielectric function.

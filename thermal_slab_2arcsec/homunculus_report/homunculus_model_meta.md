@@ -1,0 +1,23 @@
+# Eta Carinae and the Homunculus — report provenance
+
+OpenCode session `ses_dc88dd39bffet6A69aPKabJsTk`, December 6, 2026.
+
+From this directory, rebuild with `latexmk -pdf -interaction=nonstopmode -halt-on-error homunculus_model.tex`. The main source inputs `homunculus_model_body.tex`. Two existing figures are loaded in place from `../homunculus_power_law/mass_sweep/long_wavelength/hot_core/`; their neighboring caption and metadata files record how they were made.
+
+- The shell equations were checked against `../homunculus_shell.py`, `../solve_slab.py`, and `../model_homunculus.py`; the binary equilibrium and cavity numbers come from `hot_core/binary_600K/summary.json` under the path above.
+- The compact components and continuum comparisons use `hot_core/inner_cloud_and_ionized_skin.json`, `hot_core/binary_600K/area_0p2/binary_600K_summary.json` and its spectrum CSV, plus the digitized Morris Figure 7 continuum and the legacy ISO compilation. The 60 μm row uses the same curves interpolated at that wavelength. The 50–100 μm residual luminosity is a trapezoidal estimate on a 10 μm wavelength grid with interval widths in frequency, using the legacy residual and 2.3 kpc.
+- The foreground-screen example uses absorption only, with opacities from `distribution_opacity` (`p=3`, 12 nodes, wavelengths 18, 30, 40, 60, and 100 μm); \(\kappa_{\mathrm{abs},100}=37.51\ \mathrm{cm^2\,g^{-1}}\) of dust. Planck brightnesses at 100 μm were evaluated at 200, 250, and 600 K. Areas and masses are estimates, not refits. The earlier finite-column example is documented in [`simple_sheet/equatorial_column_fit.md`](../../simple_sheet/equatorial_column_fit.md); the coupled torus–wall equilibrium is proposed.
+
+## December 7 update
+
+Same OpenCode session. `homunculus_model_body.tex` now inputs `homunculus_joint_fit.tex`. Joint-fit baseline numbers and checks come from [`../two_phase_mcmc/`](../two_phase_mcmc/) (fixed/free ridge summaries and direct validation). The torus physical-scale estimates use the fixed-ridge posterior sky area, inclination 41°, distance 2.3 kpc, and 184 years of ballistic expansion; see `../../memory.md` for the joint kinetic-energy calculation.
+
+The opening section “What observations motivate each component?” synthesizes the resolved optical/IR morphology, Smith aperture photometry, legacy ISO and Morris continua, and the spectral residuals already tabulated in the report. It distinguishes the observed lateral veins and radial tracers from the adopted phase prescription, and treats the projected torus overlap and hot-knot geometry as hypotheses.
+
+The analytical ordering, periodic-vein control and local exposed face use [`../veined_wall_test/`](../veined_wall_test/) and its caption/provenance files. The final extended fit uses `olivine_fit_summary.json`, `olivine_holdout_summary.json`, `reference_fit_summary.json` and `direct_validation.json` in [`../exposed_wall_mcmc/`](../exposed_wall_mcmc/). The posterior mass mean and fraction below 10 solar masses use all retained draws from `olivine_fit_chain.npz`. Figure sources are `equatorial_torus_geometry.pdf`, `../veined_wall_test/layered_veined_wall.pdf` and `exposed_wall_posterior.pdf`, `mass_posteriors.pdf`, `grain_size_distributions.pdf` under `../exposed_wall_mcmc/`; each has adjacent caption and provenance. No new fit was carried out for the update.
+
+## Finite-screen and shared-composition update
+
+The 21-page edition adds `homunculus_shared_dust.tex`. The figures are `../exposed_wall_mcmc/mcmc_spectrum_with_iso_zoom.pdf` and `../veined_wall_test/mineral_placement.pdf`, with adjacent caption and metadata files. The finite-ridge comparison uses `../exposed_wall_mcmc/hot_torus_exposure_comparison.json` (0%, 10%, and 20% openings) and the separate free-knot control discussed in the spectrum metadata. The recovered ISO comparison, ordered-wall column diagnostic, and mineral-placement refits use `iso_22um_feature.json`, `lobe_vein_redistribution.json`, and `mineral_placement.json` in `../veined_wall_test/`. The comparative depth of the 21–23 μm dip differs from the peak-to-trough excursion.
+
+The mass table uses [the shared-dust profile and direct-check conventions](../exposed_wall_mcmc/shared_dust_lobe_mass_profile.md). `shared_dust_lobe_mass_profile.json` gives the interpolated shell fits; `shared_dust_lobe_mass_direct_standard.json` supplies the direct costs after refitting the torus, free–free and Area 1 face; `shared_dust_lobe_mass_direct_fixed_nuisance.json` supplies the higher-resolution fixed-parameter comparison at 5 solar masses. The entries in each fit-cost column are twice the change relative to that column's free-mass case. These diagnostics do not constitute an independent molecular-gas mass constraint.

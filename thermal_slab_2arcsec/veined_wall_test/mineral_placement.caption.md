@@ -1,0 +1,3 @@
+Whole-Homunculus flux density from 18 to 26 μm for a reference-dust control and three equal-mass substitution tests: laboratory Mg–Fe olivine and corundum allowed in the cool lobe wall, the torus, or both. The left column fits the full interval; the right omits the shaded 21–23 μm bins. Black is the reprocessed ISO-SWS spectrum and dashed gray is the original knot-free MCMC maximum-posterior spectrum. Lower panels show model minus ISO in 0.1 μm bins.
+
+The torus-only curve nearly coincides with the reference control, and the shell-and-torus curve nearly coincides with the shell-only curve. The refits selected zero added olivine and corundum in the torus.

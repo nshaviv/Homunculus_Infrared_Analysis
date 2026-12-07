@@ -1,0 +1,54 @@
+\section{Finite ridge transmission and the mid-infrared peak}
+\label{sec:finite-ridge-mid-ir}
+
+Let \(f\) be the directly exposed fraction of the warm torus face and \(\tau_{\nu,r}\) the ridge optical depth if its mass were spread over the entire torus footprint. Moving that same ridge mass onto only the covered fraction gives the footprint-averaged warm transmission \(f+(1-f)\exp[-\tau_{\nu,r}/(1-f)]\). The \(80\)~K ridge also emits over the covered area. This prescription conserves the ridge column integrated over the footprint; it does not solve equilibrium or the angular redistribution of absorbed radiation.
+
+In fits with the compact knot fixed to zero and a warm-face temperature ceiling of 700~K, direct openings of 0, 10, and 20\% give median warm temperatures of 505, 417, and 388~K and torus masses of \(8.4\), \(8.1\), and \(8.1\,\msun\), respectively. The 10\% case has the smallest 5--8~\micron\ RMS log-flux residual of the knot-free trials (0.147). Allowing a separate hot emitter gives 0.085 under its 430~K torus ceiling. The comparison shows the importance of the short-wavelength shape even when both models can match a point near 7~\micron; it does not identify the hot emitter. Both models overpredict the whole-nebula flux around 18--23~\micron\ (Fig.~\ref{fig:reprocessed-iso-joint}).
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{../exposed_wall_mcmc/mcmc_spectrum_with_iso_zoom.pdf}
+ \caption{Joint posterior spectra for the whole Homunculus and the two Smith apertures. The band is the central 68\% of the predicted free-knot spectrum. Both fits use a 10\% directly exposed warm torus face; the torus temperature ceilings differ as described in the text. The upper-right panel compares with reprocessed ISO-SWS \cite{morris2017}; the shaded interval is 21--23~\micron.}
+ \label{fig:reprocessed-iso-joint}
+\end{figure}
+
+\clearpage
+\section{The 21--23~\micron\ valley and mineral placement}
+
+Moving a fixed cool-wall mass into denser columns exposes more of the warm inner layer. In a differential transfer test around the 10\%-open knot-free solution, this lowers the integrated 20~\micron\ flux from 79.9 to 72.1~kJy, compared with 61.5~kJy in the legacy ISO spectrum; the 11~\micron\ flux rises only from 39.4 to 39.7~kJy, compared with 45.3~kJy. Changing the gap fraction to match both integrated points worsens Area~1. The assumed gap pattern does not reproduce the shoulder and the apertures together.
+
+In the reprocessed ISO-SWS spectrum, the flux falls by 5.4~kJy from 20.25 to 22.55~\micron. The mean depression across 21--23~\micron\ is about 3.0~kJy relative to a line through the neighboring shoulders and about 1.0~kJy relative to the published corundum-plus-silicate emission model \cite{morris2017}. The published spectrum combines the two scan directions. Region 19.5--29~\micron\ was partly saturated, and the drop has not been checked in each scan direction separately. These data do not establish the need for a new absorption band.
+
+To test mineral placement in the joint model, laboratory Mg--Fe olivine glass \cite{dorschner1995} and corundum \cite{zeidler2013} were allowed to replace existing dust at fixed dust mass in the cool lobe wall, the torus, or both. The torus used one mixture in both layers. The geometry and temperatures were refitted conditionally, retaining the local Area~1 face. The preferred torus has zero added olivine and corundum. When both structures could change composition, corundum reached its 1.2\% test ceiling in the cool wall, and no added olivine was selected. This reduces the mean 21--23~\micron\ excess only from \(3.01\) to \(2.94\)~kJy, or from \(4.05\) to \(3.94\)~kJy when that interval is withheld. The modeled drop between the observed peak and valley wavelengths is only 1.65~kJy with both placements allowed. The observed recovery beyond 23~\micron\ also remains unexplained.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{../veined_wall_test/mineral_placement.pdf}
+ \caption{Whole-nebula mineral placement trials and residuals. The 21--23~\micron\ interval is included on the left and withheld on the right. The torus-only fit nearly coincides with the reference-dust control; the fit allowing both locations nearly coincides with the shell-only fit.}
+\end{figure}
+
+\clearpage
+\section{How low can the lobe mass be with one dust mixture?}
+\label{sec:shared-dust-lobe-mass}
+
+The irradiated two-phase model was refitted with the same silicate--metallic-iron mixture and grain-size law in the lobes, warm torus face, cool ridge, and exposed Area~1 face. The temperatures and columns can still differ. The fits use the adopted A+B illumination, gas-to-dust mass ratio 100, and a knot-free torus with 10\% direct exposure. They use the whole-nebula broadband constraints and both Smith apertures, including the Area~1 upper limit at 4.8~\micron. The mineral and gap perturbations of the preceding tests are absent from this mass profile.
+
+The lowest fit penalty occurs at \(8.77\,\msun\) in the lobes and \(9.40\,\msun\) in the torus. The transmitted torus accounts for 62\% of the 100~\micron\ model flux at that point and 72\% in the \(5\,\msun\) lobe trial. The resolved apertures miss the torus and constrain the lobe emission independently. Lower lobe masses reduce the global filling fraction of the dense phase; that fraction reaches its 6\% lower bound at \(4\,\msun\). The metallic-iron fraction and grain-size slope also reach their respective boundaries of 0.15 and 4.5.
+
+\begin{table}[H]
+\centering
+\caption{Broadband fits at common dust composition. Masses include gas and dust; the lobe mass sums both lobes. The last two columns give twice the increase in penalized fit cost relative to the free-mass case for each calculation. Direct transfer evaluated the saved lobe parameters, allowing the torus, free--free and Area~1 face to refit.}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Lobes (\(\msun\)) & Torus (\(\msun\)), interpolated shell fit & Interpolated & Direct \\
+\midrule
+8.77 & 9.40 & 0 & 0 \\
+6 & 10.68 & 1.39 & 3.92 \\
+5 & 11.16 & 2.61 & 7.29 \\
+4 & 11.64 & 4.25 & 12.45 \\
+3 & 12.91 & 11.21 & 18.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At \(5\,\msun\), a separate higher-resolution transfer calculation at the saved parameters raises the integrated 18~\micron\ flux from 71.8 to 77.4~kJy; the observed flux is 57.4~kJy. Refitting the other components on the standard direct mesh only partly compensates. We therefore use about \(6\,\msun\) as a working low-mass lobe model and treat \(5\,\msun\) as a stress test. The direct results are conditional on the saved lobe geometry and dust mixture, and the cost differences do not define a formal lower confidence limit. The fit also does not impose the observed radial thickness or molecular shielding of the \(\mathrm{H}_2\) layer. Gas-density modeling with those constraints favors larger masses under its adopted shell structure \cite{smithferland2007}.

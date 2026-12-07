@@ -8,7 +8,7 @@ This directory contains the non-gray two-stream slab calculations and results. T
 
 ## Eta Carinae and the Homunculus
 
-The [Homunculus technical report (PDF)](homunculus_report/homunculus_model.pdf) explains the observational rationale for the model components and compares the joint shell–torus fit with the integrated spectrum and Smith Areas 1 and 2. It includes the layered-wall tests, the exposed-face fit and 10.3 μm holdout, and the mass and grain-size distributions. The [joint-fit summary](exposed_wall_mcmc/olivine_fit_summary.json) and [direct-transfer checks](exposed_wall_mcmc/direct_validation.json) are also available.
+The [Homunculus technical report (PDF)](homunculus_report/homunculus_model.pdf) compares the integrated spectrum and Smith Areas 1 and 2, including the finite-ridge torus, the 21–23 μm mineral-placement tests, and the common-composition lobe mass profile. See the [mass profile](exposed_wall_mcmc/shared_dust_lobe_mass_profile.json), [direct-transfer checks](exposed_wall_mcmc/shared_dust_lobe_mass_direct_standard.json), and [report provenance](homunculus_report/homunculus_model_meta.md).
 
 To rebuild the document from the included LaTeX source and figures, run `latexmk -pdf -interaction=nonstopmode -halt-on-error homunculus_model.tex` from `thermal_slab_2arcsec/homunculus_report`.
 
