@@ -1,0 +1,322 @@
+\section{Summary}
+
+The Homunculus is modeled as a finite-width bipolar dust shell illuminated by Eta Car A and B. Each latitude has a depth-dependent radiative-equilibrium solution; scattered starlight and thermal radiation exchange between cavity walls until the incoming spectra converge. A compact warm dust component and an ionized free--free component are then added to the emergent spectrum. The shell is solved in equilibrium; the two compact components are diagnostic additions.
+
+The reference shell has \(8\,\msun\) of gas and dust, a gas-to-dust mass ratio of 100, and a silicate grain number law \(dN/da\propto a^{-3}\) between 0.1 and 5~\micron. An 18,000~K primary and a 30,000~K secondary at one-quarter of the primary luminosity illuminate it. Relative to isolated wall slabs, cavity exchange changes the model's minimum dust temperature from 102 to 124~K, while the maximum changes from 355 to 357~K. These are model-wide extrema rather than measurements of the opposite wall.
+
+A prescribed 600~K cloud with a projected area of \(0.20\,\asec^2\) gives 10.16~kJy at 7~\micron\ for the composite, close to the observed 9.81~kJy. Its heating budget at \(1''\) is unresolved. A \(10^4\)~K free--free component substantially flattens the submillimeter tail but adds only tens of Jy at 30--100~\micron. Even with complete interception of the adopted binary's ionizing photons, the model gives 66.1~Jy at 500~\micron\ compared with 75.5~Jy observed.
+
+The composite remains faint at 50--100~\micron, despite the wall-to-wall heating already included. A broken equatorial torus provides a geometry to test: a warm, directly illuminated far-side surface can be hidden behind a cooler near-side ridge at shorter wavelengths while remaining visible near 100~\micron. A coupled calculation must account for the stellar flux removed from the walls and the power absorbed and reradiated by the ridge.
+
+The joint fit of the whole nebula and two Smith apertures gives a torus mass of \(14.5\,\msun\) at the posterior median and \(16.9\,\msun\) at the mean. Replacing part of the Area~1 limb with an exposed warm silicate face reduces its 18--25~\micron\ excess. The model gives 57~Jy~\(\asec^{-2}\) at the observed 10.3~\micron\ peak of 77~Jy~\(\asec^{-2}\); withholding the peak reduces the prediction to 32~Jy~\(\asec^{-2}\). The result supports testing exposed faces in a radially layered, laterally veined wall, while leaving the vein geometry and mineralogy unresolved.
+
+{\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}\footnotesize\tableofcontents}
+
+\clearpage
+\section{What observations motivate each component?}
+
+\textbf{Bipolar dust shell: the resolved lobes and infrared continuum.}
+The infrared images show extended emission from the two lobes, and spatially resolved \(\mathrm{H}_2\) velocities constrain their shape and expansion \cite{smith2003,smith2006}. This motivates a finite-width shell heated by the central binary as the starting point for the dust continuum. The facing walls can also exchange scattered and thermal radiation across the cavity; that is part of the heating calculation, rather than an additional emitter fitted to a spectral bump.
+
+\textbf{Rare and dense phases: the visible veins.}
+Veins and adjacent gaps in visible-light images motivate lateral variations in the wall's column. In the fit, the rare and dense phases approximate lower- and higher-column sightlines. The image contrast can also depend on illumination and scattering angle, so it does not by itself establish two discrete densities or determine their filling fractions. Radial layering has a separate observational basis: the inner [Fe II] and outer \(\mathrm{H}_2\) emission trace different zones \cite{smith2006,smithferland2007}. A wall can have both a warm inner layer and a cooler outer layer whose column varies laterally.
+
+\textbf{Exposed warm face: Area~1's unusually strong 10~\micron\ feature.}
+The limb aperture is fainter than Area~2, yet its 10.3~\micron\ silicate peak is stronger relative to the surrounding continuum. The two-phase baseline gives too little contrast there and too much 18--25~\micron\ brightness. Replacing some ordinary limb sightlines with an exposed warm silicate face tests whether a gap or a favorable viewing angle can reveal that feature without adding to the full cool-wall continuum. The withheld-band result shows that the other bands do not independently require the observed peak height.
+
+\textbf{Compact hot dust knot: the short-wavelength continuum.}
+The extended shell alone is too faint near 7~\micron\ in the whole-nebula spectrum. A compact hot dust component adds short-wavelength flux while contributing little at submillimeter wavelengths. The 600~K knot is a simplified representation of that emitter: the integrated flux does not establish a single knot, its exact location, or its heating balance. The regional 4.8~\micron\ detection in Area~2 is a separate constraint, and neither Smith aperture has its own 7~\micron\ measurement.
+
+\textbf{Partly self-obscured torus: the broad far-infrared excess.}
+The reference shell is already bright at 30--40~\micron, yet it falls short around 50--100~\micron. Adding a fully visible warm source would also raise the shorter-wavelength continuum. Mid-infrared imaging shows a disrupted equatorial dust structure \cite{smith2002}, giving a plausible geometry: a cooler near-side ridge can absorb part of the short-wavelength emission from a warm far-side inner face, reradiate it, and transmit more of the warm emission near 100~\micron. Gaps can leave some sightlines open. The fit represents this with a warm face behind a cool column on their shared projected footprint; the images do not determine the overlap or prove that the same torus supplies the far-infrared excess.
+
+\textbf{Ionized gas: the flatter submillimeter tail.}
+The long-wavelength continuum flattens relative to the thermal-dust prediction \cite{morris2017}. Electron--ion free--free emission gives a much flatter spectrum than optically thin dust and can supply part of that tail, with little contribution to the far-infrared bump. The fitted \(10^4\)~K component is limited by the binary's ionizing photon budget; the continuum fit does not localize the gas or distinguish a wind from ionized surfaces near the dust.
+
+\clearpage
+\section{Shell geometry, mass, and grain population}
+\label{sec:geometry}
+
+Let \(\beta\) denote absolute latitude measured from the equator. Adopt the axisymmetric velocity \(v(\beta)\) and mass per solid angle from Smith's molecular-shell reconstruction \cite{smith2006}, mirrored about the equator. Write the normalized mass distribution as \(f(\beta)\), with \(4\pi\int_0^{\pi/2} f(\beta)\cos\beta\,d\beta=1\). The modeled shell is filled between homologous radii
+\begin{equation}
+ r_{\rm in}(\beta)=v(\beta)t_{\rm in},\qquad
+ r_{\rm out}(\beta)=v(\beta)t_{\rm out},
+ \qquad (t_{\rm in},t_{\rm out})=(142.9,162.9)\ {\rm yr}.
+\end{equation}
+These are age bounds for the adopted geometry, which represents a 20-year ejection interval. The observer is at \(41^\circ\) from the symmetry axis; the projected southeast axis has position angle \(130^\circ\) east of north. At \(D=2.30\)~kpc, \(1''\) corresponds to 2,300~au.
+
+The mass is distributed uniformly in ejection age at each latitude. Integrating the density radially over the shell recovers \(dM/d\Omega=M_{\rm sh}f\). With \(m\) the dust mass column measured outward from the inner wall, the slab approximation uses the normal column \(\Sigma_d\):
+\begin{align}
+ \rho_{\rm sh}(r,\beta)&=\frac{M_{\rm sh} f(\beta)}
+ {v(\beta)(t_{\rm out}-t_{\rm in})r^2},&
+ \rho_d&=\frac{\rho_{\rm sh}}{101},\\
+ \mu_\star&=\left[1+\left(\frac{d\ln v}{d\beta}\right)^2\right]^{-1/2},&
+ \Sigma_d&=\frac{\mu_\star M_{\rm sh} f(\beta)}{101\,v(\beta)^2t_{\rm in}t_{\rm out}}.
+ \label{eq:column}
+\end{align}
+Here \(\mu_\star\) is the cosine between the radial illumination and the local outward normal. A slab is placed at \(r_{\rm mid}=v(t_{\rm in}+t_{\rm out})/2\). Finite width is retained in observer ray tracing; each local equilibrium solve uses a plane-parallel column. At \(8\,\msun\), the dust mass is \(0.0792\,\msun\).
+
+For spherical astronomical silicate grains \cite{draineopt}, use Mie efficiencies and a material density \(\rho_{\rm gr}=3.2\ {\rm g\,cm^{-3}}\). For \(X\in\{\mathrm{abs},\mathrm{sca}\}\),
+\begin{equation}
+ \kappa_{X,\nu}(a)=\frac{3Q_{X,\nu}(a)}{4\rho_{\rm gr}a},\qquad
+ \kappa_{X,\nu}=\int \kappa_{X,\nu}(a)\,w(a)\,d\ln a,\qquad
+ w(a)=\frac{a^{4-p}}{\int_{a_{\min}}^{a_{\max}} a^{4-p}\,d\ln a}.
+\end{equation}
+The \(a^{4-p}\) weight follows from the number law, grain mass \(\propto a^3\), and \(da=a\,d\ln a\). Opacities are per gram of dust. The reference uses 12 quadrature nodes in log radius and allows each node its own equilibrium temperature. The mass and grain-law comparison spans \(M_{\rm sh}=2,4,8,16\,\msun\) and \(p=1.5,2,2.5,3,3.5\); the A+B calculation discussed below uses \(8\,\msun,\ p=3\). The sweep tests sensitivity within this silicate family. It does not sample the full range of compositions inferred for the nebula \cite{morris2017}.
+
+\clearpage
+\section{Local radiation transfer and thermal equilibrium}
+
+The two stars are treated as co-located blackbodies on lobe scales. The adopted parameters are \(T_A=18{,}000\)~K, \(L_A=5.00\times10^6\,\lsun\), \(T_B=30{,}000\)~K, and \(L_B=1.25\times10^6\,\lsun\). With \(B_\nu(T)=2h\nu^3/[c^2(\exp(h\nu/kT)-1)]\), the irradiating flux through the slab face and the attenuated beam mean intensity are
+\begin{align}
+ F_{\nu,\star}(0)
+ &=\frac{\mu_\star}{4\pi r_{\rm mid}^{\,2}}
+ \sum_{s=A,B} L_s\frac{\pi B_\nu(T_s)}{\sigma_{\rm SB}T_s^4},
+ &J_{\nu,\star}^{\rm dir}(m)
+ &=\frac{F_{\nu,\star}(0)}{4\pi\mu_\star}
+ \exp[-\tau_\nu(m)/\mu_\star],\\
+ \tau_\nu(m)&=(\kappa_{\rm abs,\nu}+\kappa_{\rm sca,\nu})m .
+\end{align}
+The spectral normalization gives \(\int \pi B_\nu\,d\nu=\sigma_{\rm SB}T^4\). The stellar input neglects wind attenuation and phase-dependent obscuration. Direct starlight is the heating boundary condition; the synthesized nebular spectrum comprises diffuse shell emission plus the specified compact components.
+
+The diffuse radiation is represented by intensities \(I_\nu^+\) (toward the outer face) and \(I_\nu^-\) (toward the cavity) with fixed cosine \(\mu_d=1\) in the reference. With optical depth increasing outward, the transport equations are
+\begin{align}
+ \pm\mu_d\frac{dI_\nu^\pm}{d\tau_\nu}&=-I_\nu^\pm+S_\nu,\qquad
+ J_\nu=\frac{I_\nu^+ + I_\nu^-}{2}+J_{\nu,\star}^{\rm dir},\\
+ S_\nu&=\epsilon_\nu B_{\nu,\rm eff}+\omega_\nu J_\nu,
+ &\epsilon_\nu=\frac{\kappa_{\rm abs,\nu}}{\kappa_{\rm abs,\nu}+\kappa_{\rm sca,\nu}},
+ \quad \omega_\nu=1-\epsilon_\nu,\\
+ B_{\nu,\rm eff}&=\frac{\sum_j w_j\kappa_{{\rm abs},\nu,j}B_\nu(T_j)}
+ {\kappa_{\rm abs,\nu}} .
+\end{align}
+Scattering is isotropic and elastic in the transfer closure. The outer boundary has no incoming diffuse radiation; the inner boundary has diffuse flux from the cavity, converted to stream intensity by division by \(2\pi\mu_d\). In addition to the directly attenuated beam, the calculation carries separate diffuse solutions for scattered stellar and thermally sourced radiation. Both contribute to \(J_\nu\).
+
+For each size node \(j\), radiative equilibrium in every cell is enforced through
+\begin{equation}
+ 4\pi\int_0^\infty\kappa_{{\rm abs},\nu,j}
+       \big[J_\nu-B_\nu(T_j)\big]\,d\nu=0.
+ \label{eq:equil}
+\end{equation}
+The equation expresses equality of absorbed and emitted power per gram of grains of that size. Collisional heating, stochastic grain heating, and gas opacity are omitted. The emergent spectrum uses the opacity-weighted source above; a plotted scalar temperature can instead use the diagnostic \((\sum_j w_j T_j^4)^{1/4}\).
+
+\textbf{Discrete solve.} The reference has 61 latitude nodes and 160 column cells, graded toward both faces. The beam is averaged analytically through each cell; the diffuse solution uses the attenuation \(e^{-x}\) and its cell average \((1-e^{-x})/x\), with \(x=\Delta\tau_\nu/\mu_d\). Cell reflection and transmission operators are combined from the outside inward, after which a sweep recovers the internal field. A damped Newton iteration with the linearized transport response updates grain temperatures. The A+B equilibrium grid has 671 wavelength points from 0.025 to 1,000~\micron.
+
+\clearpage
+\section{Cavity exchange and the observer's spectrum}
+
+\subsection{Exchange between shell walls}
+
+At each latitude the inward diffuse flux has two labels, \(q=\mathrm{sca},\mathrm{th}\), for scattered stellar light and thermal radiation. The cavity is treated as transparent between wall encounters. Rays emitted with Lambertian weights estimate which wall is reached first; the numerical exchange matrix \(V_{ij}\) is defined so that the incoming flux density per unit area at ring \(i\) is \(\sum_j V_{ij}F_{\nu,j,q}^{\rm out}\). The projected angular weights are geometric; the subsequent slab transfer treats the absorption and scattering at each encounter.
+\begin{equation}
+ F_{\nu,i,q}^{\rm in,(n+1)}=\sum_j V_{ij}F_{\nu,j,q}^{\rm out,(n)},\qquad
+ A_iV_{ij}=A_jV_{ji},\qquad \sum_j V_{ij}=1.
+ \label{eq:view}
+\end{equation}
+The last two relations hold for the finite-area rings after balancing the sampled exchange; the zero-area polar endpoint is a sampling point. \(A_i\) is the mid-shell ring area counting both lobes, with area element \(4\pi r_{\rm mid}^2\cos\beta\,d\beta/\mu_\star\). Starting from zero incoming diffuse flux, solve the wall temperatures, propagate the new inward spectra, and repeat. A convergence metric is
+\begin{equation}
+ {\cal E}^{(n)}=\frac{1}{L_A+L_B}\sum_i A_i
+ \sum_q \int\left|F_{\nu,i,q}^{\rm in,(n+1)}
+             -F_{\nu,i,q}^{\rm in,(n)}\right|\,d\nu.
+\end{equation}
+
+For the reference model, seven passes give \({\cal E}=1.04\times10^{-4}\) with a stopping threshold of \(2\times10^{-4}\). Escaping outer thermal, scattered, and transmitted stellar power totals 99.991\% of the input in the two-stream budget. A separate first-flight estimate weights the isolated slabs' inward spectra by \(1-\exp(-\kappa_{\rm abs,\nu}\Sigma_{d,\rm ray})\) along sampled paths. It gives \(6.05\times10^5\,\lsun\) reabsorbed, about 21\% of isolated slab thermal power summed over both faces. This absorption-only estimate does not measure the incremental emergent 50--100~\micron\ luminosity or isolate reabsorption in the opposite lobe. The quoted convergence tests check numerical balance within the closure; the fixed diffuse cosine and Lambertian exchange remain physical approximations.
+
+\subsection{Radiation along the line of sight}
+
+For a radial depth fraction \(u=(r-r_{\rm in})/(r_{\rm out}-r_{\rm in})\), the normalized column is
+\begin{equation}
+ \frac{m}{\Sigma_d}=
+ \frac{1/r_{\rm in}-1/r}{1/r_{\rm in}-1/r_{\rm out}} .
+\end{equation}
+This relation maps the slab profiles to the finite-width geometry. The observer integration locates all segments through the shell and walks from far to near. A substep at interpolated \(S_\nu\) updates the intensity by
+\begin{equation}
+ I_{\nu,\rm near}=I_{\nu,\rm far}e^{-\Delta\tau_\nu}
+ +S_\nu(1-e^{-\Delta\tau_\nu}),\qquad
+ \Delta\tau_\nu=\kappa_{\rm ext,\nu}\int_{\rm step}\rho_d\,ds,\qquad
+ F_\nu=\int_{\rm aperture} I_\nu\,d\Omega .
+\end{equation}
+Thus near-side shell segments attenuate emission from the far side, and each segment emits along the ray. The reference calculation uses a \(140\times140\) image grid with 68 substeps per intersection and a wavelength-dependent nominal ISO aperture in the infrared. Regional mid-IR comparisons integrate the same intensities within the Smith et al.\ apertures and report mean surface brightness \cite{smith2003}. The long-wavelength reconstruction keeps the equilibrium temperatures and extends the formal ray trace to 1~mm.
+
+\clearpage
+\section{Compact warm dust}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\corefigs/inner_cloud_and_ionized_skin.png}
+\caption{Conceptual geometry. Left: the finite-width Homunculus in a slice through the lobe axis and the line of sight. Right: dusty knots and adjacent ionized gas inside the cavity. The inset illustrates possible interfaces; it does not specify knot orientations, true sizes, or the location of the submillimeter gas.}
+\end{figure}
+
+The diagnostic uses a uniform projected disk centered \(1''\) southeast of the binary in the sky plane. It adopts the shell's silicate opacity shape, with absorption depth \(\tau_c(7\,\micron)=3\). The disk emission and its foreground extinction are
+\begin{align}
+ \tau_c(\nu)&=3\frac{\kappa_{\rm abs,\nu}}{\kappa_{\rm abs}(7\,\micron)},\\
+ F_{\nu,c} &=\Omega_c B_\nu(T_c)(1-e^{-\tau_c(\nu)})\,{\cal T}_{\nu,c},&
+ {\cal T}_{\nu,c}
+ &=\frac{1}{\Omega_c}\int_{\rm disk}
+       e^{-\kappa_{\rm ext,\nu}\Sigma_{d,\rm fg}(\boldsymbol\theta)}\,d\Omega .
+\end{align}
+Here \(\Omega_c\) is the projected solid angle and \(\Sigma_{d,\rm fg}\) is the dust column between each point of the disk and the observer. Cloud scattering in the emerging intensity and scattering by the foreground into the observer's beam are omitted for this component. The illustrative \(\tau_c\) values are 9.2 at 18~\micron\ and 0.010 at 500~\micron. The disk can be opaque in the mid-IR and nearly transparent at submillimeter wavelengths.
+
+A single-temperature fit to the A-only shell's 7 and 18~\micron\ residuals gave 467~K and \(0.54\,\asec^2\). With A+B and a prescribed 600~K, the original \(0.50\,\asec^2\) trial overshoots 7~\micron; reducing the area to \(0.20\,\asec^2\) gives 10.16~kJy, and \(0.1924\,\asec^2\) matches that band. The smaller 600~K component still adds about 5.6~kJy at 18~\micron, where the A+B shell is already slightly brighter than the legacy ISO continuum.
+
+For a face perpendicular to the incident stellar rays, with physical area \(A_c=D^2\Omega_c\) taken equal to the observer-projected area, \(P_{\rm dir}\simeq A_c(L_A+L_B)/(4\pi r_c^2)\). Equating this to \(A_c\sigma_{\rm SB}T_c^4\) gives a one-sided blackbody temperature of 410~K at \(1''\), or a radius of \(0.47''\) for 600~K. For \(0.20\,\asec^2\) the direct interception estimate is \(9.95\times10^4\,\lsun\), versus \(4.47\times10^5\,\lsun\) emitted by one face in the diagnostic, using \(\pi\int B_\nu(1-e^{-\tau_c})\,d\nu\). This is a test of the adopted broadband-emitting geometry. Inclination, physical surface area, angular emissivity, and diffuse heating can change the comparison; the fitted color does not establish passive equilibrium at \(1''\).
+
+\clearpage
+\section{Ionized gas and its photon budget}
+
+The gas is represented as a uniform thermal free--free source at \(T_e=10^4\)~K. For hydrogen, with frequency in Hz and temperature in K, the absorption coefficient per \(n_e n_p\) and the corresponding intensity are \cite{draine2011}
+\begin{align}
+ K_{\nu,\rm ff}(T_e)&=3.692\times10^8 T_e^{-1/2}\nu^{-3}
+       (1-e^{-h\nu/kT_e})\,g_{\rm ff}(\nu,T_e),\\
+ g_{\rm ff}(\nu,T_e)&\simeq\ln\!\left[
+  \exp\!\left(5.960-\frac{\sqrt3}{\pi}\ln\!\left[
+    \frac{\nu}{10^9{\rm\,Hz}}\left(\frac{T_e}{10^4{\rm\,K}}\right)^{-3/2}\right]\right)+e\right],\\
+ {\rm EM}_{\ell}&=\int n_en_p\,ds,\qquad
+ \tau_{\nu,\rm ff}=K_{\nu,\rm ff}{\rm EM}_{\ell},\qquad
+ F_{\nu,\rm ff}=\frac{A_g}{D^2} B_\nu(T_e)(1-e^{-\tau_{\nu,\rm ff}}).
+\end{align}
+The Gaunt prescription is a low-photon-energy approximation; the mid-IR extension of the gas curve is indicative. The standard radio formula is well suited to the 400--1,000~\micron\ normalization. Foreground extinction of this component is omitted, a small correction in the submillimeter for the reference geometry. The hotter ionized gas can be on the illuminated side of a dusty knot or in an inner wind. Gas at 800~K cannot supply appreciable thermally ionized hydrogen; assuming the same ionization at 800~K would require a much larger emitting area. Dust temperature and electron temperature are independent inputs here.
+
+At 500~\micron\ the A+B shell and 600~K disk contribute 6.17~Jy, leaving 69.37~Jy. For \(\tau_{\rm ff}(1\,{\rm mm})\leq0.1\), the minimum area is obtained at equality, where \(\tau_{500}=0.0223\). This requires \(1.21\,\asec^2\) of projected area, or about \(0.28\,\asec^2\) if the condition applies only at 500~\micron. For the 1-mm case, \({\rm EM}_{\ell}=5.55\times10^{10}\ {\rm pc\,cm^{-6}}\). For depth \(\ell\), uniform fully ionized hydrogen gives
+\begin{equation}
+ n_e\simeq n_p=\sqrt{{\rm EM}_{\ell}/\ell},\qquad
+ M_g\simeq1.4m_p A_g\sqrt{{\rm EM}_{\ell}\ell},\qquad
+ Q_{\rm rec}=\alpha_B A_g {\rm EM}_{\ell}.
+\end{equation}
+Use \({\rm EM}_{\ell}\) in \({\rm cm^{-5}}\) for these expressions in cgs. The factor 1.4 includes helium in the mass only. At an illustrative \(\ell=1{,}000\)~au, \(n_e=3.38\times10^6\,{\rm cm^{-3}}\) and \(M_g=0.0856\,\msun\). For fixed area and emission measure the mass varies as \(\sqrt{\ell}\); if clumps fill a fraction \(f_v\) of the depth, it varies as \(\sqrt{f_v\ell}\) in the simple uniform-clump limit. The thin emitting area exceeds the projected dust area by a factor of six, favoring a gas distribution extending beyond the observed hot dust footprint if the thin approximation holds.
+
+With case-B \(\alpha_B=2.59\times10^{-13}\ {\rm cm^3\,s^{-1}}\), the required rate is \(6.37\times10^{49}\ {\rm s^{-1}}\). The available blackbody rate above 13.6~eV is
+\begin{equation}
+ Q_s=\frac{15L_s}{\pi^4 kT_s}\int_{13.6\,{\rm eV}/kT_s}^{\infty}
+       \frac{x^2}{e^x-1}\,dx .
+\end{equation}
+The rates for A and B are \(1.78\) and \(3.72\times10^{49}\ {\rm s^{-1}}\), respectively. Scaling the fixed-optical-depth gas area by their combined rate divided by \(Q_{\rm rec}\) gives 86\% of the 500~\micron\ free--free normalization as an ideal upper bound. The real interception rate depends on the gas solid angle and attenuation by wind and dust. Allowing moderate free--free opacity can steepen the falling \(F_\nu(\lambda)\) between 500 and 650~\micron; the A-only residuals gave \(\tau_{500}\simeq0.76\) in a two-point illustration. At fixed flux and \(T_e\), increased self-absorption costs more emission measure and does not repair the photon budget.
+
+\clearpage
+\section{Comparison with the observed continuum}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\corefigs/binary_600K/area_0p2/binary_600K_spectrum.png}
+\caption{Reference spectra for the \(8\,\msun,\ p=3\) shell with A alone and with A+B. The additive 600~K dust area is \(0.20\,\asec^2\); the \(10^4\)~K gas is either normalized to the 500~\micron\ residual or capped by the full binary ionizing rate. Right: enlargement of the far-IR and submillimeter tail. The predictions beyond the SPIRE data are extrapolations of the model.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Representative flux densities in Jy. The two totals include the A+B shell, warm cloud, and gas; the gas column lists its 500~\micron-normalized contribution. The observed values use legacy ISO in the mid-IR and the digitized continuum of Morris et al.\ \cite{morris2017} in the submillimeter.}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+\(\lambda\) (\micron) & Shell & Cloud & Gas & Matched total & Capped total & Observed \\
+\midrule
+7   & 857    & 9,278 & 29   & 10,164 & 10,160 & 9,813 \\
+18  & 60,136 & 5,575 & 37   & 65,749 & 65,744 & 57,406 \\
+60  & 15,586 & 1,059 & 47   & 16,692 & 16,686 & 23,254 \\
+100 & 2,648  & 174   & 52   & 2,874  & 2,867  & 6,890 (legacy); 5,101 (Morris) \\
+400 & 14.0   & 0.75  & 67.0 & 81.8   & 72.6   & 107.7 \\
+500 & 5.86   & 0.31  & 69.4 & 75.5   & 66.1   & 75.5 \\
+650 & 2.10   & 0.11  & 71.9 & 74.1   & 64.3   & 59.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model is already bright at 30--40~\micron. Its main thermal shortfall starts around 45--50~\micron: the matched curve is low by about 6,600~Jy at 60~\micron, and by 4,000 or 2,200~Jy at 100~\micron\ depending on the observational reference. Free--free supplies only about 40--52~Jy over 30--100~\micron. At 400~\micron\ it supplies much of the flattening; even the matched total is below the data there and exceeds them at 650~\micron. The 500~\micron\ agreement in that curve is by construction.
+
+For comparison, the A-only dust grid gives about 10--12~Jy at 500~\micron\ for \(16\,\msun\) across the five grain laws. Its tails are systematically steeper than the data, even after subtracting the illustrative wind continuum in Morris et al. The legacy ISO compilation and the reprocessed continuum are kept separate because apertures, calibration, and reduction need not match. Values read from the published figure are approximate; the residuals here are model diagnostics, not a statistical fit.
+
+\clearpage
+\section{A warm surface behind a cooler equatorial ridge}
+
+\textbf{Geometry.} A flared, broken equatorial torus is a natural candidate. The binary can directly illuminate the inward-facing surface of the far-side arc. Toward the observer, part of that warm surface can overlap a denser near-side ridge in projection. The ridge's directly heated face points mainly into the cavity, while its cooler outer layers face the observer. The two arcs can share a sky footprint while subtending different solid angles at the stars; the near arc does not have to shadow the far arc from the binary. Gaps and uncovered directions could expose the compact 7~\micron\ component. Mid-IR images motivate a disrupted equatorial structure \cite{smith2002}; they do not establish the required line-of-sight overlap or optical depths at 100~\micron. A locally thickened lobe wall or a set of opaque clumps with cooler near-side mantles could act similarly if they cover enough of a warm projected surface.
+
+\textbf{Spectral filtering.} In an absorption-only illustration, take a warm background \(I_{\nu,h}\) and an isothermal foreground at \(T_f\) with optical depth \(\tau_{\nu,f}\). On covered rays,
+\begin{equation}
+ I_{\nu,\rm obs}=I_{\nu,h}e^{-\tau_{\nu,f}}
+                  +B_\nu(T_f)(1-e^{-\tau_{\nu,f}}).
+ \label{eq:screen}
+\end{equation}
+For projected covering fraction \(C_f\) and a uniform background, the direct warm-component transmission is \(1-C_f+C_fe^{-\tau_{\nu,f}}\). Even an opaque screen leaves a leakage floor of \(1-C_f\). The foreground adds its own thermal spectrum; where opaque, one sees its source function. Cold-screen estimates that drop this term cannot predict the emergent mid-IR spectrum.
+
+As an illustration, choose line-of-sight absorption \(\tau_{100,f}=0.30\). With the reference \(p=3\) silicate absorption opacity, the direct transmission on covered rays at 18, 30, 40, 60, and 100~\micron\ is approximately \(0.01\%\), \(0.5\%\), \(5\%\), \(35\%\), and \(74\%\), respectively. This uses the actual model opacity ratios, with scattering switched off for the estimate. A screen tuned this way can expose 100~\micron\ while also suppressing much of the warm source at 60~\micron. The observed width of the far-IR excess therefore constrains both the foreground's temperature and the distribution of its columns, rather than just \(\tau_{100,f}\).
+
+\textbf{Area and mass scales.} At 100~\micron, an optically thick 200--250~K background has a brightness of about 890--1,200~Jy~\(\asec^{-2}\). With 74\% transmission, about \(2.5\)--\(6.1\,\asec^2\) is needed to supply 2,200--4,000~Jy by transmitted emission alone. A lower warm-source optical depth requires more area; emission by the screen can reduce the transmitted contribution needed. At the assumed opacity \(\kappa_{\rm abs}(100\,\micron)=37.5\ {\rm cm^2\,g^{-1}}\) of dust, a uniform foreground with this optical depth has
+\begin{equation}
+ M_f=101\,D^2\Omega_f\frac{\tau_{100,f}}{\kappa_{\rm abs}(100\,\micron)}
+ \simeq 0.48\,\msun\left(\frac{\Omega_f}{1\,\asec^2}\right).
+\end{equation}
+That is about \(1.2\)--\(2.9\,\msun\) of screen over the illustrative area, before counting the warm material. These masses need not be additional ejecta if existing shell mass is redistributed into the ridge. The adopted \(0.20\,\asec^2\) hot disk is far too small to do this by transmission alone: even a fully opaque 600~K disk of that area gives only \(690\)~Jy at 100~\micron\ before foreground losses, and the finite-opacity model gives 174~Jy.
+
+\clearpage
+\subsection{Projected geometry and physical scales}
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{equatorial_torus_geometry.pdf}
+ \caption{Illustrative equatorial geometry. A directly irradiated far-side warm surface can lie behind a cool near-side ridge along the observer's line of sight.}
+\end{figure}
+
+\textbf{Status.} A separate finite-column diagnostic with an extended far-side flared sector and a movable foreground screen showed that this geometry can transmit several thousand Jy at 100~\micron. A relaxed-budget case reached 90\% of the legacy 100~\micron\ flux, but still overproduced 18~\micron\ by 44\%. That experiment held the lobe templates fixed and was not a fit of the reference A+B shell. The remaining test is to co-solve the two arcs and the walls, including the ridge's own emission and the directions in which absorbed power escapes.
+
+The fixed-ridge joint fit (Section~\ref{sec:joint-inference}) gives a median torus footprint with a semimajor axis of \(2.2''\) at \(i=41^\circ\), or about 5,050~au. Interpreted as a coeval ballistic ring expanding since 1843, this implies about \(130\ {\rm km\,s^{-1}}\) and a median kinetic energy of \(2.5\times10^{48}\)~erg, about 17\% of the modeled polar-shell energy. A homologously expanding, uniform surface-density disk gives half the ring energy. These are conditional geometric estimates; the spectrum does not measure a torus radius or velocity.
+
+\clearpage
+\input{homunculus_joint_fit}
+
+\clearpage
+\section{Proposed extension: coupled knots and cavity walls}
+
+\subsection{What short-wavelength reprocessing can do}
+
+There are two paths for energy to reach a different part of the wall: the near wall or knot can scatter stellar UV/visible photons, or it can absorb them and reradiate in the near- or mid-IR. These processes deliver different spectra and deposit energy at different depths. For a ray incident on a wall at cosine \(\mu_i\), its surviving beam scales as \(\exp(-\kappa_{\rm ext,\nu}m/\mu_i)\); the absorbed power per gram also depends on \(\kappa_{\rm abs,\nu}\). Thus bolometric illumination alone cannot tell whether the cavity-facing skin warms or whether the extra energy reaches a deeper layer. In the current model, wall-to-wall exchange of both scattered and thermal radiation is already included (Eq.~\ref{eq:view}); the offset knots are not among the exchanging surfaces.
+
+An integrated 50--100~\micron\ residual from the legacy ISO comparison corresponds to about \(2.7\times10^4\,\lsun\) under the isotropic-equivalent conversion \(4\pi D^2\int (F_{\nu,\rm obs}-F_{\nu,\rm mod})\,d\nu\). This is about 6\% of the prescribed 600~K disk's one-face emission. It is a scale comparison: the fraction absorbed by the wall, the spectrum and directional pattern of its re-emission, and the direct stellar heating displaced by knot shadowing all remain to be calculated. The prescribed knot itself emits more than it intercepts directly at \(1''\), so its equilibrium must be tested before assigning its full diagnostic luminosity to the surrounding walls.
+
+\subsection{Iterative calculation and acceptance checks}
+
+Use azimuth-resolved wall patches or a localized three-dimensional refinement around the offset knot or the equatorial arcs; averaging a localized shadow or illumination over an entire latitude ring can dilute the temperature change. Add both torus faces where foreground and background overlap in projection and ray trace their emission in physical order. A patch exchange kernel can be defined for mutually visible, diffuse emitting surfaces:
+\begin{equation}
+ {\cal V}_{ij,\nu}=\frac{1}{A_i}
+ \int_{A_i}\int_{A_j}
+    \frac{\cos\theta_i\cos\theta_j}{\pi\,s_{ij}^{\,2}}\,
+      {\cal M}_{ij}\,{\cal T}_{ij,\nu}\,dA_j\,dA_i.
+\end{equation}
+The cosines are positive for facing surfaces; \(s_{ij}\) is the separation, \({\cal M}_{ij}\) is the visibility mask, and \({\cal T}_{ij,\nu}\) is any intervening attenuation. Intercepted energy must be assigned to the absorbing or scattering material. Open directions carry an escape term; their view factors should not be renormalized as if the cavity were closed.
+
+\begin{enumerate}[leftmargin=*]
+\item Trace direct A+B rays to the walls and knots, with wavelength-dependent attenuation and explicit stellar shadows. Use the same stellar inputs and wall dust mass as in the reference.
+\item Solve depth-dependent wall equilibrium (Eq.~\ref{eq:equil}) and the knot's transfer or radiative balance. Exchange scattered and thermally emitted spectra through the patch kernel. For a passive knot enforce equality of total absorbed and emitted power, including irradiation from the walls and emission from all exposed faces.
+\item Repeat until both the boundary spectra and the escaping bolometric power converge. Compare the coupled run with the converged bare shell and the additive-knot case. A fixed-600~K sensitivity run can separate geometric effects, provided any extra heating needed to maintain that temperature is explicitly counted.
+\end{enumerate}
+
+Report the change in absorbed stellar, scattered, and thermal power by location and the resulting temperatures as a function of dust depth. Ray trace the coupled state with the same apertures, then check whether the emergent 50--100~\micron\ flux rises without worsening the 7 and 30--40~\micron\ comparison. Verify recovery of the original solution as the knot area tends to zero, conservation with explicit escape, and convergence under angular, patch, and depth refinement. This extension is a proposed calculation; the present continuum does not establish that knot-driven heating closes the gap.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{smith2006}
+Smith, N. 2006, \emph{The Structure of the Homunculus. I. Shape and Latitude Dependence from \(\mathrm{H}_2\) and [Fe II] Velocity Maps of \(\eta\) Carinae}, ApJ, 644, 1151--1163.
+\href{https://doi.org/10.1086/503766}{doi:10.1086/503766}.
+
+\bibitem{smithferland2007}
+Smith, N., \& Ferland, G. J. 2007, \emph{The Structure of the Homunculus. II. Modeling the Physical Conditions in Eta Carinae's Molecular Shell}, ApJ, 655, 911.
+\href{https://doi.org/10.1086/510328}{doi:10.1086/510328}.
+
+\bibitem{dorschner1995}
+Dorschner, J., Begemann, B., Henning, T., J\"ager, C., \& Mutschke, H. 1995, \emph{Steps toward interstellar silicate mineralogy. II. Study of Mg--Fe silicate glasses of variable composition}, A\&A, 300, 503.
+
+\bibitem{smith2003}
+Smith, N., Gehrz, R. D., Hinz, P. M., et al. 2003, \emph{Mass and Kinetic Energy of the Homunculus Nebula around \(\eta\) Carinae}, AJ, 125, 1767.
+\href{https://doi.org/10.1086/346278}{doi:10.1086/346278}.
+
+\bibitem{smith2002}
+Smith, N., Gehrz, R. D., Hinz, P. M., et al. 2002, \emph{A Disrupted Circumstellar Torus inside Eta Carinae's Homunculus Nebula}, ApJ, 567, L77--L80.
+\href{https://doi.org/10.1086/339897}{doi:10.1086/339897}.
+
+\bibitem{morris2017}
+Morris, P. W., Gull, T. R., Hillier, D. J., et al. 2017, \emph{\(\eta\) Carinae's Dusty Homunculus Nebula from Near-infrared to Submillimeter Wavelengths: Mass, Composition, and Evidence for Fading Opacity}, ApJ, 842, 79.
+\href{https://doi.org/10.3847/1538-4357/aa71b3}{doi:10.3847/1538-4357/aa71b3}.
+
+\bibitem{draineopt}
+Draine, B. T., \emph{Optical Properties of Interstellar Dust Grains}, astronomical silicate dielectric function.
+\href{https://www.astro.princeton.edu/~draine/dust/dust.diel.html}{Princeton optical constants archive}.
+
+\bibitem{draine2011}
+Draine, B. T. 2011, \emph{Physics of the Interstellar and Intergalactic Medium}, Princeton University Press, Chapter 10.
+\end{thebibliography}

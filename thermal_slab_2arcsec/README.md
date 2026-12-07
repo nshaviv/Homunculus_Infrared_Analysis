@@ -6,6 +6,12 @@ This directory contains the non-gray two-stream slab calculations and results. T
 - [Temperature and emergent-spectra figure](small_grain_distance_sweep.png), [temperature profiles](small_grain_distance_profiles.csv), [spectra](small_grain_distance_spectra.csv), and [numerical summary](small_grain_distance_summary.json).
 - [IR dust opacities](ir_opacity.png), [9.7 μm grain-size and column comparison](silicate_feature.png), and [2″ wavelength–optical-depth contours](ir_slab_flux_contours_2arcsec.png).
 
+## Eta Carinae and the Homunculus
+
+The [Homunculus technical report (PDF)](homunculus_report/homunculus_model.pdf) explains the observational rationale for the model components and compares the joint shell–torus fit with the integrated spectrum and Smith Areas 1 and 2. It includes the layered-wall tests, the exposed-face fit and 10.3 μm holdout, and the mass and grain-size distributions. The [joint-fit summary](exposed_wall_mcmc/olivine_fit_summary.json) and [direct-transfer checks](exposed_wall_mcmc/direct_validation.json) are also available.
+
+To rebuild the document from the included LaTeX source and figures, run `latexmk -pdf -interaction=nonstopmode -halt-on-error homunculus_model.tex` from `thermal_slab_2arcsec/homunculus_report`.
+
 ## Use the archived spectra
 
 Run from the repository root, with Python 3, NumPy, SciPy, and Matplotlib. The query and contour commands use the included data and do not need the optical-constant download.

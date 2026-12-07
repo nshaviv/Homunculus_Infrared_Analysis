@@ -1,0 +1,119 @@
+\section{Joint inference from the nebula and two apertures}
+\label{sec:joint-inference}
+
+\subsection{Two-phase shell and equatorial emission}
+The two-phase calculation retains the common A+B cavity radiation field and the gas-to-dust mass ratio of 100. The physical gas-plus-dust shell masses \(M_1\) and \(M_2\) belong to the rare and dense phases. Their smooth-equivalent masses for column and transfer calculations are \(M_1/f_{\rm all}\) and \(M_2/(1-f_{\rm all})\); the latter must exceed the former. The rare fractions \(f_1\) and \(f_2\) describe the Smith apertures. Steep crossings are averaged after transfer through coherent phase rays; for grazing crossings (\(|\mu|<0.5\), with \(\mu\) the cosine to the wall normal), the emissivities and extinctions are mixed along the ray. Both phases share a metallic-iron dust mass fraction and a grain number law \(dn/da\propto a^{-p}\) from 0.1 to 5~\micron\ in radius.
+
+The joint calculation fits the total in Jy and the aperture-mean intensities in Jy~\(\asec^{-2}\). It compares the total with the legacy ISO and Morris et al.\ continua \cite{morris2017}, and the regional spectra with Smith et al.\ \cite{smith2003}. Area~1 has a 4.8~\micron\ upper limit and Area~2 has a detection; neither aperture has a separate 7~\micron\ datum. The likelihood uses provisional log-flux errors and a one-sided likelihood for the Area~1 upper limit.
+
+The centered torus has a free projected area, gas-plus-dust mass, warm-face temperature, and ridge mass fraction. Its opacity uses reference silicate with \(p=3\). It is screened by the bipolar shell and its own ridge; its projected central ellipse misses both Smith apertures in the adopted geometry. The compact 600~K knot contributes to the total. Optically thin \(10^4\)~K free--free emission is normalized by the volume emission measure \(\mathcal E\), capped at \(Q_{\rm H}/\alpha_B\) for the adopted binary (\(Q_{\rm H}=5.50\times10^{49}\ {\rm s^{-1}}\)). Converting \(\mathcal E\) to an ionized mass requires a density or depth. The torus and knot do not feed back into the shell equilibrium in these fits.
+
+\subsection{Baseline fit and the Area 1 residual}
+The baseline uses 13 parameters with the ridge fixed at 80~K; a 14-parameter sensitivity fit frees the ridge temperature. The shell emulator uses 192 training and 32 held-out transfer solves. Each baseline fit uses three independent ensembles of 64 walkers, with 7,200 production steps per walker. Higher-resolution transfer checks differ from the emulator by about 1--6\% RMS. The maximum ensemble-mean split \(\hat R\) is 1.09 in the fixed-ridge fit and 1.06 with the ridge free.
+
+The fixed-ridge medians are \(M_1=1.76\,\msun\), \(M_2=4.44\,\msun\), and \(f_1/f_2/f_{\rm all}=0.24/0.89/0.87\). The torus median is \(15.1\,\msun\), \(11.4\,\asec^2\) and 270~K at the warm face; it supplies about 69\% of the modeled 100~\micron\ flux. The median \(\mathcal E\) is \(1.77\times10^{62}\ {\rm cm^{-3}}\), about 84\% of the ionizing budget. Freeing the ridge gives a central 68\% interval of 83--143~K without resolving the principal regional residuals.
+
+The observed continuum-normalized 10.3~\micron\ contrast (using the 8.8 and 12.5~\micron\ points) is 2.91 in the faint limb, Area~1, and 1.84 in Area~2. The corresponding baseline values are 1.05 and 1.65. In a ray-tracing control, forcing Area~1 to use coherent rays raised the contrast from 1.07 to 1.27; making all of Area~1 rare gave 1.49. Neither explained the limb contrast.
+
+\clearpage
+\section{Radial layers and lateral veins}
+The warm inner atomic layer traced by [Fe II] and the cooler outer molecular layer traced by \(\mathrm{H}_2\) motivate radial order in the wall. Smith \& Ferland \cite{smithferland2007} give characteristic temperatures of about 200 and 140~K and a modeled density jump of order 15--30. The baseline interleaved phases have a median local density ratio of about 17, which is comparable in scale. The visible veins motivate lateral column variations within that radial structure (Fig.~\ref{fig:veined-wall}).
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{../veined_wall_test/layered_veined_wall.pdf}
+ \caption{Layered-wall schematic with lateral high-column veins. A grazing ray can cross an extended cool column; a lower-column sightline, possibly through a neighboring gap outside the plane of the sketch, can expose a warm inner face.}
+ \label{fig:veined-wall}
+\end{figure}
+
+\textbf{Periodic-vein control.} A finite-width ray trace put the warm isothermal zone inside a cooler isothermal zone and redistributed the cool material into periodic lanes at fixed azimuthally averaged mass. It fit both Smith apertures. For each tested opacity the maximum-fit vein-to-gap contrast fell to one. The reference layered model gave a joint regional RMS log residual of 1.18, versus 0.51 for the baseline two-phase solution. Imposing stronger veins increased the 10~\micron\ contrast somewhat but made the limb brighter. This result applies to the prescribed periodic pattern; measured vein locations and orientations were not used.
+
+\textbf{Local exposed-face test.} Replacing part of Area~1 with unobscured warm Mg--Fe olivine glass (laboratory absorption from \cite{dorschner1995}) gave \(T=234\)~K, a covering fraction of 0.655 and \(\tau_{10.3}=0.035\). The Area~1 RMS log residual fell from 0.61 to 0.19. The 10.3, 18 and 24.5~\micron\ predictions were 61.7, 177.8 and 216.2~Jy~\(\asec^{-2}\); withholding 10.3~\micron\ reduced its prediction to 40.3. Area~2 was held fixed, and replacing the aperture contribution changed the total by at most 0.71\% over 4.8--26~\micron.
+
+\clearpage
+\section{Exposed warm face in the joint fit}
+The extended fit replaces a fraction \(C\) of the baseline Area~1 sightlines with a warm face at \(T_w\), using the absorption-opacity shape \(\kappa_\nu/\kappa_{10.3}\). With \(\Omega_1=1.338\,\asec^2\) for the registered aperture,
+\begin{align}
+ I'_{\nu,1}&=(1-C)I_{\nu,1}+C\,B_\nu(T_w)
+       \left[1-\exp\!\left(-\tau_{10.3}\kappa_\nu/\kappa_{10.3}\right)\right],\\
+ F'_{\nu,{\rm tot}}&=F_{\nu,{\rm tot}}+\Omega_1(I'_{\nu,1}-I_{\nu,1}).
+\end{align}
+Here the Planck term is expressed in the same brightness units as \(I_{\nu,1}\). The aperture is inside the adopted ISO footprint, so the second equation counts the replaced flux once. Area~2 changes only through refitting the shared parameters. The rare fraction \(f_1\) applies to the remaining Area~1 sightlines. This spectral model prescribes \(T_w\) and does not track the displaced cool mass.
+
+The three added priors are uniform for \(C\) (0--0.95) and \(T_w\) (175--340~K), and log-uniform for \(\tau_{10.3}\) (\(10^{-4}\)--0.30). Synthetic Area~1 photometry uses approximate rectangular MIRAC3 passbands and preserves censoring at 4.8~\micron. The three runs use Mg--Fe olivine glass, reference dust, and olivine with the Area~1 10.3~\micron\ point withheld. The whole-nebula wavelengths near 10~\micron\ are retained in the holdout. Each case uses three 64-walker ensembles and 14,000 production steps, discarding the first half.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{../exposed_wall_mcmc/exposed_wall_posterior.pdf}
+ \caption{Joint spectrum of the whole Homunculus and the two Smith apertures. Blue shows the exposed-olivine prediction and its central 68\% and 90\% model-flux intervals; crosses show passband medians. The purple diamond and whiskers give the median and central 68\% range for the withheld 10.3~\micron\ point. The exposed reference-dust case is dashed in Area~1.}
+\end{figure}
+
+The total remains near 7.07~kJy at 100~\micron\ and 73~Jy at 500~\micron. Area~2 still has a 4.8~\micron\ deficit (3.8 versus 9.4~Jy~\(\asec^{-2}\)) and overpredicts the 18~\micron\ point (454 versus 298~Jy~\(\asec^{-2}\)). Across ensembles, the Area~1 10.3~\micron\ medians agree within 0.3~Jy~\(\asec^{-2}\), with ensemble-mean split \(\hat R\) close to 1.01. Some fitted parameters mix more slowly: maximum ensemble-mean split \(\hat R\) is 1.10, 1.13 and 1.59 for the olivine, holdout and reference-dust runs, respectively. The reference-dust comparison is exploratory.
+
+\clearpage
+\subsection{Fitted parameters and transfer checks}
+\begin{table}[H]
+ \centering
+ \small
+ \caption{Exposed-olivine joint fit. The maximum-posterior (MAP) column gives one sampled parameter set. The central 68\% marginal intervals describe each parameter separately. All masses include gas and dust.}
+ \label{tab:exposed-parameters}
+ \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+ \toprule
+ Parameter & Joint MAP & Median (central 68\%)\\
+ \midrule
+ Rare shell mass \(M_1\) (\(\msun\)) & 1.75 & 1.82 (1.45--2.32)\\
+ Dense shell mass \(M_2\) (\(\msun\)) & 4.66 & 5.35 (3.65--7.22)\\
+ Rare fraction, whole shell & 0.860 & 0.808 (0.734--0.871)\\
+ Rare fraction, remaining Area~1 sightlines & 0.262 & 0.317 (0.126--0.552)\\
+ Rare fraction, Area~2 & 0.862 & 0.885 (0.788--0.944)\\
+ Shell metallic iron (percent of dust mass) & 14.4 & 14.3 (13.2--14.8)\\
+ Shell grain-size exponent \(p\) & 4.45 & 4.41 (4.28--4.48)\\
+ Torus mass (\(\msun\)) & 10.9 & 14.5 (10.0--25.4)\\
+ Torus projected area (\(\asec^2\)) & 5.67 & 11.7 (5.81--26.9)\\
+ Torus warm-face temperature (K) & 288 & 307 (198--382)\\
+ Torus mass fraction in the 80~K ridge & 0.089 & 0.364 (0.128--0.725)\\
+ Free--free emission measure / ionizing cap & 0.864 & 0.835 (0.745--0.922)\\
+ 600~K knot projected area (\(\asec^2\)) & 0.0253 & 0.0444 (0.0059--0.0782)\\
+ Exposed Area~1 covering fraction & 0.695 & 0.714 (0.629--0.790)\\
+ Exposed-face temperature (K) & 236 & 250 (208--303)\\
+ Exposed-face absorption depth at 10.3~\micron & 0.0346 & 0.0177 (0.0057--0.0541)\\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+ \centering
+ \small
+ \caption{Area~1 brightness in Jy~\(\asec^{-2}\). The olivine medians and direct MAP predictions are band averages; the original baseline uses band centers.}
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ Wavelength (\micron) & Observed & Original baseline & Olivine median & Direct MAP\\
+ \midrule
+ 10.3 & 76.8 & 39 & 57.3 & 66.6\\
+ 18.0 & 146.4 & 279 & 175.4 & 179.1\\
+ 24.5 & 221.7 & 518 & 206.9 & 207.3\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At the MAP and at one draw near the posterior median, finer shell ray traces differ from emulator spectra by roughly 1.4--3.2\% RMS in log flux across the panels. In the holdout, the 10.3~\micron\ median is 31.8 (26.1--39.9 at central 68\%) versus 76.8 observed. Reference dust gives a median of 46.4 when the band is included. Thus the fit reduces the mid-IR continuum discrepancy in Area~1, while the peak still requires information beyond the other bands. The effective covering, warm temperature and optical depth can trade off; the inferred covering is not an image-based vein or gap fraction.
+
+\clearpage
+\subsection{Mass and grain-size distributions}
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{../exposed_wall_mcmc/mass_posteriors.pdf}
+ \caption{Marginal gas-plus-dust masses for the rare phase, dense phase and torus. Dashed lines mark the medians; shaded bands mark the central 68\% intervals. The panels use different scales.}
+\end{figure}
+
+The torus mass has a log-uniform prior from \(0.15\) to \(40\,\msun\). Its posterior has a long upper tail, giving a mean of \(16.9\,\msun\) and a median of \(14.5\,\msun\). About 15.9\% of draws lie below \(10\,\msun\); the 5th and 95th percentiles are 8.7 and \(31.7\,\msun\).
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{../exposed_wall_mcmc/grain_size_distributions.pdf}
+ \caption{Fraction per decade of grain radius, weighted by number (left) and dust mass (right). The shell curve is the pointwise posterior median with its central 68\% band; the dashed line gives the fixed reference size law used in the torus.}
+\end{figure}
+
+The two shell phases share the fitted \(p=4.41\) (central 68\%: 4.28--4.48); both \(p\) and the metallic-iron fraction approach their prior ceilings of 4.5 and 15\%. Within the adopted 0.1--5~\micron\ radius range, grains below 1~\micron\ in radius carry 76\% (71--79\%) of the shell dust mass. The torus law is fixed at \(p=3\) and puts 18\% of its dust mass below the same radius. The exposed olivine face uses a Rayleigh absorption profile with no separately fitted size law.
+
+To connect the fitted replacement to the wall geometry, compare continuum-subtracted 10~\micron\ contrast with the observed 18--25~\micron\ ridges and gaps at matched angular resolution. The resulting constraints can inform a wall calculation that retains both radial layers and lateral column structure, redistributes cool mass, and solves the irradiated face temperatures.
