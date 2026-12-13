@@ -8,9 +8,7 @@ This directory contains the non-gray two-stream slab calculations and results. T
 
 ## Eta Carinae and the Homunculus
 
-The [mass and kinetic-energy manuscript](homunculus_report/homunculus_mass_history.pdf) describes the unified wall fit with a ±3″ torus and completed 10.3 and 24.5 μm major-axis profiles. See the [nominal model](homunculus_report/nominal_unified_wall_model.md) and the [archived differential corundum model](homunculus_report/archived_corundum_wall_model.md) for the equations, fixed inputs, and results. Rebuild the manuscript with `latexmk -pdf homunculus_mass_history.tex` from `homunculus_report` using AASTeX 6.3.1.
-
-The conditional ±2.5″ corundum MCMC is available as [spectral fits](veined_wall_test/corundum_nominal_2p5_mcmc_spectra.pdf), [major-axis profiles](veined_wall_test/corundum_nominal_2p5_mcmc_profiles.pdf), [numerical results](veined_wall_test/corundum_nominal_2p5_mcmc.json), and [chains](veined_wall_test/corundum_nominal_2p5_mcmc.npz). The archived Python scripts document the calculation; rerunning the transfer and sampling requires the earlier model libraries and reference chains from the research workspace, plus the laboratory optical tables.
+See [two recent Homunculus models](../two_recent_models/README.md) for the unified-wall manuscript, technical descriptions, and corundum MCMC results.
 
 The [Homunculus technical report (PDF)](homunculus_report/homunculus_model.pdf) compares the integrated spectrum and Smith Areas 1 and 2, including the finite-ridge torus, the 21–23 μm mineral-placement tests, and the common-composition lobe mass profile. See the [mass profile](exposed_wall_mcmc/shared_dust_lobe_mass_profile.json), [direct-transfer checks](exposed_wall_mcmc/shared_dust_lobe_mass_direct_standard.json), and [report provenance](homunculus_report/homunculus_model_meta.md).
 

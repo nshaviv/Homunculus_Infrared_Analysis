@@ -16,6 +16,7 @@ from scipy.spatial import cKDTree
 
 from sample_model3 import HERE, setup
 from fit_lobe_corundum import corundum_opacity, published_band_opacity
+from fit_smith_24p5 import RECENT_MODELS
 from fit_lobe_vein_redistribution import WARM_MASS_FRACTION, transfer_basis
 from fit_two_phase_mcmc import JointModel, ShellEmulator
 from homunculus_shell import AGE_IN, AGE_OUT, MSUN, YEAR, SmithShell, trace
@@ -31,7 +32,7 @@ from train_major_axis_emulator import EDGES, FIT_BINS, PIXEL, geometry, profile_
 from train_two_phase_emulator import DIMENSION
 
 
-STEM = HERE/"lobe_corundum_spatial"
+STEM = RECENT_MODELS/"corundum"/"lobe_corundum_spatial"
 WAVES = np.array([10.3,24.5])
 BEAMS = (.40,.61)
 
@@ -68,9 +69,9 @@ def main():
         z = archive["map_z"][None,:]
     native = model.shell_parameters(z)
     params = dict(zip(model.names,model.to_physical(z)[0]))
-    archive = json.loads((HERE/"lobe_corundum_fit.json").read_text())
+    archive = json.loads(STEM.with_name("lobe_corundum_fit.json").read_text())
     calibration = json.loads((HERE/"lobe_vein_redistribution.json").read_text())["Reference dust"]
-    nominal = json.loads((HERE/"smith_completed_lobes_torus_3.json").read_text())
+    nominal = json.loads((RECENT_MODELS/"nominal"/"smith_completed_lobes_torus_3.json").read_text())
     east,north,_,size = geometry()
     shell = SmithShell(PROFILES)
     radius = shell.radius/(DISTANCE_PC*AU)
@@ -163,7 +164,7 @@ def main():
                            sky_flux_with_gas_Jy=((wall+torus).T*throughput.T).sum(axis=1).tolist())
         stats[name]["sky_flux_with_gas_Jy"] = (
             np.asarray(stats[name]["sky_flux_with_gas_Jy"])+gas[0]).tolist()
-    old_spectra = np.genfromtxt(HERE/"lobe_corundum_fit.csv",names=True,delimiter=",")
+    old_spectra = np.genfromtxt(STEM.with_name("lobe_corundum_fit.csv"),names=True,delimiter=",")
     for name in stats:
         target = np.interp(WAVES,old_spectra["wavelength_um"],old_spectra[name+"_Jy"])
         stats[name]["archived_flux_Jy"] = target.tolist()

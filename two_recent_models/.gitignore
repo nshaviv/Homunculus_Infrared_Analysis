@@ -1,0 +1,6 @@
+/conversation_ses_*.md
+/nominal/*.aux
+/nominal/*.fdb_latexmk
+/nominal/*.fls
+/nominal/*.log
+/nominal/*.out

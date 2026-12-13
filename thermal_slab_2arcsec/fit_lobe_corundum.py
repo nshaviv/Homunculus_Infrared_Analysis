@@ -22,6 +22,7 @@ from test_veined_wall import MCMC, optical_curves
 
 
 STEM = "lobe_corundum_fit"
+CORUNDUM_OUTPUT = OUTPUT.parents[1]/"two_recent_models"/"corundum"
 CORUNDUM_DENSITY = 3.98
 ALUMINA_CAP = .012
 
@@ -232,7 +233,7 @@ def main():
     settings.extend([("published_shape", ALUMINA_CAP, False), ("published_shape", ALUMINA_CAP, True)])
     placement_seeds = {False: [], True: []}
     if args.placement:
-        previous = json.loads((OUTPUT/f"{STEM}.json").read_text())
+        previous = json.loads((CORUNDUM_OUTPUT/f"{STEM}.json").read_text())
         for holdout in (False, True):
             for key in ("control", "corundum"):
                 trial = previous[f"{key}_holdout" if holdout else key]
@@ -292,8 +293,9 @@ def main():
         spectra[name] = curves
         area1_bands[name] = bands
         print(name, results[name], flush=True)
-    (OUTPUT/f"{stem}.json").write_text(json.dumps(results, indent=2)+"\n")
-    np.savetxt(OUTPUT/f"{stem}.csv", np.column_stack((wave, *[values[0] for values in spectra.values()])),
+    output = OUTPUT if args.placement else CORUNDUM_OUTPUT
+    (output/f"{stem}.json").write_text(json.dumps(results, indent=2)+"\n")
+    np.savetxt(output/f"{stem}.csv", np.column_stack((wave, *[values[0] for values in spectra.values()])),
                delimiter=",", header=",".join(["wavelength_um", *[f"{key}_Jy" for key in spectra]]),
                comments="")
     groups = PLACEMENT_GROUPS if args.placement else GROUPS
@@ -359,7 +361,7 @@ def plot(wave, revised_wave, revised_flux, spectra, groups=GROUPS, stem=STEM):
     axes[0, 0].set_ylabel("Flux density (kJy)")
     axes[1, 0].set_ylabel("Model − ISO (kJy)")
     for suffix in ("png", "pdf"):
-        fig.savefig(OUTPUT/f"{stem}.{suffix}", dpi=210)
+        fig.savefig((CORUNDUM_OUTPUT if stem == STEM else OUTPUT)/f"{stem}.{suffix}", dpi=210)
     plt.close(fig)
 
 
@@ -369,7 +371,7 @@ def export_joint(wave, spectra, area1_bands, observed, groups=GROUPS, stem=STEM)
     for key, prediction in spectra.items():
         names.extend(f"{key}_{panel}" for panel in ("whole_Jy", "area1_Jy_arcsec2", "area2_Jy_arcsec2"))
         values.extend(prediction)
-    np.savetxt(OUTPUT/f"{stem}_all_apertures.csv", np.column_stack(values),
+    np.savetxt((CORUNDUM_OUTPUT if stem == STEM else OUTPUT)/f"{stem}_all_apertures.csv", np.column_stack(values),
                delimiter=",", header=",".join(names), comments="")
 
     iso, morris, *regions = observed
@@ -412,7 +414,7 @@ def export_joint(wave, spectra, area1_bands, observed, groups=GROUPS, stem=STEM)
                 ax.legend(handles=ax.get_legend_handles_labels()[0][:1], loc="lower right",
                           fontsize=7.8, frameon=False)
     for suffix in ("png", "pdf"):
-        fig.savefig(OUTPUT/f"{stem}_all_apertures.{suffix}", dpi=210)
+        fig.savefig((CORUNDUM_OUTPUT if stem == STEM else OUTPUT)/f"{stem}_all_apertures.{suffix}", dpi=210)
     plt.close(fig)
 
 

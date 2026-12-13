@@ -16,7 +16,7 @@ from scipy.special import log_ndtr
 
 from sample_model3 import MCMC, add_trial_torus, forward, grain_tables, iron_index, setup
 from fit_lobe_corundum import ALUMINA_CAP, corundum_opacity
-from fit_smith_24p5 import AREA1_UPPER_LIMIT, HERE, INCLINATION, MIRAC
+from fit_smith_24p5 import AREA1_UPPER_LIMIT, INCLINATION, MIRAC, RECENT_MODELS
 from fit_two_phase_mcmc import split_rhat
 from interpolate_smith_isophotes import interpolate_profile
 from summarize_free_mass_energies import ring_closure_moments, summarize
@@ -27,8 +27,8 @@ NAMES = ("lobe_mass_Msun", "corundum_dust_fraction", "torus_mass_Msun",
          "torus_warm_K", "torus_ridge_K", "torus_visible_fraction")
 LOW = np.array([0., 0., np.log(.15), 150., 30., .10])
 HIGH = np.array([np.log(36.), ALUMINA_CAP, np.log(40.), 450., 220., 1.])
-STEM = HERE / "corundum_nominal_2p5_mcmc"
-REFERENCE = HERE / "smith_completed_lobes_torus_3.json"
+STEM = RECENT_MODELS / "corundum" / "corundum_nominal_2p5_mcmc"
+REFERENCE = RECENT_MODELS / "nominal" / "smith_completed_lobes_torus_3.json"
 
 
 @lru_cache(maxsize=2)

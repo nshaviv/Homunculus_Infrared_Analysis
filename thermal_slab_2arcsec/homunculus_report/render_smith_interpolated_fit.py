@@ -12,14 +12,15 @@ from scipy.ndimage import gaussian_filter
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"veined_wall_test"))
-from fit_smith_24p5 import EDGES, HERE as RESULTS, plot_spectra
+from fit_smith_24p5 import EDGES, RECENT_MODELS, plot_spectra
 from sample_model3 import NAMES, forward, setup
 from train_major_axis_emulator import EDGES as FULL_EDGES, FIT_BINS, PIXEL, profile_footprint, smith_10p3_footprint
 
 
-STEM = HERE/"smith_interpolated_fit"
-FREE = RESULTS/"smith_completed_lobes.json"
-FIXED = RESULTS/"smith_completed_lobes_torus_3.json"
+NOMINAL = RECENT_MODELS/"nominal"
+STEM = NOMINAL/"smith_interpolated_fit"
+FREE = NOMINAL/"smith_completed_lobes.json"
+FIXED = NOMINAL/"smith_completed_lobes_torus_3.json"
 WAVES = (10.3,24.5)
 SEEING = (.40,.61)
 COLORS = ("#183d60","#8b547b","#b65620")
@@ -139,7 +140,7 @@ def write_values(data,free,best):
         "FreeCoreLong":f"{100*previous['central_fraction']:.1f}",
         "FreeTorusArea":f"{np.exp(previous['point'][9]):.1f}", "FreeScore":f"{sum(previous['scores']):.1f}",
     }
-    (HERE/"homunculus_fixed_torus_values.tex").write_text(
+    (NOMINAL/"homunculus_fixed_torus_values.tex").write_text(
         "".join(f"\\newcommand{{\\{key}}}{{{value}}}\n" for key,value in values.items()))
 
 

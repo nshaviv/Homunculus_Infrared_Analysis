@@ -1,0 +1,7 @@
+# Homunculus mass-history preprint
+
+This AASTeX 6.3.1 manuscript presents the directly evaluated ±3 arcsec torus fit using the completed 2D-interpolated Smith 10.3 and 24.5 μm profiles and smooth regional wall weights. The fixed- and free-size solutions are in `smith_completed_lobes_torus_3.json` and `smith_completed_lobes.json`. The previous contour-only archives are `optimal_1_smith_2d_torus_3.json` and `optimal_1_smith_2d.json`. The current energies are best-point values using `ring_closure_moments` and `summarize` from `../../thermal_slab_2arcsec/veined_wall_test/summarize_free_mass_energies.py`. Run `render_smith_interpolated_fit.py` after the two fits to generate `homunculus_fixed_torus_values.tex` and the spectra, profiles, and 2D maps. Then rebuild with `latexmk -pdf homunculus_mass_history.tex` from this directory.
+
+The author line is intentionally unset. Quantities are rounded for presentation. The shell age bounds are 142.9 and 162.9 yr, the fixed projected torus area is 21.339 arcsec², and the ridge mass fraction is 0.766267. The torus source temperatures are fitted, and the torus kinetic energy uses a conditional 184-year ballistic radius. See the adjacent figure metadata for reconstruction, fit, and map geometry details.
+
+OpenCode fit and posterior session: `ses_dc88dd39bffet6A69aPKAbJsTk`. Independent literature and physical reviews: `ses_d952e9a9dffe572mx7C1XoU4SR` and `ses_d952e89aeffeg216KSZXWD0ZdM`.

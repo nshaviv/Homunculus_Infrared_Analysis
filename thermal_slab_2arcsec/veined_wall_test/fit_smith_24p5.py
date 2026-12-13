@@ -28,6 +28,7 @@ LEVELS = np.array([30,60,120,180,220,260,310,370,420,500,600,720,840,960,1100,12
 CUTS = (0,3,13,19,27,32,33,34,37,39,41,44,46,49,51,53,56,60,64,65,66)
 GRID = np.unique(np.r_[np.linspace(*LOG_AREA[[0,-1]],65),LOG_AREA])
 LONG_WAVE = 24.5
+RECENT_MODELS = HERE.parents[1]/"two_recent_models"
 
 
 def reconstruct(samples):
@@ -140,7 +141,7 @@ def main():
     semimajor = args.torus_semimajor
     fit_grid = GRID
     args.interpolate_contours |= args.complete_lobes
-    free_output = OUTPUT.with_name("smith_completed_lobes") if args.complete_lobes else (
+    free_output = RECENT_MODELS/"nominal"/"smith_completed_lobes" if args.complete_lobes else (
         OUTPUT.with_name("optimal_1_smith_2d") if args.interpolate_contours else OUTPUT)
     output = free_output
     if semimajor is not None:
