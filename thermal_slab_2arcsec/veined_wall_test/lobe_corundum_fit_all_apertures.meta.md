@@ -1,0 +1,3 @@
+# Corundum refits in all three observing footprints
+
+OpenCode session `ses_dc88dd39bffet6A69aPKabJsTk`. Reproduce with the same `fit_lobe_corundum.py` command, input tables, and environment documented in [the fit metadata](lobe_corundum_fit.meta.md). This adds whole-nebula and regional spectra from the same deterministic refits, evaluated at the same fixed joint-MCMC baseline. The six-panel view and its CSV do not include a new MCMC. The CSV contains monochromatic whole flux densities (Jy) and regional mean intensities (Jy arcsec⁻²); Area 1 passband predictions are in `lobe_corundum_fit.json`.

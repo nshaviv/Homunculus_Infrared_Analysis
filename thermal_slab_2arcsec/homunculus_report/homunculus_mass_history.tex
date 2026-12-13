@@ -1,0 +1,233 @@
+\documentclass[preprint,linenumbers]{aastex631}
+\usepackage{amsmath,booktabs}
+\newcommand{\um}{\,\mu{\rm m}}
+\newcommand{\ms}{M_\odot}
+\newcommand{\tor}[1]{#1_{\rm tor}}
+\newcommand{\lob}[1]{#1_{\rm lob}}
+\input{homunculus_fixed_torus_values.tex}
+\graphicspath{{./}{../veined_wall_test/}}
+\shorttitle{Mass partition in the Homunculus}
+\shortauthors{}
+\begin{document}
+\title{The masses of the polar lobes and equatorial torus of the Homunculus}
+% Author list and affiliations are to be supplied by the author.
+
+\begin{abstract}
+We jointly fit the integrated infrared spectrum of the Homunculus, two spectra in the lobes, and the normalized \(10.3\) and \(24.5\um\) major-axis profiles. The lobe spectra constrain emission from the wall separately from the torus. We calculate lobe grain temperatures in radiative equilibrium with the central binary and radiation returned by the cavity. With an adopted equatorial half-width of \(3''\) and a gas-to-dust ratio of 100, the best fit assigns \(\FitLobeMass\,\ms\) to both lobes and \(\FitTorusMass\,\ms\) to the torus. The mass partition depends on the adopted opacity, emitting area, and thermal structure. An equatorially dominated budget is consistent with substantial equatorial loss during a merger followed by acceleration of polar ejecta by the remnant. The infrared data do not establish this sequence.
+\end{abstract}
+
+\keywords{Eta Carinae --- circumstellar matter --- dust extinction --- radiative transfer}
+
+\section{Introduction}\label{sec:intro}
+
+The nineteenth-century Great Eruption of Eta Carinae produced a bipolar nebula with prominent polar lobes and a complex equatorial waist. The lobes dominate the appearance of the Homunculus, but their projected extent does not tell us how much mass the eruption directed toward the poles. Much of the material could have been lost near the equator. The relative masses matter because ejecting equatorial material and accelerating the lobes need not have been the same event.
+
+The infrared spectrum measures dust emission over a range of temperatures. It gives a mass estimate once the opacities and the radiation field are specified, but the integrated spectrum alone gives little information about where that mass sits. The center, shoulders, and outer lobes can be distinguished at \(18\um\), while spectra of individual apertures show a strong \(10.3\um\) silicate feature even on the relatively cool projected limb \citep{smith2003}. These observations constrain the temperature and column of emitting material independently of the shape of the long-wavelength continuum. Molecular velocity maps constrain the shell's three-dimensional geometry and the distribution of mass with latitude \citep{smith2006}. Mid-infrared images also show compact structures near the waist \citep{smith2002}, and the far-infrared to submillimeter spectrum requires a substantial cool dust component \citep{morris2017}.
+
+We use these observations to estimate the mass of the two lobes and of a compact equatorial component. An optically thick column can contain considerable mass while contributing little additional short-wavelength emission. We therefore allow the covering and penetration of the dense material to vary within a single wall model. We fit the absolute spectra along with two spatial profiles, each with an independent normalization, and compare the adopted torus size with a fit in which its size is allowed to vary.
+
+\section{Physical model}\label{sec:physical}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.69\linewidth]{eruption_geometry.pdf}
+\caption{Meridional schematic of the Homunculus. The polar dust walls join at the narrow equatorial waist. The two orange ovals at the waist are opposite sections through the same compact torus. Orange arrows show direct stellar illumination. The dashed green arrow shows diffuse exchange across a single lobe. Blue arrows at the poles mark the direction of expansion there; the black arrow gives the line of sight. The drawing is not to scale.}
+\label{fig:homunculus}
+\end{figure}
+
+\subsection{Shell geometry and dust}
+
+We adopt the shell shape and velocity law \(v(\beta)\) of \citet{smith2006}, where \(\beta\) is absolute latitude measured from the equator. The distance is 2.3 kpc. The symmetry axis is inclined by \(41^\circ\) from the line of sight, and the projected model axis has position angle \(130^\circ\). The radial boundaries are \(v(\beta)t_{\rm in}\) and \(v(\beta)t_{\rm out}\), with \(t_{\rm in}\simeq143\) yr and \(t_{\rm out}\simeq163\) yr in the adopted shell geometry. Figure~\ref{fig:homunculus} illustrates the two walls, central source, and equatorial component.
+
+Let \(g(\beta)\) be the reference latitude weighting, normalized by \(4\pi\int_0^{\pi/2}g(\beta)\cos\beta\,d\beta=1\). In a reference column with mass normalization \(\mathcal M\), uniform mass per ejection age gives
+\begin{align}
+\rho_d(r,\beta)&=\frac{\mathcal M\,g(\beta)}
+ {101\,v(\beta)(t_{\rm out}-t_{\rm in})r^2},\\
+\Sigma_d(\beta)&=\frac{\mu_\star\,\mathcal M\,g(\beta)}
+ {101\,v(\beta)^2t_{\rm in}t_{\rm out}},
+ &\mu_\star&=\left[1+\left(\frac{d\ln v}{d\beta}\right)^2\right]^{-1/2}.
+\label{eq:column}
+\end{align}
+The factor 101 converts gas-plus-dust mass to dust mass for a gas-to-dust mass ratio of 100. The factor \(\mu_\star\) converts radial to normal column. The wall prescriptions below redistribute this reference density in radius and between sightlines. We solve the thermal problem in a plane-parallel column at the mid-shell radius and retain the finite wall thickness for the observer's rays.
+
+We calculate absorption and scattering for spherical astronomical silicate \citep{drainelee,laordraine} and metallic iron \citep{werner,johnson,ordal}. For a material density \(\rho_{\rm gr}\) and size \(a\), the opacity per unit dust mass is \(3Q_\nu/(4\rho_{\rm gr}a)\), with the appropriate Mie efficiency \(Q_\nu\). If \(dn/da\propto a^{-p}\), the mass weight is proportional to \(a^{4-p}\,d\ln a\). We adopt \(p\simeq4.5\), an iron mass fraction of about 0.15, and \(a_{\min}=0.1\um\) and \(a_{\max}\simeq1.2\um\) in the lobe wall, with a \(5\um\) upper cutoff for the Area 1 patch. The background and dense veins have the same opacity per unit dust mass, so their different optical depths follow from their density contrast.
+
+\subsection{Radiative transfer and grain temperatures}\label{sec:transfer}
+
+At lobe distances we treat the two stars as co-located blackbodies. We adopt \(T_A=18{,}000\) K and \(L_A=5\times10^6 L_\odot\), and \(T_B=30{,}000\) K and \(L_B=1.25\times10^6 L_\odot\). We do not attenuate this source by the stellar winds or by the torus. At the inner face, the normal stellar flux is
+\begin{equation}
+ F_{\nu,\star}(0)=\frac{\mu_\star}{4\pi r_{\rm mid}^2}
+ \sum_{s=A,B}L_s\frac{\pi B_\nu(T_s)}{\sigma_{\rm SB}T_s^4}.
+\end{equation}
+Writing \(m\) for dust mass column measured outward from that face, the corresponding direct-beam mean intensity is
+\begin{equation}
+ J_{\nu,\star}^{\rm dir}(m)=\frac{F_{\nu,\star}(0)}{4\pi\mu_\star}
+ \exp[-\tau_\nu(m)/\mu_\star],\qquad
+ \tau_\nu(m)=\int_0^m\kappa_{\nu,\rm ext}(m')\,dm'.
+\end{equation}
+Thus a change of material with depth, as in Model II, changes the relation between dust column and optical depth.
+
+For the diffuse field we use two streams at cosines \(\pm\mu_d\), with \(\mu_d=1\), and assume isotropic elastic scattering:
+\begin{align}
+\pm\mu_d\frac{dI_\nu^\pm}{d\tau_\nu}&=-I_\nu^\pm+S_\nu,
+&J_\nu&=\tfrac12(I_\nu^++I_\nu^-)+J_{\nu,\star}^{\rm dir},\\
+S_\nu&=\frac{\sum_k w_k\kappa_{\nu,\rm abs,k}B_\nu(T_k)+
+       \kappa_{\nu,\rm sca}J_\nu}{\kappa_{\nu,\rm ext}} .
+\label{eq:source}
+\end{align}
+Here \(k\) denotes a material and grain-size node and \(w_k\) is its dust mass weight. The outer boundary has no incident diffuse radiation. The inward-facing boundary receives the scattered and thermal radiation leaving the other parts of the cavity. In the latitude-ring approximation the return flux into ring \(i\) is \(F_{\nu,i}^{\rm in}=\sum_j V_{ij}\langle F_{\nu,j}^{\rm cav}\rangle\), where the bracket denotes a covering-weighted sum over the emitting columns of ring \(j\). The view matrix is constructed from rays into the cavity and balanced for reciprocity and conservation. The flux at the inner boundary specifies the entering stream through \(F_{\nu,i}^{\rm in}/(2\pi\mu_d)\).
+
+Grains of different size and material generally have different temperatures even at the same depth. We find each temperature from
+\begin{equation}
+ 4\pi\int \kappa_{\nu,\rm abs,k}
+    [J_\nu-B_\nu(T_k)]\,d\nu=0.
+\label{eq:equil}
+\end{equation}
+Scattering enters through \(J_\nu\). We neglect grain heating by collisions and stochastic fluctuations in grain temperature.
+
+We refine the mass-column grid near the faces and integrate direct attenuation analytically across each cell. A sweep through the transfer operators gives the edge intensities and mean fields. At fixed cavity illumination we solve Equation~(\ref{eq:equil}) by a damped Newton iteration. The linearized change in thermal emission is passed through the transfer operator so that a temperature change in one cell changes the heating of the others. The temperature step is reduced when it does not decrease the residual. We then update the cavity field and repeat. The local fractional equilibrium residual is of order \(2\times10^{-8}\) or smaller in the checked calculations. The cavity tolerance is \(2\times10^{-4}\) of the adopted binary luminosity, and lobe bolometric balance is checked separately. This relaxation is a numerical procedure and supplies no grain cooling time.
+
+For the observer, the emergent radiation is integrated from the far side of the nebula to the near side. In each step we use \(I_{\nu,\rm out}=I_{\nu,\rm in}e^{-\Delta\tau_\nu}+S_\nu(1-e^{-\Delta\tau_\nu})\). Each crossing can thus attenuate the radiation already along the line of sight. We propagate separate background and dense branches over each crossing and average their emergent intensities using the local covering fraction.
+
+\subsection{Wall structure and the limb aperture}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{wall_transfer.pdf}
+\caption{Vein penetration and transfer in one column. Top: the same wall model with no penetration (\(d=0\)), partial penetration, and full penetration (\(d=1\)). The vein widths are illustrative. Bottom: direct stellar and diffuse cavity irradiation enter the slab. The two diffuse streams include scattering and thermal emission.}
+\label{fig:transfer}
+\end{figure}
+
+A low-density wall extends continuously across each lobe. Denser veins extend inward from the outer boundary through a fraction \(d\) of the radial thickness, with density contrast \(\eta\) relative to the background. When \(d=0\) the veins have zero thickness, and when \(d=1\) both columns extend through the whole wall (Figure~\ref{fig:transfer}). The vein covering fractions in the two spectral apertures and the rest of the lobes are independent. The average covering in the cavity calculation is weighted by the reference mass in the penetrated zone.
+
+The two apertures also constrain independent mass multipliers \(s_1,s_2\). We blend the regional columns and covering fractions in projection using smooth elliptical weights centered on the apertures. Their widths are set by the aperture dimensions, and the complementary weight belongs to the surrounding wall. The rectangular photometry windows are used to average the spectra. If \(w_1,w_2,w_0\) are the corresponding nominal mass fractions in the ring approximation, the surrounding multiplier is \(s_0=(1-w_1s_1-w_2s_2)/w_0\), so the redistribution preserves the global lobe mass. An exposed column associated with Area 1 enters the shared equilibrium calculation and is included in the lobe budget. Its covering follows the Area 1 weight, and its column scales with the total lobe mass and local Area 1 multiplier. The cavity calculation averages the smooth regional weights in azimuth.
+
+\subsection{Equatorial dust and ionized gas}
+
+We represent the equatorial component by a projected ellipse with one warm emitting layer and a cooler emitting and absorbing ridge. A fraction \(f_w\) of the warm layer is directly visible; the rest is behind the ridge. Before attenuation by the near-side lobe, the footprint-averaged specific intensity is
+\begin{align}
+ I_{\nu,\rm tor}={}&B_\nu(T_w)(1-e^{-\tau_{\nu,w}})
+      [f_w+(1-f_w)e^{-\tau_{\nu,r}}]\\
+   &+(1-f_w)B_\nu(T_r)(1-e^{-\tau_{\nu,r}}).
+\label{eq:torus}
+\end{align}
+The optical depths in Equation~(\ref{eq:torus}) use absorption opacities; the ridge mass occupies the covered part of the footprint. We adopt a projected equatorial semimajor axis of \(3''\) and an axis ratio of \(\cos(41^\circ)\), giving a projected area of \(21.3\,{\rm arcsec}^2\). We keep the ridge mass fraction at 0.77 and fit the total torus mass, \(T_w\), \(T_r\), and \(f_w\). We ray trace the torus transmission through the near-side wall. The torus temperatures are fitted source temperatures; the lobe equilibrium solve does not include torus heating or shadowing.
+
+We add optically thin free--free emission at \(10^4\) K to the integrated spectrum with fixed amplitude. It is not distributed across the spatial profiles. There is no separate hot dust knot.
+
+\section{Observational constraints}\label{sec:obs}
+
+We use 24 integrated spectral points extending to \(650\um\). Through \(150\um\) we adopt a legacy ISO continuum attributed to a digitization of Figure 8 of \citet{smith2003}; the original extraction and calibration history could not be verified independently. At longer wavelengths we take continuum points from the ISO/LWS and Herschel/SPIRE data presented by \citet{morris2017}. Their reprocessed LWS fluxes are lower than those of the older reduction. We do not apply a uniform correction. The integrated lobe emission is evaluated in an approximate wavelength-dependent ISO aperture.
+
+Area 1 is the projected limb and Area 2 is farther inside the lobe (Figures 4 and 5c of \citealt{smith2003}). Both apertures lie outside the projected torus in the adopted geometry. Their mean intensities thus constrain the lobe wall without a compensating change in the direct torus flux. The limb spectrum constrains the exposed material and the contrast of the silicate feature, while the interior aperture samples different wall columns. Fitting both gives separate constraints on the regional covering and column multipliers. Area 1 has detections at 8.8, 10.3, 12.5, 18, and \(24.5\um\) and an approximate \(4.8\um\) upper limit of \(3.2\) Jy arcsec\(^{-2}\). The model intensities are averaged over top-hat approximations to the MIRAC passbands \citep{smith2002}, with \(d\lambda/\lambda\) weights. Area 2 has six detections, including the shortest band near \(4.8\um\); we compare to the model sampled near the quoted wavelengths.
+
+We reconstruct the \(10.3\) and \(24.5\um\) maps from the vector isophotes of \citet{smith2003} (Figures 1c and 1f). Between adjacent contours we interpolate the logarithm of the surface brightness using distances to the two contours in the image plane. Inside the highest contour we use its published value, and we include possible flux below the lowest contour in the uncertainty. At \(24.5\um\), two intermediate contour assignments are ambiguous; we take the median across admissible assignments and retain their spread in the contour bracket. We measure \(x\) at position angle \(132^\circ\), with southeast positive, and integrate over the minor axis. The fitted window uses 18 strips of width \(0.8''\) from \(-7.2''\) to \(+7.2''\).
+
+The published contours truncate part of the northwestern lobe. Beyond \(x=-5''\), we fill missing \(10.3\um\) pixels using a proxy from the \(8.8\) and \(12.5\um\) channels of Figure 3a of \citet{smith2003}, calibrated against the overlapping \(10.3\um\) contours. At \(24.5\um\) we use the reflected minor-axis integrals from \(x>+5''\). The filled portions are approximate; they supply no independent measurement of the missing lobe's brightness or asymmetry. We use both profiles for shape and normalize them independently.
+
+\section{Joint fit}\label{sec:fit}
+
+We use log residuals for detected fluxes. The nominal log errors are 0.13, 0.20, and 0.22 for the integrated spectrum, Area 1, and Area 2, respectively. The three contributions have relative weights \(1:2:2\). For the \(4.8\um\) upper limit \(U\), the likelihood includes \(\Phi[(U-I_\nu)/(U/3)]\), with \(\Phi\) the standard normal cumulative distribution and \(I_\nu\) the predicted band intensity. This term is not doubled. A predicted intensity below the limit need not match the plotted point.
+
+The profile predictions are monochromatic. We use Gaussian point-spread functions with FWHM \(0.40''\) at \(10.3\um\) and \(0.61''\) at \(24.5\um\) \citep{smith2002}, with the same completed footprints as the reconstructed profiles. The likelihood profiles out an independent log amplitude at each wavelength. We adopt a correlated log-profile error of 0.15 with a Gaussian correlation length of \(0.55''\), plus a diagonal term from the contour bracket and possible flux below the lowest isophote. We allow a correlated amplitude uncertainty on each filled tail, at least a factor of 1.5, weighted by the filled fraction of each bin. These covariances are approximate. We neglect covariance between the aperture spectra and the profile reconstructions.
+
+We search \(d\) between 0 and 1 and each covering fraction between 0 and 0.9. We search in log space for \(\eta\) from 1 to 30, the two aperture multipliers from 0.10 to 4, the total lobe mass from 1 to \(36\,\ms\), and the torus mass from 0.15 to \(40\,\ms\). We allow \(T_w=150\)--450 K, \(T_r=30\)--220 K, \(T_w>T_r\), and \(0.10\leq f_w\leq 1\).
+
+We solve the lobe wall directly at candidate parameter sets drawn from an earlier fit and refine the best wall using a local search. For each wall we optimize the torus parameters separately. We also allow the projected torus area to vary from 1 to \(55\,{\rm arcsec}^2\) in a comparison fit. We evaluate the selected models with direct wall transfer and fractional-pixel torus footprints. The results below refer to the best points found in these searches.
+
+\section{Results}\label{sec:results}
+
+\subsection{Spectra and spatial profiles}
+
+Figures~\ref{fig:spectra} and \ref{fig:profiles} show predictions from the joint fit to the integrated and aperture spectra and both spatial profiles. The aperture spectra constrain the lobe emission where it can be isolated in projection. The integrated spectrum must then accommodate those lobe columns as well as the torus.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{smith_interpolated_fit_spectra.pdf}
+\caption{Best-fit spectra of the whole nebula (a) and of the two apertures (b,c). In (a), the lobe wall and the foreground-attenuated torus are shown separately. Lines join the modeled spectral samples. Error bars show nominal detection errors before regional weighting, and the triangle marks the Area 1 \(4.8\um\) upper limit. The model points in Area 1 are passband averages.}
+\label{fig:spectra}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{smith_interpolated_fit_profiles.pdf}
+\caption{Major-axis brightness at \(10.3\) and \(24.5\um\), integrated over the minor axis. The steps are the reconstructed Smith profiles in \(0.8''\) bins. Shading shows the reconstruction brackets, including the uncertainty in the filled flux; hatching marks the completed northwestern strips. The best-fit total, lobe wall (including the Area 1 patch), and foreground-attenuated torus share one model normalization at each wavelength.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{smith_interpolated_fit_maps.pdf}
+\caption{Predicted surface brightness at \(10.3\um\) (top) and \(24.5\um\) (bottom). The columns show the total, the lobe wall, and the foreground-attenuated torus. Each row uses a common surface-brightness scale with an inverse-hyperbolic-sine stretch. The maps are convolved with the beam at each wavelength and show the model before applying the observational footprint.}
+\label{fig:maps}
+\end{figure}
+
+In the two central \(0.8''\) bins at \(24.5\um\), the reconstructed profile contains \ObsCoreLong\% of the in-window flux, compared with \FitCoreLong\% for the adopted fit. The torus contributes \FitTorusShort\% and \FitTorusLong\% of the modeled in-window flux at \(10.3\) and \(24.5\um\), respectively. With the projected size free, the fit yields an area of \(\FreeTorusArea\,{\rm arcsec}^2\) and a \(24.5\um\) central fraction of \FreeCoreLong\%. The summed score is \FitScore\ for the adopted footprint and \FreeScore\ for the free-size fit.
+
+Figure~\ref{fig:maps} shows the predicted two-dimensional distribution. The contrast between the torus and the wall is stronger at \(24.5\um\). Residual local structure near the spectral apertures depends on the assumed spatial weights; the minor-axis integrals do not establish that structure independently.
+
+The fitted warm and ridge source temperatures are \FitWarm\ K and \FitRidge\ K, and the exposed fraction is \FitVisible\%. The best-fit penetration is \(d=\FitPenetration\). These parameters describe the best evaluated point under the adopted dust and geometry.
+
+\subsection{Masses and kinetic energies}
+
+\begin{table}[tb]
+\centering
+\caption{Masses and kinetic energies of the polar and equatorial components\label{tab:budget}}
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Quantity & Best fit\\
+\midrule
+\(\lob M\) (\(\ms\))  & \FitLobeMass\\
+\(\tor M\) (\(\ms\))  & \FitTorusMass\\
+\(M_{\rm tot}\) (\(\ms\)) & \FitTotalMass\\
+\addlinespace
+\(\lob E\) (\(10^{49}\) erg) & \FitLobeEnergy\\
+\(\tor E\) (\(10^{49}\) erg) & \FitTorusEnergy\\
+\(E_{\rm tot}\) (\(10^{49}\) erg) & \FitTotalEnergy\\
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\begin{minipage}{.94\linewidth}\footnotesize
+\textit{Note.} Masses include gas and dust for a gas-to-dust ratio of 100. The Area 1 patch is included in the lobe budget. The torus energy assumes a ballistic ring of age 184 yr.
+\end{minipage}
+\end{table}
+
+The inferred torus mass is about \FitMassRatio\ times the combined lobe mass (Table~\ref{tab:budget}). This ratio is conditional on the adopted torus footprint, fitted temperatures, and dust opacities.
+
+The lobe kinetic energy is \(\tfrac12\int v(\beta)^2\,dM\), including the fitted regional mass redistribution. The reference velocities come from \citet{smith2006}. Since the infrared data do not measure the expansion speed of the equatorial material, we quote a conditional energy. For a projected area \(A_{\rm tor}\) in angular units and inclination \(i\), we take the deprojected effective ring radius to be \(R=D\sqrt{A_{\rm tor}/(\pi\cos i)}\). The speed is \(R/(184\,{\rm yr})\) and the energy is \(\tor M[R/(184\,{\rm yr})]^2/2\). A uniform surface-density disk in homologous expansion with the same rim speed has half the ring energy for the same mass, giving a combined energy of \(\FitDiskEnergy\times10^{49}\) erg. The difference reflects our lack of a kinematic constraint on the component seen in the infrared.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What does the infrared spectrum weigh?}
+
+The emitting area and temperature determine how much flux a column produces after it becomes optically thick. Increasing its mass then has little effect at those wavelengths. The long-wavelength continuum gives leverage on the column, but a change in dust opacity, temperature, or the fraction of continuum assigned to the torus changes the inferred mass. The inferred torus mass is conditional on the adopted geometry and thermal structure, with a \(40\,\ms\) prior bound. The lobe normalization is conserved within the adopted wall and aperture prescriptions; a full three-dimensional inventory is beyond the latitude-ring model. Moreover, lobe radiative closure does not test whether the torus can absorb enough power to sustain its fitted emission while leaving the lobe illumination unchanged.
+
+\citet{smith2003} assigned at least \(10\,\ms\) to the lobes. The gas-density and volume estimates of \citet{smithferland2007} also imply heavier lobes than we find. These estimates use different tracers and conversions, and the present fits do not rule out colder or dust-poor lobe material. Conversely, the aperture and beam constraints of \citet{morris2017} favor a central concentration of cool emission, consistent with the direction of our result. Their inferred total mass does not give the lobe--torus split. The molecular gas mass inferred for the equatorial CO structure by \citet{smith2018co} is much smaller than our modeled torus mass. The two components need not enclose the same material, but the difference needs to be understood before assigning the full inferred mass to a specific equatorial structure.
+
+Residuals in the aperture spectra and near the center of the profiles show where the transfer model still needs improvement. The ratio of the limb feature to the continuum could change with the arrangement of emitting material and foreground dust, or with a different opacity. The profile normalizations also mean that the spatial data cannot provide an independent absolute flux budget. The magnitude of the inferred equatorial mass dominance requires additional information about the cool material and the column through the waist.
+
+\subsection{Implications for the eruption}
+
+The mass partition suggests a history in which substantial mass was ejected in the equatorial plane while less mass was accelerated into the two polar lobes. A stellar merger provides one way to separate these processes. An interaction can expel material near the orbital plane as it sheds mass and angular momentum \citep{pz2016,hirai2021}. A rapidly rotating merger remnant can then drive a polar-enhanced wind that sweeps up and accelerates earlier ejecta into the lobes \citep{hirai2021}. The lobe mass in this picture includes swept-up material as well as wind. The ordering of the masses and directions is qualitatively consistent with the infrared fits. This comparison does not establish that a merger simulation reproduces the inferred equatorial mass.
+
+The inferred partition does not date the equatorial material or show that all of it was ejected in the Great Eruption. The modeled torus is an infrared component rather than a kinematically isolated ring, and may include material from other episodes \citep{artigau2011}. A rotating surface explosion can produce polar lobes and equatorial ejecta in the same event \citep{smithtownsend2007}; circumstellar interaction after a slower, dense outflow also has support from the eruption light echoes \citep{smith2018echo}. Separating these histories calls for velocities and ejection ages of the obscured equatorial material, together with spatially resolved long-wavelength emission to test how much of the cool dust actually lies there.
+
+\begin{thebibliography}{}
+\bibitem[Artigau et al.(2011)]{artigau2011} Artigau, \'{E}., Martin, J. C., Humphreys, R. M., et al. 2011, \aj, 141, 202, \doi{10.1088/0004-6256/141/6/202}
+\bibitem[Draine \& Lee(1984)]{drainelee} Draine, B. T., \& Lee, H. M. 1984, \apj, 285, 89, \doi{10.1086/162480}
+\bibitem[Hirai et al.(2021)]{hirai2021} Hirai, R., Podsiadlowski, P., Owocki, S. P., Schneider, F. R. N., \& Smith, N. 2021, \mnras, 503, 4276, \doi{10.1093/mnras/stab571}
+\bibitem[Johnson \& Christy(1974)]{johnson} Johnson, P. B., \& Christy, R. W. 1974, Phys. Rev. B, 9, 5056, \doi{10.1103/PhysRevB.9.5056}
+\bibitem[Laor \& Draine(1993)]{laordraine} Laor, A., \& Draine, B. T. 1993, \apj, 402, 441, \doi{10.1086/172149}
+\bibitem[Morris et al.(2017)]{morris2017} Morris, P. W., Gull, T. R., Hillier, D. J., et al. 2017, \apj, 842, 79, \doi{10.3847/1538-4357/aa71b3}
+\bibitem[Ordal et al.(1988)]{ordal} Ordal, M. A., Bell, R. J., Alexander, R. W., Newquist, L. A., \& Querry, M. R. 1988, Appl. Opt., 27, 1203, \doi{10.1364/AO.27.001203}
+\bibitem[Portegies Zwart \& van den Heuvel(2016)]{pz2016} Portegies Zwart, S. F., \& van den Heuvel, E. P. J. 2016, \mnras, 456, 3401, \doi{10.1093/mnras/stv2787}
+\bibitem[Smith(2006)]{smith2006} Smith, N. 2006, \apj, 644, 1151, \doi{10.1086/503766}
+\bibitem[Smith \& Ferland(2007)]{smithferland2007} Smith, N., \& Ferland, G. J. 2007, \apj, 655, 911, \doi{10.1086/510328}
+\bibitem[Smith \& Townsend(2007)]{smithtownsend2007} Smith, N., \& Townsend, R. H. D. 2007, \apj, 666, 967, \doi{10.1086/519732}
+\bibitem[Smith et al.(2002)]{smith2002} Smith, N., Gehrz, R. D., Hinz, P. M., et al. 2002, \apjl, 567, L77, \doi{10.1086/339897}
+\bibitem[Smith et al.(2003)]{smith2003} Smith, N., Gehrz, R. D., Hinz, P. M., et al. 2003, \aj, 125, 1458, \doi{10.1086/346278}
+\bibitem[Smith et al.(2018a)]{smith2018co} Smith, N., Ginsburg, A., \& Bally, J. 2018a, \mnras, 474, 4988, \doi{10.1093/mnras/stx3050}
+\bibitem[Smith et al.(2018b)]{smith2018echo} Smith, N., Andrews, J. E., Rest, A., et al. 2018b, \mnras, 480, 1466, \doi{10.1093/mnras/sty1500}
+\bibitem[Werner et al.(2009)]{werner} Werner, W. S. M., Glantschnig, K., \& Ambrosch-Draxl, C. 2009, J. Phys. Chem. Ref. Data, 38, 1013, \doi{10.1063/1.3243762}
+\end{thebibliography}
+\end{document}

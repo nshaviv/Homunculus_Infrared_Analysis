@@ -1,0 +1,238 @@
+{
+  "wavelength_um": [
+    10.3,
+    24.5
+  ],
+  "archived_parameters": {
+    "rare_mass": 1.4375179309155213,
+    "dense_mass": 9.10581906691325,
+    "f_all": 0.7392393880581674,
+    "iron": 0.1499051459756522,
+    "p": 4.495866999921902,
+    "f1": 0.29163788759072395,
+    "f2": 0.8984819050039261,
+    "torus_mass": 7.987267432504136,
+    "torus_area": 3.8318188395242214,
+    "warm_K": 414.37523329952205,
+    "ridge_mass_fraction": 0.21600242657174484,
+    "EM_fraction": 0.7683377883762433,
+    "exposed_covering": 0.7597345394481109,
+    "exposed_T_K": 214.6296286225093,
+    "exposed_tau10p3": 0.05698020024387362
+  },
+  "direct_baseline_wall_fractional_difference": [
+    -0.025608774648391064,
+    -0.03361919404115998
+  ],
+  "spectral_model_assigned_local_patch": false,
+  "cases": {
+    "baseline": {
+      "central_fraction": [
+        0.20861714199377532,
+        0.21484081250023782
+      ],
+      "negative_pixel_fraction": [
+        0.0,
+        0.0
+      ],
+      "negative_flux_fraction": [
+        0.0,
+        0.0
+      ],
+      "sky_flux_with_gas_Jy": [
+        37870.21025085752,
+        76215.74447227755
+      ],
+      "archived_flux_Jy": [
+        37889.35017340297,
+        75690.16743546267
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.0005051530959980788,
+        0.006943795404641184
+      ]
+    },
+    "control": {
+      "central_fraction": [
+        0.2180940982660574,
+        0.23008643548767754
+      ],
+      "negative_pixel_fraction": [
+        0.004583333333333333,
+        0.015902777777777776
+      ],
+      "negative_flux_fraction": [
+        -0.00017902649253622254,
+        -0.0201562308769847
+      ],
+      "sky_flux_with_gas_Jy": [
+        38318.00822644226,
+        61335.88524805888
+      ],
+      "archived_flux_Jy": [
+        38322.15766047252,
+        61035.03473251226
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.00010827767233312358,
+        0.004929144660359652
+      ]
+    },
+    "control_holdout": {
+      "central_fraction": [
+        0.21831984725851142,
+        0.2285011957060843
+      ],
+      "negative_pixel_fraction": [
+        0.004027777777777778,
+        0.015277777777777777
+      ],
+      "negative_flux_fraction": [
+        -0.0001126530753133226,
+        -0.01516682574694804
+      ],
+      "sky_flux_with_gas_Jy": [
+        38018.64702204006,
+        62460.49732457822
+      ],
+      "archived_flux_Jy": [
+        38026.211919619636,
+        62160.82766202075
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.00019893902646861417,
+        0.004820876327239709
+      ]
+    },
+    "corundum": {
+      "central_fraction": [
+        0.21978507172084838,
+        0.23194935456934201
+      ],
+      "negative_pixel_fraction": [
+        0.005625,
+        0.015347222222222222
+      ],
+      "negative_flux_fraction": [
+        -0.0002766678254439438,
+        -0.013954416481740301
+      ],
+      "sky_flux_with_gas_Jy": [
+        37330.103536819624,
+        61337.61587150205
+      ],
+      "archived_flux_Jy": [
+        37345.88278289017,
+        61040.664102356975
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.00042251634972123586,
+        0.004864818781249225
+      ]
+    },
+    "corundum_holdout": {
+      "central_fraction": [
+        0.21989516898026182,
+        0.2308774790659382
+      ],
+      "negative_pixel_fraction": [
+        0.004583333333333333,
+        0.013125
+      ],
+      "negative_flux_fraction": [
+        -0.00016985048660006952,
+        -0.00872306248568381
+      ],
+      "sky_flux_with_gas_Jy": [
+        36943.95518228729,
+        62409.160016329086
+      ],
+      "archived_flux_Jy": [
+        36965.13310995099,
+        62089.21552556762
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.0005729163100998136,
+        0.005152980079603742
+      ]
+    },
+    "relaxed_abundance": {
+      "central_fraction": [
+        0.21977808948048058,
+        0.2321671024746195
+      ],
+      "negative_pixel_fraction": [
+        0.005625,
+        0.015416666666666667
+      ],
+      "negative_flux_fraction": [
+        -0.000279760665291577,
+        -0.01414835143341182
+      ],
+      "sky_flux_with_gas_Jy": [
+        37338.18171510074,
+        61250.70342913764
+      ],
+      "archived_flux_Jy": [
+        37353.85962220217,
+        60954.83898928139
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.00041971317716560375,
+        0.004853830225165279
+      ]
+    },
+    "published_shape": {
+      "central_fraction": [
+        0.22051750670045342,
+        0.2326119039792987
+      ],
+      "negative_pixel_fraction": [
+        0.005625,
+        0.014166666666666666
+      ],
+      "negative_flux_fraction": [
+        -0.0002960271902949088,
+        -0.010253655461808278
+      ],
+      "sky_flux_with_gas_Jy": [
+        36776.290950854476,
+        61525.51772789192
+      ],
+      "archived_flux_Jy": [
+        36799.1836267142,
+        61214.558246514134
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.0006220973837882671,
+        0.0050798288885061105
+      ]
+    },
+    "published_shape_holdout": {
+      "central_fraction": [
+        0.21992827608502633,
+        0.23078310151074474
+      ],
+      "negative_pixel_fraction": [
+        0.004583333333333333,
+        0.013055555555555556
+      ],
+      "negative_flux_fraction": [
+        -0.0001750529805571572,
+        -0.008644478866261195
+      ],
+      "sky_flux_with_gas_Jy": [
+        36931.36594723639,
+        62448.788407822714
+      ],
+      "archived_flux_Jy": [
+        36952.64799323307,
+        62128.5235603739
+      ],
+      "spatial_projection_fractional_spectral_difference": [
+        -0.0005759274951170346,
+        0.005154876200101466
+      ]
+    }
+  }
+}
